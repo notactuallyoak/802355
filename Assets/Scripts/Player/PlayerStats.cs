@@ -16,7 +16,7 @@ public class PlayerStats : MonoBehaviour
 
     [Header("Weapon")]
     public float baseDamage = 5f;
-    public float fireRate = 4f; // bullet per second (4 = fire every 0.25s)
+    public float fireRate = 2f; // bullet per second (2 = fire every 0.5s)
     public float projectileSpeed = 16f;
     public int projectileCount = 1;
     public int pierceCount = 0;
