@@ -114,7 +114,11 @@ MonoBehaviour:
   flashDuration: 0.05
   deathShakeIntensity: 0.03
   deathShakeDuration: 0.05
+  spawnDuration: 0.25
+  useSpawnOvershoot: 1
   aiUpdateInterval: 2
-  orbitSpeedDeg: 65
+  defaultTelegraphDuration: 0.3
+  defaultTelegraphIntensity: 0.14
+  orbitSpeedDeg: 35
   shrinkRate: 0.35
   minRadius: 0.6
