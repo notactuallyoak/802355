@@ -15,9 +15,13 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float flickerInterval = 0.08f; // Lower = faster blink
     [SerializeField] private float hitShakeIntensity = 0.18f;
     [SerializeField] private float hitShakeDuration = 0.15f;
+    [SerializeField] private float shieldBreakIFrames = 0.35f;
 
     public PlayerStats Stats { get; private set; }
-    public bool IsInvulnerable => isDashingIFrame || onHitIFrameTimer > 0f;
+    public bool IsInvulnerable =>
+        isDashingIFrame ||
+        onHitIFrameTimer > 0f ||
+        (buffReceiver != null && buffReceiver.IsInvincible);
 
     public event Action<float, float> OnHpChanged;
     public event Action OnPlayerDied;
@@ -39,6 +43,7 @@ public class PlayerController : MonoBehaviour
     private Vector2 targetLookDir;
 
     private PlayerDefenseUpgrades defenseUpgrades;
+    private PlayerBuffReceiver buffReceiver;
 
     private void Awake()
     {
@@ -47,6 +52,7 @@ public class PlayerController : MonoBehaviour
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
         defenseUpgrades = GetComponent<PlayerDefenseUpgrades>();
+        buffReceiver = GetComponent<PlayerBuffReceiver>();
     }
 
     private void OnEnable()
@@ -58,11 +64,13 @@ public class PlayerController : MonoBehaviour
             spriteRenderer.enabled = true;
 
         PlayerBuffReceiver.OnDashResetRequested += ResetDashCooldown;
+        PlayerBuffReceiver.OnHealRequested += Heal;
     }
 
     private void OnDisable()
     {
         PlayerBuffReceiver.OnDashResetRequested -= ResetDashCooldown;
+        PlayerBuffReceiver.OnHealRequested -= Heal;
     }
 
     private void Start()
@@ -171,7 +179,7 @@ public class PlayerController : MonoBehaviour
         }
 
         if (ArenaBounds.Instance != null)
-        transform.position = ArenaBounds.Instance.ClampPosition(transform.position, 0.5f);
+            transform.position = ArenaBounds.Instance.ClampPosition(transform.position, 0.5f);
     }
 
     // called from PlayerWeapon when shoot
@@ -209,7 +217,10 @@ public class PlayerController : MonoBehaviour
     public void TakeDamage(float amount)
     {
         if (defenseUpgrades != null && defenseUpgrades.TryAbsorbHit())
+        {
+            onHitIFrameTimer = shieldBreakIFrames;
             return;
+        }
 
         if (IsInvulnerable || Stats.currentHp <= 0f) return;
 

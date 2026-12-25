@@ -98,17 +98,25 @@ public class PickupItem : PickupBase
             CameraShake.Instance.Shake(empShakeIntensity, empShakeDuration);
 
         OnEmpClearBullets?.Invoke();
+
         if (!string.IsNullOrEmpty(enemyBulletTag))
         {
-            GameObject[] bullets = GameObject.FindGameObjectsWithTag(enemyBulletTag);
-            for (int i = 0; i < bullets.Length; i++)
+            try
             {
-                if (bullets[i] == null || !bullets[i].activeInHierarchy) continue;
+                GameObject[] bullets = GameObject.FindGameObjectsWithTag(enemyBulletTag);
+                for (int i = 0; i < bullets.Length; i++)
+                {
+                    if (bullets[i] == null || !bullets[i].activeInHierarchy) continue;
 
-                if (ObjectPoolManager.Instance != null)
-                    ObjectPoolManager.Instance.Despawn(bullets[i]);
-                else
-                    Destroy(bullets[i]);
+                    if (ObjectPoolManager.Instance != null)
+                        ObjectPoolManager.Instance.Despawn(bullets[i]);
+                    else
+                        Destroy(bullets[i]);
+                }
+            }
+            catch (UnityException)
+            {
+                // Tag not defined yet; skip tag lookup so enemies still take EMP damage
             }
         }
 

@@ -10,9 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1354298463215121844}
   - component: {fileID: 6172022618654097204}
-  - component: {fileID: 4284418014569032563}
   m_Layer: 0
-  m_Name: PlayerBulletMissile
+  m_Name: HomingMissile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -92,21 +91,3 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &4284418014569032563
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6011380596631473419}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1dad1308ff8e907469a035305bcb8594, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerProjectile
-  lifetime: 3
-  targetLayer:
-    serializedVersion: 2
-    m_Bits: 128
-  hitRadius: 0.2
-  ricochetRange: 8

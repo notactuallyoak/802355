@@ -34,6 +34,17 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
     [SerializeField] private float pulseDamage = 10f;
     [SerializeField] private float pulseKnockback = 9f;
 
+    [Header("Shockwave Visual")]
+    [SerializeField] private Color pulseColor = new Color(0.25f, 0.9f, 1f, 1f);
+    [SerializeField] private float pulseVisualDuration = 0.28f;
+    [SerializeField] private float pulseLineWidth = 0.14f;
+    [SerializeField] private int pulseSegments = 32;
+
+    private LineRenderer pulseRing;
+    private float pulseVisualTimer;
+    private float pulseVisualMaxRadius;
+    private Vector2 pulseVisualOrigin;
+
     private readonly List<Transform> wingmen = new List<Transform>();
     private readonly List<Transform> orbitals = new List<Transform>();
     private readonly Dictionary<int, float> orbitalHitTimers = new Dictionary<int, float>();
@@ -58,6 +69,20 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
 
     private int pulseLevel;
     private float pulseTimer;
+
+    private void Awake()
+    {
+        GameObject ringObj = new GameObject("ShockwaveRingFX");
+        ringObj.transform.SetParent(transform, false);
+
+        pulseRing = ringObj.AddComponent<LineRenderer>();
+        pulseRing.useWorldSpace = true;
+        pulseRing.loop = true;
+        pulseRing.positionCount = pulseSegments;
+        pulseRing.sortingOrder = 1500; // Draw above enemies/background
+        pulseRing.material = new Material(Shader.Find("Sprites/Default"));
+        pulseRing.enabled = false;
+    }
 
     private void OnEnable()
     {
@@ -112,10 +137,12 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
         UpdateOrbitals(origin, dt);
         UpdateHomingMissiles(origin, dt);
         UpdateShockwavePulse(origin, dt);
+        UpdateShockwaveVisual(dt);
     }
 
     private void UpdateWingmen(Vector2 origin, float dt)
     {
+        wingmen.RemoveAll(t => t == null);
         if (wingmanLevel <= 0 || wingmen.Count == 0) return;
 
         // Position wingmen neatly in a fan around the player
@@ -140,6 +167,7 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
 
             Vector2 dir = ((Vector2)target.transform.position - (Vector2)wingmen[i].position).normalized;
             float rotZ = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            wingmen[i].rotation = Quaternion.Euler(0f, 0f, rotZ); // aims the drone sprite toward enemy
             GameObject bullet = ObjectPoolManager.Instance.Spawn(wingmanBulletPrefab, wingmen[i].position, Quaternion.Euler(0f, 0f, rotZ));
             if (bullet != null && bullet.TryGetComponent(out PlayerProjectile proj))
             {
@@ -150,6 +178,7 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
 
     private void UpdateOrbitals(Vector2 origin, float dt)
     {
+        orbitals.RemoveAll(t => t == null);
         if (orbitalLevel <= 0 || orbitals.Count == 0) return;
 
         orbitalAngle += orbitalSpeedDeg * dt;
@@ -222,9 +251,9 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
         {
             var m = missiles[i];
             m.life -= dt;
-            if (m.transform == null || m.life <= 0f)
+            if (m.transform == null || !m.transform.gameObject.activeInHierarchy || m.life <= 0f)
             {
-                if (m.transform != null && ObjectPoolManager.Instance != null)
+                if (m.transform != null && m.transform.gameObject.activeInHierarchy && ObjectPoolManager.Instance != null)
                     ObjectPoolManager.Instance.Despawn(m.transform.gameObject);
                 missiles.RemoveAt(i);
                 continue;
@@ -232,7 +261,7 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
 
             Vector2 pos = m.transform.position;
             EnemyBase target = EnemyManager.Instance != null ? EnemyManager.Instance.FindNearestEnemy(pos, 14f) : null;
-            if (target != null)
+            if (target != null && target.gameObject.activeInHierarchy)
             {
                 Vector2 desiredDir = ((Vector2)target.transform.position - pos).normalized;
                 float currentAngle = Mathf.Atan2(m.velocity.y, m.velocity.x) * Mathf.Rad2Deg;
@@ -269,6 +298,12 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
         float sqrRadius = radius * radius;
         float dmg = pulseDamage + (pulseLevel - 1) * 4f;
 
+        // Trigger visual ring
+        pulseVisualOrigin = origin;
+        pulseVisualMaxRadius = radius;
+        pulseVisualTimer = pulseVisualDuration;
+        if (pulseRing != null) pulseRing.enabled = true;
+
         if (CameraShake.Instance != null)
             CameraShake.Instance.Shake(0.12f, 0.12f);
 
@@ -284,6 +319,42 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
                 Vector2 dir = offset.sqrMagnitude > 0.001f ? offset.normalized : Vector2.up;
                 e.TakeDamage(dmg, dir * pulseKnockback);
             }
+        }
+    }
+
+    private void UpdateShockwaveVisual(float dt)
+    {
+        if (pulseRing == null || !pulseRing.enabled) return;
+
+        pulseVisualTimer -= dt;
+        if (pulseVisualTimer <= 0f)
+        {
+            pulseRing.enabled = false;
+            return;
+        }
+
+        float t = 1f - Mathf.Clamp01(pulseVisualTimer / Mathf.Max(0.01f, pulseVisualDuration));
+        // Ease-out expansion so the blast feels snappy
+        float easeOut = 1f - (1f - t) * (1f - t);
+        float currentRadius = Mathf.Lerp(0.25f, pulseVisualMaxRadius, easeOut);
+        float alpha = 1f - t;
+
+        Color c = pulseColor;
+        c.a = alpha;
+        pulseRing.startColor = c;
+        pulseRing.endColor = c;
+        pulseRing.startWidth = pulseLineWidth * alpha;
+        pulseRing.endWidth = pulseLineWidth * alpha;
+
+        for (int i = 0; i < pulseSegments; i++)
+        {
+            float rad = (i * (360f / pulseSegments)) * Mathf.Deg2Rad;
+            Vector3 p = new Vector3(
+                pulseVisualOrigin.x + Mathf.Cos(rad) * currentRadius,
+                pulseVisualOrigin.y + Mathf.Sin(rad) * currentRadius,
+                0f
+            );
+            pulseRing.SetPosition(i, p);
         }
     }
 

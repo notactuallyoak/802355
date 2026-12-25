@@ -582,6 +582,7 @@ MonoBehaviour:
   flickerInterval: 0.08
   hitShakeIntensity: 0.18
   hitShakeDuration: 0.15
+  shieldBreakIFrames: 0.35
 --- !u!114 &4441668473502511129
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -626,7 +627,7 @@ MonoBehaviour:
   baseRegenInterval: 6
   regenIntervalReductionPerLevel: 0.8
   minRegenInterval: 1.5
-  shieldVisual: {fileID: 0}
+  shieldVisual: {fileID: 6632692839324512949, guid: d821d7efd77d7d44582af70d63bb74ef, type: 3}
   baseShieldCooldown: 14
   shieldCooldownReductionPerLevel: 2
   minShieldCooldown: 4
@@ -646,18 +647,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6cd17025a94895f4e93212f610dcb5c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerOrdnanceUpgrades
-  wingmanPrefab: {fileID: 0}
-  wingmanBulletPrefab: {fileID: 0}
+  wingmanPrefab: {fileID: 7511352786964506535, guid: 3b146a913102a82499f80b9c9689c059, type: 3}
+  wingmanBulletPrefab: {fileID: 2224366320091362531, guid: d367c50682846524da80673badfb4533, type: 3}
   wingmanOrbitRadius: 1.25
   wingmanFireInterval: 0.75
   wingmanDamage: 4
   wingmanBulletSpeed: 14
   wingmanRange: 10
   orbitalPrefab: {fileID: 8681554159797146698, guid: 8e364dee5aa9feb4a8cd794181ed8bc7, type: 3}
-  orbitalRadius: 1.8
+  orbitalRadius: 2.25
   orbitalSpeedDeg: 180
   orbitalDamage: 6
-  orbitalHitRadius: 0.55
+  orbitalHitRadius: 0.6
   orbitalHitCooldown: 0.35
   missilePrefab: {fileID: 6011380596631473419, guid: b581827a40e6bde4eab95a2606bdf8f5, type: 3}
   missileInterval: 3.2
@@ -666,6 +667,10 @@ MonoBehaviour:
   missileTurnRate: 360
   missileLifetime: 3.5
   pulseInterval: 4
-  pulseBaseRadius: 3.2
+  pulseBaseRadius: 4
   pulseDamage: 10
   pulseKnockback: 9
+  pulseColor: {r: 0.25, g: 0.9, b: 1, a: 1}
+  pulseVisualDuration: 0.28
+  pulseLineWidth: 0.14
+  pulseSegments: 32

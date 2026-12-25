@@ -112,7 +112,7 @@ MonoBehaviour:
   separationRadius: 1.5
   separationStrength: 5.5
   flashDuration: 0.06
-  deathShakeIntensity: 0.8
+  deathShakeIntensity: 0.08
   deathShakeDuration: 0.1
   damagePopupPrefab: {fileID: 407512362668336590, guid: b54246803d0534041ab8afd9845cacb0, type: 3}
   damagePopupOffset: {x: 0, y: 0.35, z: 0}

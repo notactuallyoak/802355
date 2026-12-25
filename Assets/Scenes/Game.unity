@@ -1952,7 +1952,7 @@ MonoBehaviour:
   startingLevel: 0
   baseExpToNext: 10
   expIncreasePerLevel: 5
-  expGrowthMultiplier: 1.15
+  expGrowthMultiplier: 1.12
   expGainMultiplier: 1
 --- !u!1 &1243612567
 GameObject:
