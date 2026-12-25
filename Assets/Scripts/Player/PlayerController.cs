@@ -26,7 +26,6 @@ public class PlayerController : MonoBehaviour
     private float dashCooldownTimer;
     private float onHitIFrameTimer;
 
-    // สำหรับล็อกหน้าหันไปทางเป้าหมายตอนยิง
     private float targetLookTimer;
     private Vector2 targetLookDir;
 

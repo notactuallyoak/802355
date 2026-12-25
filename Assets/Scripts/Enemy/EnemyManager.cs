@@ -166,22 +166,6 @@ public class EnemyManager : MonoBehaviour
         return nearest;
     }
 
-    private GUIStyle debugStyle;
-
-    private void OnGUI()
-    {
-        if (debugStyle == null)
-        {
-            debugStyle = new GUIStyle(GUI.skin.label)
-            {
-                fontSize = 32,
-                normal = { textColor = Color.white }
-            };
-        }
-
-        GUI.Label(new Rect(15, 15, 400, 60), $"Enemies: {activeEnemies.Count}", debugStyle);
-    }
-
     private void OnDrawGizmos()
     {
         if (!showGridGizmos) return;

@@ -199,8 +199,8 @@ MonoBehaviour:
   cellSize: 1
   tableSize: 4096
   maxNeighborChecks: 8
-  showGridGizmos: 1
-  debugGridRadius: 15
+  showGridGizmos: 0
+  debugGridRadius: 10
   showCellCounts: 0
 --- !u!1 &227579387
 GameObject:
@@ -316,7 +316,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+  m_Sprite: {fileID: 7649413404834822264, guid: e0b935f500824ad43a7caf3559d5739a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -385,7 +385,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a6d68939ef23ba409b17ff57e023db7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
-  maxHp: 99999
+  maxHp: 20
   currentHp: 0
   onHitIFrames: 0.6
   moveSpeed: 6
@@ -393,7 +393,7 @@ MonoBehaviour:
   dashDuration: 0.18
   dashIFrames: 0.25
   dashCooldown: 2.5
-  baseDamage: 5
+  baseDamage: 1
   fireRate: 2
   projectileSpeed: 16
   projectileCount: 1
@@ -616,7 +616,7 @@ GameObject:
   - component: {fileID: 2146371849}
   - component: {fileID: 2146371850}
   m_Layer: 0
-  m_Name: EnemySpawner
+  m_Name: WaveSpawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -646,13 +646,295 @@ MonoBehaviour:
   m_GameObject: {fileID: 2146371848}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42e5f05cd791b1d40837d09f0481ab8a, type: 3}
+  m_Script: {fileID: 11500000, guid: c8f9b65821a3db540bd0c42f0d931975, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
+  m_EditorClassIdentifier: Assembly-CSharp::WaveSpawner
   playerTransform: {fileID: 436174104}
-  swarmerPrefab: {fileID: 2778308129913340875, guid: ab61cbc4976da3b41882cba632d38a89, type: 3}
-  spawnInterval: 0.001
-  spawnRadius: 12
+  spawnRadius: 16
+  maxRunTime: 1200
+  startOffsetSeconds: 1000
+  showGui: 1
+  waves:
+  - label: Swarmer Warm Up
+    bannerText: 
+    prefab: {fileID: 4444151971578028042, guid: 681ddf20546e3cb459f13d3f16a668ac, type: 3}
+    startTime: 0
+    endTime: 180
+    spawnInterval: 1.2
+    countPerSpawn: 4
+    pattern: 0
+    patternSpacing: 0
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Gunner Early
+    bannerText: 
+    prefab: {fileID: 3587688512889645446, guid: 166852fbc19e2db4dbe15a5ee2e3e82d, type: 3}
+    startTime: 30
+    endTime: 360
+    spawnInterval: 5
+    countPerSpawn: 1
+    pattern: 0
+    patternSpacing: 0
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Swarmer Mid
+    bannerText: 
+    prefab: {fileID: 4444151971578028042, guid: 681ddf20546e3cb459f13d3f16a668ac, type: 3}
+    startTime: 180
+    endTime: 585
+    spawnInterval: 0.7
+    countPerSpawn: 5
+    pattern: 0
+    patternSpacing: 0
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Shotgunner Base
+    bannerText: 
+    prefab: {fileID: 9217578907937761186, guid: 21bb00365c212344dab59e73613f886e, type: 3}
+    startTime: 240
+    endTime: 585
+    spawnInterval: 6.5
+    countPerSpawn: 2
+    pattern: 0
+    patternSpacing: 0
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Brute Base
+    bannerText: 
+    prefab: {fileID: 6455486766445634525, guid: 52a8229866771e2418cf10f26a481999, type: 3}
+    startTime: 360
+    endTime: 585
+    spawnInterval: 11
+    countPerSpawn: 1
+    pattern: 0
+    patternSpacing: 0
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Swarmer Late
+    bannerText: 
+    prefab: {fileID: 4444151971578028042, guid: 681ddf20546e3cb459f13d3f16a668ac, type: 3}
+    startTime: 645
+    endTime: 1115
+    spawnInterval: 0.45
+    countPerSpawn: 6
+    pattern: 0
+    patternSpacing: 0
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Sniper Late
+    bannerText: 
+    prefab: {fileID: 1352785832444174580, guid: f6bc0d3debd3eba4fba0ddb56ffc782a, type: 3}
+    startTime: 660
+    endTime: 1115
+    spawnInterval: 8.5
+    countPerSpawn: 1
+    pattern: 0
+    patternSpacing: 0
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Brute Late
+    bannerText: 
+    prefab: {fileID: 6455486766445634525, guid: 52a8229866771e2418cf10f26a481999, type: 3}
+    startTime: 720
+    endTime: 1115
+    spawnInterval: 9.5
+    countPerSpawn: 2
+    pattern: 2
+    patternSpacing: 1.5
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Swarm Rush 1
+    bannerText: SWARM RUSH!
+    prefab: {fileID: 4444151971578028042, guid: 681ddf20546e3cb459f13d3f16a668ac, type: 3}
+    startTime: 45
+    endTime: 75
+    spawnInterval: 2.5
+    countPerSpawn: 12
+    pattern: 2
+    patternSpacing: 1.4
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Gunner Line
+    bannerText: FIRING LINE
+    prefab: {fileID: 3587688512889645446, guid: 166852fbc19e2db4dbe15a5ee2e3e82d, type: 3}
+    startTime: 120
+    endTime: 150
+    spawnInterval: 6
+    countPerSpawn: 5
+    pattern: 3
+    patternSpacing: 1.2
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Dasher Pincer
+    bannerText: PINCER!
+    prefab: {fileID: 8261280305499411027, guid: ad4b095d2b4560f4a91aa75ced980759, type: 3}
+    startTime: 210
+    endTime: 240
+    spawnInterval: 4.5
+    countPerSpawn: 4
+    pattern: 4
+    patternSpacing: 0
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Orbiter Trap
+    bannerText: ORBIT TRAP
+    prefab: {fileID: 7846925076283937956, guid: 50b80f1cfd07c3f4d88103eed1dd7fc5, type: 3}
+    startTime: 300
+    endTime: 340
+    spawnInterval: 18
+    countPerSpawn: 14
+    pattern: 1
+    patternSpacing: 0
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Splitter Breach
+    bannerText: BREACH!
+    prefab: {fileID: 5575972495651780892, guid: 8a865e93731d0db43a01cc37aebb8ccc, type: 3}
+    startTime: 390
+    endTime: 420
+    spawnInterval: 6
+    countPerSpawn: 4
+    pattern: 4
+    patternSpacing: 0
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Crossfire
+    bannerText: CROSSFIRE
+    prefab: {fileID: 8299779244956197719, guid: aa0a4fe4eb95a734e859e197341baedb, type: 3}
+    startTime: 480
+    endTime: 510
+    spawnInterval: 8
+    countPerSpawn: 4
+    pattern: 4
+    patternSpacing: 0
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Sniper Intro
+    bannerText: SNIPERS!
+    prefab: {fileID: 1352785832444174580, guid: f6bc0d3debd3eba4fba0ddb56ffc782a, type: 3}
+    startTime: 540
+    endTime: 570
+    spawnInterval: 7
+    countPerSpawn: 3
+    pattern: 3
+    patternSpacing: 1.8
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Core Boss
+    bannerText: 'WARNING: CORE'
+    prefab: {fileID: 4444633735641541219, guid: 29da2b176958a01439b39c60017aba48, type: 3}
+    startTime: 600
+    endTime: 645
+    spawnInterval: 1
+    countPerSpawn: 1
+    pattern: 2
+    patternSpacing: 0
+    spawnOnce: 1
+    pauseOthersWhileActive: 1
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Aegis Wall
+    bannerText: SHIELD WALL
+    prefab: {fileID: 6811430817613406595, guid: f49f51de81cfa80469757d7c0e0c2018, type: 3}
+    startTime: 780
+    endTime: 810
+    spawnInterval: 8
+    countPerSpawn: 4
+    pattern: 3
+    patternSpacing: 1.4
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Sweeper Zone
+    bannerText: SWEEP ZONE
+    prefab: {fileID: 9037818223104955879, guid: cff789ee04ef7d34eb9caa9131b46fa7, type: 3}
+    startTime: 930
+    endTime: 960
+    spawnInterval: 10
+    countPerSpawn: 4
+    pattern: 4
+    patternSpacing: 0
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Final Chaos Ring
+    bannerText: INCOMING!
+    prefab: {fileID: 7846925076283937956, guid: 50b80f1cfd07c3f4d88103eed1dd7fc5, type: 3}
+    startTime: 1050
+    endTime: 1110
+    spawnInterval: 16
+    countPerSpawn: 16
+    pattern: 1
+    patternSpacing: 0
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Prism Boss
+    bannerText: 'FINAL: PRISM'
+    prefab: {fileID: 7865997812414973240, guid: 8151240e929f10144a29489bbee8de6f, type: 3}
+    startTime: 1140
+    endTime: 1200
+    spawnInterval: 1
+    countPerSpawn: 1
+    pattern: 2
+    patternSpacing: 0
+    spawnOnce: 1
+    pauseOthersWhileActive: 1
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
