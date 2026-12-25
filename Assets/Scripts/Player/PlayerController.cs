@@ -158,6 +158,9 @@ public class PlayerController : MonoBehaviour
         {
             transform.position += (Vector3)(moveInput * Stats.moveSpeed * Time.deltaTime);
         }
+
+        if (ArenaBounds.Instance != null)
+        transform.position = ArenaBounds.Instance.ClampPosition(transform.position, 0.5f);
     }
 
     // called from PlayerWeapon when shoot

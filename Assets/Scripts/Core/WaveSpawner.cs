@@ -36,6 +36,7 @@ public class WaveSpawner : MonoBehaviour
     [Header("References")]
     [SerializeField] private Transform playerTransform;
     [SerializeField] private float spawnRadius = 12f;
+    [SerializeField] private float spawnPadding = 1.0f; // Keeps spawns safely inside ArenaBounds
 
     [Header("Run Timer (20:00 = 1200s)")]
     [SerializeField] private float maxRunTime = 1200f;
@@ -148,7 +149,12 @@ public class WaveSpawner : MonoBehaviour
                     Vector2 pos = playerPos + new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * spawnRadius;
                     GameObject go = SpawnPrefab(w.prefab, pos);
                     if (go != null && go.TryGetComponent(out OrbiterEnemy orbiter))
-                        orbiter.SetupOrbit(angle, spawnRadius);
+                    {
+                        Vector2 actualOffset = (Vector2)go.transform.position - playerPos;
+                        float actualRadius = actualOffset.magnitude;
+                        float actualAngle = Mathf.Atan2(actualOffset.y, actualOffset.x) * Mathf.Rad2Deg;
+                        orbiter.SetupOrbit(actualAngle, actualRadius);
+                    }
                 }
                 break;
             }
@@ -157,7 +163,7 @@ public class WaveSpawner : MonoBehaviour
             {
                 Vector2 dir = UnityEngine.Random.insideUnitCircle.normalized;
                 if (dir.sqrMagnitude < 0.01f) dir = Vector2.right;
-                Vector2 center = playerPos + dir * spawnRadius;
+                Vector2 center = ClampToArena(playerPos + dir * spawnRadius);
                 for (int i = 0; i < count; i++)
                 {
                     Vector2 offset = UnityEngine.Random.insideUnitCircle * w.patternSpacing;
@@ -171,7 +177,7 @@ public class WaveSpawner : MonoBehaviour
                 Vector2 dir = UnityEngine.Random.insideUnitCircle.normalized;
                 if (dir.sqrMagnitude < 0.01f) dir = Vector2.right;
                 Vector2 perp = new Vector2(-dir.y, dir.x);
-                Vector2 center = playerPos + dir * spawnRadius;
+                Vector2 center = ClampToArena(playerPos + dir * spawnRadius);
                 float half = (count - 1) * 0.5f;
                 for (int i = 0; i < count; i++)
                 {
@@ -212,8 +218,16 @@ public class WaveSpawner : MonoBehaviour
         }
     }
 
+    private Vector2 ClampToArena(Vector2 pos)
+    {
+        if (ArenaBounds.Instance != null)
+            return ArenaBounds.Instance.ClampPosition(pos, spawnPadding);
+        return pos;
+    }
+
     private GameObject SpawnPrefab(GameObject prefab, Vector2 pos)
     {
+        pos = ClampToArena(pos);
         if (ObjectPoolManager.Instance != null)
             return ObjectPoolManager.Instance.Spawn(prefab, pos, Quaternion.identity);
         return Instantiate(prefab, pos, Quaternion.identity);

@@ -150,6 +150,13 @@ public abstract class EnemyBase : MonoBehaviour
             transform.position += (Vector3)(cachedSeparation * (separationStrength * dt));
         }
 
+        // Keep enemies inside the arena walls
+        if (ArenaBounds.Instance != null)
+        {
+            Vector2 clamped = ArenaBounds.Instance.ClampPosition(transform.position, hitRadius);
+            transform.position = new Vector3(clamped.x, clamped.y, transform.position.z);
+        }
+
         if (player != null)
         {
             float combinedRadius = hitRadius + playerHitRadius;
