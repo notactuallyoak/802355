@@ -743,13 +743,13 @@ MonoBehaviour:
   maxRunTime: 1200
   startOffsetSeconds: 0
   waves:
-  - label: Swarmer Warm Up
+  - label: Swarmer Light
     bannerText: 
     prefab: {fileID: 4444151971578028042, guid: 681ddf20546e3cb459f13d3f16a668ac, type: 3}
     startTime: 0
-    endTime: 180
-    spawnInterval: 1.2
-    countPerSpawn: 4
+    endTime: 120
+    spawnInterval: 2.4
+    countPerSpawn: 3
     pattern: 0
     patternSpacing: 0
     spawnOnce: 0
@@ -760,10 +760,10 @@ MonoBehaviour:
   - label: Gunner Early
     bannerText: 
     prefab: {fileID: 3587688512889645446, guid: 166852fbc19e2db4dbe15a5ee2e3e82d, type: 3}
-    startTime: 30
+    startTime: 8
     endTime: 360
-    spawnInterval: 5
-    countPerSpawn: 1
+    spawnInterval: 3.5
+    countPerSpawn: 2
     pattern: 0
     patternSpacing: 0
     spawnOnce: 0
@@ -771,26 +771,26 @@ MonoBehaviour:
     timer: 0
     spawnedOnce: 0
     bannerShown: 0
-  - label: Swarmer Mid
-    bannerText: 
-    prefab: {fileID: 4444151971578028042, guid: 681ddf20546e3cb459f13d3f16a668ac, type: 3}
-    startTime: 180
-    endTime: 585
-    spawnInterval: 0.7
-    countPerSpawn: 5
-    pattern: 0
-    patternSpacing: 0
-    spawnOnce: 0
-    pauseOthersWhileActive: 0
-    timer: 0
-    spawnedOnce: 0
-    bannerShown: 0
-  - label: Shotgunner Base
+  - label: Shotgunner Early
     bannerText: 
     prefab: {fileID: 9217578907937761186, guid: 21bb00365c212344dab59e73613f886e, type: 3}
-    startTime: 240
+    startTime: 45
     endTime: 585
-    spawnInterval: 6.5
+    spawnInterval: 5
+    countPerSpawn: 2
+    pattern: 0
+    patternSpacing: 0
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Dasher Base
+    bannerText: 
+    prefab: {fileID: 8261280305499411027, guid: ad4b095d2b4560f4a91aa75ced980759, type: 3}
+    startTime: 75
+    endTime: 585
+    spawnInterval: 5.5
     countPerSpawn: 2
     pattern: 0
     patternSpacing: 0
@@ -802,9 +802,9 @@ MonoBehaviour:
   - label: Brute Base
     bannerText: 
     prefab: {fileID: 6455486766445634525, guid: 52a8229866771e2418cf10f26a481999, type: 3}
-    startTime: 360
+    startTime: 135
     endTime: 585
-    spawnInterval: 11
+    spawnInterval: 9
     countPerSpawn: 1
     pattern: 0
     patternSpacing: 0
@@ -813,26 +813,26 @@ MonoBehaviour:
     timer: 0
     spawnedOnce: 0
     bannerShown: 0
-  - label: Swarmer Late
+  - label: Swarmer Filler
     bannerText: 
     prefab: {fileID: 4444151971578028042, guid: 681ddf20546e3cb459f13d3f16a668ac, type: 3}
-    startTime: 645
-    endTime: 1115
-    spawnInterval: 0.45
-    countPerSpawn: 6
-    pattern: 0
-    patternSpacing: 0
+    startTime: 180
+    endTime: 585
+    spawnInterval: 1.8
+    countPerSpawn: 4
+    pattern: 2
+    patternSpacing: 1.3
     spawnOnce: 0
     pauseOthersWhileActive: 0
     timer: 0
     spawnedOnce: 0
     bannerShown: 0
-  - label: Sniper Late
+  - label: Cross + Sniper
     bannerText: 
-    prefab: {fileID: 1352785832444174580, guid: f6bc0d3debd3eba4fba0ddb56ffc782a, type: 3}
-    startTime: 660
-    endTime: 1115
-    spawnInterval: 8.5
+    prefab: {fileID: 8299779244956197719, guid: aa0a4fe4eb95a734e859e197341baedb, type: 3}
+    startTime: 270
+    endTime: 585
+    spawnInterval: 7.5
     countPerSpawn: 1
     pattern: 0
     patternSpacing: 0
@@ -841,13 +841,13 @@ MonoBehaviour:
     timer: 0
     spawnedOnce: 0
     bannerShown: 0
-  - label: Brute Late
+  - label: Cross + Sniper
     bannerText: 
-    prefab: {fileID: 6455486766445634525, guid: 52a8229866771e2418cf10f26a481999, type: 3}
-    startTime: 720
-    endTime: 1115
-    spawnInterval: 9.5
-    countPerSpawn: 2
+    prefab: {fileID: 1352785832444174580, guid: f6bc0d3debd3eba4fba0ddb56ffc782a, type: 3}
+    startTime: 270
+    endTime: 585
+    spawnInterval: 7.5
+    countPerSpawn: 1
     pattern: 2
     patternSpacing: 1.5
     spawnOnce: 0
@@ -855,15 +855,15 @@ MonoBehaviour:
     timer: 0
     spawnedOnce: 0
     bannerShown: 0
-  - label: Swarm Rush 1
-    bannerText: SWARM RUSH!
-    prefab: {fileID: 4444151971578028042, guid: 681ddf20546e3cb459f13d3f16a668ac, type: 3}
-    startTime: 45
-    endTime: 75
-    spawnInterval: 2.5
-    countPerSpawn: 12
-    pattern: 2
-    patternSpacing: 1.4
+  - label: Late Mix
+    bannerText: 
+    prefab: {fileID: 9217578907937761186, guid: 21bb00365c212344dab59e73613f886e, type: 3}
+    startTime: 645
+    endTime: 1115
+    spawnInterval: 4
+    countPerSpawn: 3
+    pattern: 4
+    patternSpacing: 0
     spawnOnce: 0
     pauseOthersWhileActive: 0
     timer: 0
@@ -872,12 +872,12 @@ MonoBehaviour:
   - label: Gunner Line
     bannerText: FIRING LINE
     prefab: {fileID: 3587688512889645446, guid: 166852fbc19e2db4dbe15a5ee2e3e82d, type: 3}
-    startTime: 120
-    endTime: 150
-    spawnInterval: 6
-    countPerSpawn: 5
+    startTime: 25
+    endTime: 55
+    spawnInterval: 5.5
+    countPerSpawn: 4
     pattern: 3
-    patternSpacing: 1.2
+    patternSpacing: 1.3
     spawnOnce: 0
     pauseOthersWhileActive: 0
     timer: 0
@@ -886,9 +886,9 @@ MonoBehaviour:
   - label: Dasher Pincer
     bannerText: PINCER!
     prefab: {fileID: 8261280305499411027, guid: ad4b095d2b4560f4a91aa75ced980759, type: 3}
-    startTime: 210
-    endTime: 240
-    spawnInterval: 4.5
+    startTime: 60
+    endTime: 90
+    spawnInterval: 5
     countPerSpawn: 4
     pattern: 4
     patternSpacing: 0
@@ -900,10 +900,10 @@ MonoBehaviour:
   - label: Orbiter Trap
     bannerText: ORBIT TRAP
     prefab: {fileID: 7846925076283937956, guid: 50b80f1cfd07c3f4d88103eed1dd7fc5, type: 3}
-    startTime: 300
-    endTime: 340
-    spawnInterval: 18
-    countPerSpawn: 14
+    startTime: 95
+    endTime: 125
+    spawnInterval: 14
+    countPerSpawn: 12
     pattern: 1
     patternSpacing: 0
     spawnOnce: 0
@@ -914,9 +914,9 @@ MonoBehaviour:
   - label: Splitter Breach
     bannerText: BREACH!
     prefab: {fileID: 5575972495651780892, guid: 8a865e93731d0db43a01cc37aebb8ccc, type: 3}
-    startTime: 390
-    endTime: 420
-    spawnInterval: 6
+    startTime: 150
+    endTime: 185
+    spawnInterval: 5.5
     countPerSpawn: 4
     pattern: 4
     patternSpacing: 0
@@ -928,9 +928,9 @@ MonoBehaviour:
   - label: Crossfire
     bannerText: CROSSFIRE
     prefab: {fileID: 8299779244956197719, guid: aa0a4fe4eb95a734e859e197341baedb, type: 3}
-    startTime: 480
-    endTime: 510
-    spawnInterval: 8
+    startTime: 210
+    endTime: 245
+    spawnInterval: 6.5
     countPerSpawn: 4
     pattern: 4
     patternSpacing: 0
@@ -939,15 +939,43 @@ MonoBehaviour:
     timer: 0
     spawnedOnce: 0
     bannerShown: 0
-  - label: Sniper Intro
+  - label: Sniper Wall
     bannerText: SNIPERS!
     prefab: {fileID: 1352785832444174580, guid: f6bc0d3debd3eba4fba0ddb56ffc782a, type: 3}
-    startTime: 540
-    endTime: 570
-    spawnInterval: 7
+    startTime: 280
+    endTime: 315
+    spawnInterval: 6
     countPerSpawn: 3
     pattern: 3
     patternSpacing: 1.8
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Aegis Wall
+    bannerText: SHIELD WALL
+    prefab: {fileID: 6811430817613406595, guid: f49f51de81cfa80469757d7c0e0c2018, type: 3}
+    startTime: 360
+    endTime: 395
+    spawnInterval: 7.5
+    countPerSpawn: 4
+    pattern: 3
+    patternSpacing: 1.4
+    spawnOnce: 0
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: Sweeper Zone
+    bannerText: SWEEP ZONE
+    prefab: {fileID: 9037818223104955879, guid: cff789ee04ef7d34eb9caa9131b46fa7, type: 3}
+    startTime: 450
+    endTime: 485
+    spawnInterval: 9
+    countPerSpawn: 4
+    pattern: 4
+    patternSpacing: 0
     spawnOnce: 0
     pauseOthersWhileActive: 0
     timer: 0
@@ -967,26 +995,12 @@ MonoBehaviour:
     timer: 0
     spawnedOnce: 0
     bannerShown: 0
-  - label: Aegis Wall
-    bannerText: SHIELD WALL
+  - label: Late Aegis
+    bannerText: BREACH!
     prefab: {fileID: 6811430817613406595, guid: f49f51de81cfa80469757d7c0e0c2018, type: 3}
-    startTime: 780
+    startTime: 750
     endTime: 810
-    spawnInterval: 8
-    countPerSpawn: 4
-    pattern: 3
-    patternSpacing: 1.4
-    spawnOnce: 0
-    pauseOthersWhileActive: 0
-    timer: 0
-    spawnedOnce: 0
-    bannerShown: 0
-  - label: Sweeper Zone
-    bannerText: SWEEP ZONE
-    prefab: {fileID: 9037818223104955879, guid: cff789ee04ef7d34eb9caa9131b46fa7, type: 3}
-    startTime: 930
-    endTime: 960
-    spawnInterval: 10
+    spawnInterval: 7.5
     countPerSpawn: 4
     pattern: 4
     patternSpacing: 0
@@ -995,14 +1009,14 @@ MonoBehaviour:
     timer: 0
     spawnedOnce: 0
     bannerShown: 0
-  - label: Final Chaos Ring
-    bannerText: INCOMING!
-    prefab: {fileID: 7846925076283937956, guid: 50b80f1cfd07c3f4d88103eed1dd7fc5, type: 3}
-    startTime: 1050
-    endTime: 1110
-    spawnInterval: 16
-    countPerSpawn: 16
-    pattern: 1
+  - label: Late Chaos
+    bannerText: SWEEP ZONE
+    prefab: {fileID: 9037818223104955879, guid: cff789ee04ef7d34eb9caa9131b46fa7, type: 3}
+    startTime: 920
+    endTime: 980
+    spawnInterval: 8.5
+    countPerSpawn: 4
+    pattern: 4
     patternSpacing: 0
     spawnOnce: 0
     pauseOthersWhileActive: 0
