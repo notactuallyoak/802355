@@ -6,9 +6,12 @@ public class AegisEnemy : EnemyShooterBase
     [SerializeField] private float turnSpeed = 90f;
     [SerializeField] private float shieldHalfAngle = 55f;
     [SerializeField] private float fireCooldown = 2.0f;
+    [SerializeField] private float telegraphDuration = 0.25f;
+    [SerializeField] private float telegraphIntensity = 0.07f;
 
     private float fireTimer;
     private float shieldDotThreshold;
+    private bool telegraphed;
 
     protected override void OnEnable()
     {
@@ -17,6 +20,7 @@ public class AegisEnemy : EnemyShooterBase
         projectileDamage = 3f;
         fireTimer = fireCooldown;
         shieldDotThreshold = Mathf.Cos(shieldHalfAngle * Mathf.Deg2Rad);
+        telegraphed = false;
     }
 
     protected override void OnTick(Vector2 playerPos, float dt, bool updateAI)
@@ -31,10 +35,17 @@ public class AegisEnemy : EnemyShooterBase
         transform.position += (Vector3)(forward * (moveSpeed * dt));
 
         fireTimer -= dt;
+        if (!telegraphed && fireTimer <= telegraphDuration)
+        {
+            StartTelegraph(telegraphDuration, telegraphIntensity);
+            telegraphed = true;
+        }
+
         if (fireTimer <= 0f)
         {
             FireBullet(forward);
             fireTimer = fireCooldown;
+            telegraphed = false;
         }
     }
 

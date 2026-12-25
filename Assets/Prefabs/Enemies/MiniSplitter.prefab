@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwarmerEnemy
   maxHp: 5
-  moveSpeed: 3.6
+  moveSpeed: 4.8
   contactDamage: 1
   hitRadius: 0.28
   useSeparation: 1

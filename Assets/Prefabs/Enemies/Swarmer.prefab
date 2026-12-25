@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwarmerEnemy
   maxHp: 10
-  moveSpeed: 3.2
+  moveSpeed: 4.2
   contactDamage: 1
   hitRadius: 0.38
   useSeparation: 1
@@ -114,4 +114,8 @@ MonoBehaviour:
   flashDuration: 0.05
   deathShakeIntensity: 0.02
   deathShakeDuration: 0.05
+  spawnDuration: 0.25
+  useSpawnOvershoot: 1
   aiUpdateInterval: 5
+  defaultTelegraphDuration: 0.3
+  defaultTelegraphIntensity: 0.14

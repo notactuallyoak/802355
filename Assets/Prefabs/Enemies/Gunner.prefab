@@ -105,22 +105,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunnerEnemy
   maxHp: 40
-  moveSpeed: 2.2
+  moveSpeed: 3
   contactDamage: 2
   hitRadius: 0.42
   useSeparation: 1
-  separationRadius: 0.85
+  separationRadius: 1
   separationStrength: 3.5
   flashDuration: 0.06
   deathShakeIntensity: 0.07
   deathShakeDuration: 0.09
   aiUpdateInterval: 3
+  defaultTelegraphDuration: 0.28
+  defaultTelegraphIntensity: 0.14
   projectilePrefab: {fileID: 8663077164917856671, guid: 1268237d9bc7b114788afd1c678d82db, type: 3}
-  projectileSpeed: 7.5
+  projectileSpeed: 11.5
   projectileDamage: 3
   projectileLifetime: 4
   projectileRadius: 0.16
-  preferredRange: 6
-  fireCooldown: 2.2
-  burstCount: 3
-  burstInterval: 0.2
+  fireInterval: 3
+  preferredRange: 8
+  maxShootRange: 11
+  turnSpeed: 540

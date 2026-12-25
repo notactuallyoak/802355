@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoreBoss
   maxHp: 2250
-  moveSpeed: 1.1
+  moveSpeed: 1.8
   contactDamage: 10
   hitRadius: 0.95
   useSeparation: 0
@@ -121,8 +121,8 @@ MonoBehaviour:
   projectileLifetime: 6
   projectileRadius: 0.2
   projectilePrefabB: {fileID: 1160193708315914395, guid: 5007c47355fb9cc448bb198394acf312, type: 3}
-  ringASpeed: 4.8
-  ringBSpeed: 3.6
+  ringASpeed: 7.5
+  ringBSpeed: 5.5
   bulletsPerRing: 14
   ringCooldown: 2
   ringSpinStep: 12

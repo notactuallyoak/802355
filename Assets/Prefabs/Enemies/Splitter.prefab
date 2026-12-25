@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SplitterEnemy
   maxHp: 40
-  moveSpeed: 2
+  moveSpeed: 2.8
   contactDamage: 2
   hitRadius: 0.45
   useSeparation: 1
@@ -116,7 +116,7 @@ MonoBehaviour:
   deathShakeDuration: 0.08
   aiUpdateInterval: 4
   projectilePrefab: {fileID: 3742771669878439598, guid: b0d3e760a4f9ede42b6beb1444f6c77e, type: 3}
-  projectileSpeed: 5
+  projectileSpeed: 7.5
   projectileDamage: 1
   projectileLifetime: 3.5
   projectileRadius: 0.15

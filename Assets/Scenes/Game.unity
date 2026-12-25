@@ -739,7 +739,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveSpawner
   playerTransform: {fileID: 436174104}
-  spawnRadius: 20
+  spawnRadius: 18
   maxRunTime: 1200
   startOffsetSeconds: 0
   waves:
@@ -873,11 +873,11 @@ MonoBehaviour:
     bannerText: FIRING LINE
     prefab: {fileID: 3587688512889645446, guid: 166852fbc19e2db4dbe15a5ee2e3e82d, type: 3}
     startTime: 25
-    endTime: 55
-    spawnInterval: 5.5
+    endTime: 60
+    spawnInterval: 8
     countPerSpawn: 4
     pattern: 3
-    patternSpacing: 1.3
+    patternSpacing: 1.6
     spawnOnce: 0
     pauseOthersWhileActive: 0
     timer: 0

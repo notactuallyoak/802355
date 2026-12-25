@@ -10,6 +10,7 @@ public class DasherEnemy : EnemyBase
     [SerializeField] private float dashSpeed = 14f;
     [SerializeField] private float dashDuration = 0.35f;
     [SerializeField] private float recoverTime = 0.75f;
+    [SerializeField] private float dashTelegraphIntensity = 0.10f;
 
     private State state;
     private float stateTimer;
@@ -39,6 +40,7 @@ public class DasherEnemy : EnemyBase
                     dashDir = dir;
                     state = State.Charge;
                     stateTimer = chargeTime;
+                    StartTelegraph(chargeTime, dashTelegraphIntensity);
                 }
                 break;
 

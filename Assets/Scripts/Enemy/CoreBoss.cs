@@ -12,11 +12,14 @@ public class CoreBoss : EnemyShooterBase
     [SerializeField] private GameObject minionPrefab;
     [SerializeField] private int minionsPerSummon = 4;
     [SerializeField] private float summonCooldown = 9f;
+    [SerializeField] private float telegraphDuration = 0.45f;
+    [SerializeField] private float telegraphIntensity = 0.14f;
 
     private float ringTimer;
     private float summonTimer;
     private float angleA;
     private float angleB;
+    private bool telegraphed;
 
     private static PlayerController cachedPlayerB;
 
@@ -27,6 +30,7 @@ public class CoreBoss : EnemyShooterBase
         projectileDamage = 6f;
         ringTimer = 1.5f;
         summonTimer = 5f;
+        telegraphed = false;
         if (cachedPlayerB == null)
             cachedPlayerB = FindAnyObjectByType<PlayerController>();
     }
@@ -38,6 +42,12 @@ public class CoreBoss : EnemyShooterBase
             transform.position += (Vector3)(toPlayer.normalized * (moveSpeed * dt));
 
         ringTimer -= dt;
+        if (!telegraphed && ringTimer <= telegraphDuration)
+        {
+            StartTelegraph(telegraphDuration, telegraphIntensity);
+            telegraphed = true;
+        }
+
         if (ringTimer <= 0f)
         {
             float step = 360f / bulletsPerRing;
@@ -49,6 +59,7 @@ public class CoreBoss : EnemyShooterBase
             angleA += ringSpinStep;
             angleB -= ringSpinStep;
             ringTimer = ringCooldown;
+            telegraphed = false;
         }
 
         summonTimer -= dt;

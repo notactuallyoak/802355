@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AegisEnemy
   maxHp: 140
-  moveSpeed: 1.5
+  moveSpeed: 2.1
   contactDamage: 6
   hitRadius: 0.48
   useSeparation: 1
@@ -115,11 +115,15 @@ MonoBehaviour:
   deathShakeIntensity: 0.12
   deathShakeDuration: 0.14
   aiUpdateInterval: 2
+  defaultTelegraphDuration: 0.32
+  defaultTelegraphIntensity: 0.16
   projectilePrefab: {fileID: 7001651382651383830, guid: b6be7bf3762721d40b847f5a07172993, type: 3}
-  projectileSpeed: 6
+  projectileSpeed: 8.5
   projectileDamage: 3
   projectileLifetime: 4
   projectileRadius: 0.16
   turnSpeed: 90
   shieldHalfAngle: 55
   fireCooldown: 2
+  telegraphDuration: 0.25
+  telegraphIntensity: 0.07

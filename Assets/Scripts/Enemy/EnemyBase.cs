@@ -18,8 +18,24 @@ public abstract class EnemyBase : MonoBehaviour
     [SerializeField] protected float deathShakeIntensity = 0.06f;
     [SerializeField] protected float deathShakeDuration = 0.07f;
 
+    [Header("Spawn Effect")]
+    [SerializeField] private float spawnDuration = 0.25f;
+    [SerializeField] private bool useSpawnOvershoot = true;
+
     [Header("Performance")]
     [SerializeField, Min(1)] protected int aiUpdateInterval = 4;
+
+    [Header("Attack Telegraph")]
+    [SerializeField] protected float defaultTelegraphDuration = 0.30f;
+    [SerializeField] protected float defaultTelegraphIntensity = 0.14f;
+
+    private float activeTelegraphTimer;
+    private float activeTelegraphDuration;
+    private float activeTelegraphIntensity;
+    private Vector3 lastTelegraphOffset;
+
+    private float spawnTimer;
+    private Vector3 baseScale;
 
     public float HitRadius => hitRadius;
 
@@ -37,11 +53,11 @@ public abstract class EnemyBase : MonoBehaviour
 
     protected virtual void Awake()
     {
+        baseScale = transform.localScale;
         spriteRenderer = GetComponent<SpriteRenderer>();
         if (spriteRenderer != null)
             defaultMaterial = spriteRenderer.sharedMaterial;
 
-        // Shared once across all enemies (no per-enemy material leaks)
         if (sharedFlashMaterial == null)
         {
             Shader flashShader = Shader.Find("GUI/Text Shader");
@@ -73,6 +89,12 @@ public abstract class EnemyBase : MonoBehaviour
         }
 
         if (EnemyManager.Instance != null) EnemyManager.Instance.Register(this);
+
+        activeTelegraphTimer = 0f;
+        lastTelegraphOffset = Vector3.zero;
+
+        spawnTimer = spawnDuration;
+        transform.localScale = spawnDuration > 0f ? Vector3.zero : baseScale;
     }
 
     protected virtual void OnDisable()
@@ -81,10 +103,25 @@ public abstract class EnemyBase : MonoBehaviour
             spriteRenderer.sharedMaterial = defaultMaterial;
 
         if (EnemyManager.Instance != null) EnemyManager.Instance.Unregister(this);
+
+        if (lastTelegraphOffset.sqrMagnitude > 0f)
+        {
+            transform.position -= lastTelegraphOffset;
+            lastTelegraphOffset = Vector3.zero;
+        }
+
+        spawnTimer = 0f;
+        transform.localScale = baseScale;
     }
 
     public void Tick(int enemyIndex, Vector2 playerPos, PlayerController player, float playerHitRadius, float dt)
     {
+        if (lastTelegraphOffset.sqrMagnitude > 0f)
+        {
+            transform.position -= lastTelegraphOffset;
+            lastTelegraphOffset = Vector3.zero;
+        }
+
         if (flashTimer > 0f)
         {
             flashTimer -= dt;
@@ -113,7 +150,6 @@ public abstract class EnemyBase : MonoBehaviour
             transform.position += (Vector3)(cachedSeparation * (separationStrength * dt));
         }
 
-        // Pure math contact damage check
         if (player != null)
         {
             float combinedRadius = hitRadius + playerHitRadius;
@@ -123,6 +159,43 @@ public abstract class EnemyBase : MonoBehaviour
                 player.TakeDamage(contactDamage);
             }
         }
+
+        float scaleMultiplier = 1f;
+
+        if (spawnTimer > 0f)
+        {
+            spawnTimer -= dt;
+            float t = 1f - Mathf.Clamp01(spawnTimer / Mathf.Max(0.01f, spawnDuration));
+
+            if (useSpawnOvershoot)
+            {
+                // Stronger Ease-Out Back: shoots up to ~1.35x then snaps back to 1.0x
+                const float c1 = 3.2f;
+                const float c3 = c1 + 1f;
+                float p = t - 1f;
+                scaleMultiplier = 1f + c3 * p * p * p + c1 * p * p;
+            }
+            else
+            {
+                // Fast Ease-Out Expo curve (clearly curved, not linear)
+                scaleMultiplier = t >= 1f ? 1f : 1f - Mathf.Pow(2f, -10f * t);
+            }
+        }
+
+        if (activeTelegraphTimer > 0f)
+        {
+            activeTelegraphTimer -= dt;
+            float progress = 1f - Mathf.Clamp01(activeTelegraphTimer / Mathf.Max(0.01f, activeTelegraphDuration));
+
+            float amp = activeTelegraphIntensity * (0.7f + 0.6f * progress);
+            Vector2 jitter = Random.insideUnitCircle.normalized * amp;
+            lastTelegraphOffset = new Vector3(jitter.x, jitter.y, 0f);
+            transform.position += lastTelegraphOffset;
+
+            scaleMultiplier *= (1f + 0.15f * progress);
+        }
+
+        transform.localScale = baseScale * scaleMultiplier;
     }
 
     protected abstract void OnTick(Vector2 playerPos, float dt, bool updateAI);
@@ -151,7 +224,13 @@ public abstract class EnemyBase : MonoBehaviour
         if (CameraShake.Instance != null && deathShakeIntensity > 0f)
             CameraShake.Instance.Shake(deathShakeIntensity, deathShakeDuration);
 
-        // TODO: Drop EXP gem here later
         ObjectPoolManager.Instance.Despawn(gameObject);
+    }
+
+    protected void StartTelegraph(float duration = -1f, float intensity = -1f)
+    {
+        activeTelegraphDuration = duration > 0f ? duration : defaultTelegraphDuration;
+        activeTelegraphIntensity = intensity > 0f ? intensity : defaultTelegraphIntensity;
+        activeTelegraphTimer = activeTelegraphDuration;
     }
 }

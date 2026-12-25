@@ -105,18 +105,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShotgunnerEnemy
   maxHp: 70
-  moveSpeed: 1.8
+  moveSpeed: 2.5
   contactDamage: 2
   hitRadius: 0.45
   useSeparation: 1
-  separationRadius: 0.9
+  separationRadius: 1.1
   separationStrength: 3.5
   flashDuration: 0.06
   deathShakeIntensity: 0.07
   deathShakeDuration: 0.09
   aiUpdateInterval: 3
+  defaultTelegraphDuration: 0.65
+  defaultTelegraphIntensity: 0.22
   projectilePrefab: {fileID: 3892084428492732100, guid: bd0c34bed17972c40b71a5e9c63288a2, type: 3}
-  projectileSpeed: 6.5
+  projectileSpeed: 11.5
   projectileDamage: 3
   projectileLifetime: 2.5
   projectileRadius: 0.16
@@ -125,3 +127,4 @@ MonoBehaviour:
   chargeTime: 0.65
   pellets: 5
   totalSpreadAngle: 48
+  telegraphIntensity: 0.09

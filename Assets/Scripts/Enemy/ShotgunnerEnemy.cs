@@ -8,6 +8,7 @@ public class ShotgunnerEnemy : EnemyShooterBase
     [SerializeField] private float chargeTime = 0.65f;
     [SerializeField] private int pellets = 5;
     [SerializeField] private float totalSpreadAngle = 48f;
+    [SerializeField] private float telegraphIntensity = 0.09f;
 
     private float timer;
     private float chargeTimer;
@@ -55,6 +56,7 @@ public class ShotgunnerEnemy : EnemyShooterBase
         {
             charging = true;
             chargeTimer = chargeTime;
+            StartTelegraph(chargeTime, telegraphIntensity);
         }
     }
 }

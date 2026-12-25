@@ -8,11 +8,14 @@ public class SweeperEnemy : EnemyShooterBase
     [SerializeField] private int sweepCount = 10;
     [SerializeField] private float stepAngle = 10f;
     [SerializeField] private float shotInterval = 0.08f;
+    [SerializeField] private float telegraphDuration = 0.35f;
+    [SerializeField] private float telegraphIntensity = 0.10f;
 
     private float timer;
     private float shotTimer;
     private int shotsLeft;
     private float baseAngle;
+    private bool telegraphed;
 
     protected override void OnEnable()
     {
@@ -21,6 +24,7 @@ public class SweeperEnemy : EnemyShooterBase
         projectileSpeed = 9f;
         timer = Random.Range(1f, cooldown);
         shotsLeft = 0;
+        telegraphed = false;
     }
 
     protected override void OnTick(Vector2 playerPos, float dt, bool updateAI)
@@ -48,12 +52,19 @@ public class SweeperEnemy : EnemyShooterBase
             transform.position += (Vector3)(dir * (moveSpeed * dt));
 
         timer -= dt;
+        if (!telegraphed && timer <= telegraphDuration)
+        {
+            StartTelegraph(telegraphDuration, telegraphIntensity);
+            telegraphed = true;
+        }
+
         if (timer <= 0f)
         {
             baseAngle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 45f;
             shotsLeft = sweepCount;
             shotTimer = 0f;
             timer = cooldown;
+            telegraphed = false;
         }
     }
 }

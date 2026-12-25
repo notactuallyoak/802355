@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrossEnemy
   maxHp: 90
-  moveSpeed: 1.6
+  moveSpeed: 2.3
   contactDamage: 3
   hitRadius: 0.45
   useSeparation: 1
@@ -115,10 +115,14 @@ MonoBehaviour:
   deathShakeIntensity: 0.8
   deathShakeDuration: 0.1
   aiUpdateInterval: 3
+  defaultTelegraphDuration: 0.55
+  defaultTelegraphIntensity: 0.32
   projectilePrefab: {fileID: 7613427415915593740, guid: b5efb59475133a542a73c5a2a3228ad4, type: 3}
-  projectileSpeed: 5.5
+  projectileSpeed: 8.5
   projectileDamage: 4
   projectileLifetime: 4.5
   projectileRadius: 0.18
   fireCooldown: 2
   rotateEachShot: 0
+  telegraphDuration: 0.28
+  telegraphIntensity: 0.07

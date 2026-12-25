@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SweeperEnemy
   maxHp: 200
-  moveSpeed: 1.8
+  moveSpeed: 2.5
   contactDamage: 4
   hitRadius: 0.48
   useSeparation: 1
@@ -115,8 +115,10 @@ MonoBehaviour:
   deathShakeIntensity: 0.14
   deathShakeDuration: 0.16
   aiUpdateInterval: 2
+  defaultTelegraphDuration: 0.45
+  defaultTelegraphIntensity: 0.24
   projectilePrefab: {fileID: 1296613067425921639, guid: cefa6929da8c1cf4c842bac7ad880bb3, type: 3}
-  projectileSpeed: 9
+  projectileSpeed: 13.5
   projectileDamage: 9
   projectileLifetime: 3.5
   projectileRadius: 0.18
@@ -125,3 +127,5 @@ MonoBehaviour:
   sweepCount: 10
   stepAngle: 10
   shotInterval: 0.08
+  telegraphDuration: 0.35
+  telegraphIntensity: 0.1

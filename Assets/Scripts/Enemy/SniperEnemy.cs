@@ -8,6 +8,7 @@ public class SniperEnemy : EnemyShooterBase
     [SerializeField] private float cooldown = 3.5f;
     [SerializeField] private float aimTime = 1.0f;
     [SerializeField] private float lockTime = 0.35f;
+    [SerializeField] private float telegraphIntensity = 0.05f;
 
     private LineRenderer laser;
     private float timer;
@@ -72,6 +73,7 @@ public class SniperEnemy : EnemyShooterBase
             {
                 phase = 2;
                 phaseTimer = lockTime;
+                StartTelegraph(lockTime, telegraphIntensity);
             }
             return;
         }

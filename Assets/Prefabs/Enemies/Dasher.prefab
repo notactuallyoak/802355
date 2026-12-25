@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DasherEnemy
   maxHp: 30
-  moveSpeed: 2.6
+  moveSpeed: 3.6
   contactDamage: 5
   hitRadius: 0.4
   useSeparation: 1
@@ -115,8 +115,11 @@ MonoBehaviour:
   deathShakeIntensity: 0.05
   deathShakeDuration: 0.07
   aiUpdateInterval: 2
+  defaultTelegraphDuration: 0.55
+  defaultTelegraphIntensity: 0.24
   dashTriggerRange: 5.5
   chargeTime: 0.55
   dashSpeed: 14
   dashDuration: 0.35
   recoverTime: 0.75
+  dashTelegraphIntensity: 0.1
