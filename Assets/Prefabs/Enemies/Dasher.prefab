@@ -119,9 +119,10 @@ MonoBehaviour:
   aiUpdateInterval: 2
   defaultTelegraphDuration: 0.55
   defaultTelegraphIntensity: 0.24
-  dashTriggerRange: 5.5
+  chaseSpeedMultiplier: 1.5
+  dashTriggerRange: 7.5
   chargeTime: 0.55
-  dashSpeed: 14
-  dashDuration: 0.35
-  recoverTime: 0.75
+  dashSpeed: 20
+  dashDuration: 0.4
+  recoverTime: 0.6
   dashTelegraphIntensity: 0.1

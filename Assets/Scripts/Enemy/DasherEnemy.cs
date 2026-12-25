@@ -5,16 +5,24 @@ public class DasherEnemy : EnemyBase
     private enum State { Chase, Charge, Dash, Recover }
 
     [Header("Dasher")]
-    [SerializeField] private float dashTriggerRange = 5.5f;
-    [SerializeField] private float chargeTime = 0.55f;
-    [SerializeField] private float dashSpeed = 14f;
-    [SerializeField] private float dashDuration = 0.35f;
-    [SerializeField] private float recoverTime = 0.75f;
-    [SerializeField] private float dashTelegraphIntensity = 0.10f;
+    [SerializeField] private float chaseSpeedMultiplier = 1.35f;
+    [SerializeField] private float dashTriggerRange = 7.5f;
+    [SerializeField] private float chargeTime = 0.5f;
+    [SerializeField] private float dashSpeed = 22f;
+    [SerializeField] private float dashDuration = 0.4f;
+    [SerializeField] private float recoverTime = 0.45f;
+    [SerializeField] private float dashTelegraphIntensity = 0.24f;
 
     private State state;
     private float stateTimer;
     private Vector2 dashDir;
+    private bool baseUseSeparation;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        baseUseSeparation = useSeparation;
+    }
 
     protected override void OnEnable()
     {
@@ -22,6 +30,7 @@ public class DasherEnemy : EnemyBase
         contactDamage = 5f;
         state = State.Chase;
         stateTimer = 0f;
+        useSeparation = baseUseSeparation;
     }
 
     protected override void OnTick(Vector2 playerPos, float dt, bool updateAI)
@@ -33,7 +42,7 @@ public class DasherEnemy : EnemyBase
         switch (state)
         {
             case State.Chase:
-                transform.position += (Vector3)(dir * (moveSpeed * dt));
+                transform.position += (Vector3)(dir * (moveSpeed * chaseSpeedMultiplier * dt));
                 RotateToward(dir);
                 if (sqrDist <= dashTriggerRange * dashTriggerRange)
                 {
@@ -51,6 +60,7 @@ public class DasherEnemy : EnemyBase
                 {
                     state = State.Dash;
                     stateTimer = dashDuration;
+                    useSeparation = false; // Slice cleanly through crowds
                 }
                 break;
 
@@ -61,6 +71,7 @@ public class DasherEnemy : EnemyBase
                 {
                     state = State.Recover;
                     stateTimer = recoverTime;
+                    useSeparation = baseUseSeparation;
                 }
                 break;
 

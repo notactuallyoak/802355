@@ -120,7 +120,7 @@ MonoBehaviour:
   defaultTelegraphDuration: 0.3
   defaultTelegraphIntensity: 0.14
   projectilePrefab: {fileID: 3742771669878439598, guid: b0d3e760a4f9ede42b6beb1444f6c77e, type: 3}
-  projectileSpeed: 7.5
+  projectileSpeed: 11.5
   projectileDamage: 1
   projectileLifetime: 3.5
   projectileRadius: 0.15
