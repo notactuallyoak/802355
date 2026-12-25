@@ -104,14 +104,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b82f3955936e4f2449999990c98167f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PrismBoss
-  maxHp: 5
-  moveSpeed: 3
-  contactDamage: 1
-  hitRadius: 0.45
-  useSeparation: 1
-  separationRadius: 0.85
-  separationStrength: 3.5
-  aiUpdateInterval: 2
+  maxHp: 4500
+  moveSpeed: 1.2
+  contactDamage: 10
+  hitRadius: 0.95
+  useSeparation: 0
+  separationRadius: 0
+  separationStrength: 0
+  flashDuration: 0.08
+  deathShakeIntensity: 0.3
+  deathShakeDuration: 0.35
+  aiUpdateInterval: 1
   projectilePrefab: {fileID: 7410869541993139510, guid: 0db50c5f8b182234dbc8c042aa4f4259, type: 3}
   projectileSpeed: 6
   projectileDamage: 3

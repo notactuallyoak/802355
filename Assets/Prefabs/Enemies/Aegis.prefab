@@ -104,14 +104,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25c116d3eba1c2346a85da848d068935, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AegisEnemy
-  maxHp: 5
-  moveSpeed: 3
-  contactDamage: 1
-  hitRadius: 0.45
+  maxHp: 140
+  moveSpeed: 1.5
+  contactDamage: 6
+  hitRadius: 0.48
   useSeparation: 1
-  separationRadius: 0.85
-  separationStrength: 3.5
-  aiUpdateInterval: 4
+  separationRadius: 0.95
+  separationStrength: 4
+  flashDuration: 0.06
+  deathShakeIntensity: 0.12
+  deathShakeDuration: 0.14
+  aiUpdateInterval: 2
   projectilePrefab: {fileID: 7001651382651383830, guid: b6be7bf3762721d40b847f5a07172993, type: 3}
   projectileSpeed: 6
   projectileDamage: 3

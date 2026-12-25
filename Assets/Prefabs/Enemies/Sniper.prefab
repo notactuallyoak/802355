@@ -215,14 +215,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02c0bbd0ba795be4a9ea29cc7d1c867d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SniperEnemy
-  maxHp: 5
-  moveSpeed: 3
-  contactDamage: 1
-  hitRadius: 0.45
+  maxHp: 50
+  moveSpeed: 2
+  contactDamage: 2
+  hitRadius: 0.4
   useSeparation: 1
   separationRadius: 0.85
-  separationStrength: 3.5
-  aiUpdateInterval: 4
+  separationStrength: 3
+  flashDuration: 0.06
+  deathShakeIntensity: 0.07
+  deathShakeDuration: 0.09
+  aiUpdateInterval: 2
   projectilePrefab: {fileID: 776043591524166647, guid: 7fec17393ee6875438a3db538a770303, type: 3}
   projectileSpeed: 15
   projectileDamage: 3

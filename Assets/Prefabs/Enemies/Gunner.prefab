@@ -104,14 +104,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 260257b6c8981d84980e45c16637207d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunnerEnemy
-  maxHp: 5
-  moveSpeed: 3
-  contactDamage: 1
-  hitRadius: 0.45
+  maxHp: 40
+  moveSpeed: 2.2
+  contactDamage: 2
+  hitRadius: 0.42
   useSeparation: 1
-  separationRadius: 1
+  separationRadius: 0.85
   separationStrength: 3.5
-  aiUpdateInterval: 4
+  flashDuration: 0.06
+  deathShakeIntensity: 0.07
+  deathShakeDuration: 0.09
+  aiUpdateInterval: 3
   projectilePrefab: {fileID: 8663077164917856671, guid: 1268237d9bc7b114788afd1c678d82db, type: 3}
   projectileSpeed: 8
   projectileDamage: 3

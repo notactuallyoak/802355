@@ -104,14 +104,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad12c7ef731c4a24bae42412c32bcfd5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoreBoss
-  maxHp: 5
-  moveSpeed: 3
-  contactDamage: 1
-  hitRadius: 0.45
-  useSeparation: 1
-  separationRadius: 0.85
-  separationStrength: 3.5
-  aiUpdateInterval: 2
+  maxHp: 2250
+  moveSpeed: 1.1
+  contactDamage: 10
+  hitRadius: 0.95
+  useSeparation: 0
+  separationRadius: 0
+  separationStrength: 0
+  flashDuration: 0.08
+  deathShakeIntensity: 0.25
+  deathShakeDuration: 0.28
+  aiUpdateInterval: 1
   projectilePrefab: {fileID: 5074944589280355890, guid: ae2429614ffab73469371f2167aaa51d, type: 3}
   projectileSpeed: 6
   projectileDamage: 3

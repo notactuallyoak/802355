@@ -104,14 +104,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27ba4d7af9893a041b04c47deefdd80f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrbiterEnemy
-  maxHp: 5
-  moveSpeed: 3
+  maxHp: 20
+  moveSpeed: 0
   contactDamage: 1
-  hitRadius: 0.45
-  useSeparation: 1
-  separationRadius: 0.85
-  separationStrength: 3.5
-  aiUpdateInterval: 4
+  hitRadius: 0.42
+  useSeparation: 0
+  separationRadius: 0
+  separationStrength: 0
+  flashDuration: 0.05
+  deathShakeIntensity: 0.03
+  deathShakeDuration: 0.05
+  aiUpdateInterval: 2
   orbitSpeedDeg: 65
   shrinkRate: 0.35
   minRadius: 0.6

@@ -104,14 +104,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0df64ecfa6e8ba408340c7f9e3c26f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SweeperEnemy
-  maxHp: 5
-  moveSpeed: 3
-  contactDamage: 1
-  hitRadius: 0.45
+  maxHp: 200
+  moveSpeed: 1.8
+  contactDamage: 4
+  hitRadius: 0.48
   useSeparation: 1
-  separationRadius: 0.85
+  separationRadius: 0.95
   separationStrength: 3.5
-  aiUpdateInterval: 4
+  flashDuration: 0.06
+  deathShakeIntensity: 0.14
+  deathShakeDuration: 0.16
+  aiUpdateInterval: 2
   projectilePrefab: {fileID: 1296613067425921639, guid: cefa6929da8c1cf4c842bac7ad880bb3, type: 3}
   projectileSpeed: 6
   projectileDamage: 3

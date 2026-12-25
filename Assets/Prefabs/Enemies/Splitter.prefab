@@ -104,13 +104,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56ce765848a9f76478e811b689da1c0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SplitterEnemy
-  maxHp: 5
-  moveSpeed: 3
-  contactDamage: 1
+  maxHp: 40
+  moveSpeed: 2
+  contactDamage: 2
   hitRadius: 0.45
   useSeparation: 1
   separationRadius: 0.85
   separationStrength: 3.5
+  flashDuration: 0.06
+  deathShakeIntensity: 0.06
+  deathShakeDuration: 0.08
   aiUpdateInterval: 4
   projectilePrefab: {fileID: 3742771669878439598, guid: b0d3e760a4f9ede42b6beb1444f6c77e, type: 3}
   projectileSpeed: 6

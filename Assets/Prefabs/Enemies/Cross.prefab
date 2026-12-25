@@ -104,14 +104,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 681dfc094f20e544b8c945c8e49b45d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrossEnemy
-  maxHp: 5
-  moveSpeed: 3
-  contactDamage: 1
+  maxHp: 90
+  moveSpeed: 1.6
+  contactDamage: 3
   hitRadius: 0.45
   useSeparation: 1
-  separationRadius: 0.85
+  separationRadius: 0.9
   separationStrength: 3.5
-  aiUpdateInterval: 4
+  flashDuration: 0.06
+  deathShakeIntensity: 0.8
+  deathShakeDuration: 0.1
+  aiUpdateInterval: 3
   projectilePrefab: {fileID: 7613427415915593740, guid: b5efb59475133a542a73c5a2a3228ad4, type: 3}
   projectileSpeed: 6
   projectileDamage: 3

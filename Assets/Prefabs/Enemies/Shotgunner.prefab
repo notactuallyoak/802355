@@ -104,14 +104,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1836451839dbaf4b9f2d8bf0114280d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShotgunnerEnemy
-  maxHp: 5
-  moveSpeed: 3
-  contactDamage: 1
+  maxHp: 70
+  moveSpeed: 1.8
+  contactDamage: 2
   hitRadius: 0.45
   useSeparation: 1
-  separationRadius: 0.85
+  separationRadius: 0.9
   separationStrength: 3.5
-  aiUpdateInterval: 4
+  flashDuration: 0.06
+  deathShakeIntensity: 0.07
+  deathShakeDuration: 0.09
+  aiUpdateInterval: 3
   projectilePrefab: {fileID: 3892084428492732100, guid: bd0c34bed17972c40b71a5e9c63288a2, type: 3}
   projectileSpeed: 8
   projectileDamage: 3

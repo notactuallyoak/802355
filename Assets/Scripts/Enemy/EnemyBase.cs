@@ -13,22 +13,46 @@ public abstract class EnemyBase : MonoBehaviour
     [SerializeField] protected float separationRadius = 0.85f;
     [SerializeField] protected float separationStrength = 3.5f;
 
+    [Header("Hit Flash & Juice")]
+    [SerializeField] protected float flashDuration = 0.06f;
+    [SerializeField] protected float deathShakeIntensity = 0.06f;
+    [SerializeField] protected float deathShakeDuration = 0.07f;
+
     [Header("Performance")]
     [SerializeField, Min(1)] protected int aiUpdateInterval = 4;
 
     public float HitRadius => hitRadius;
 
     private static int spawnOffsetCounter;
-    private int aiFrameOffset;
+    private static Material sharedFlashMaterial;
 
+    private int aiFrameOffset;
     protected float currentHp;
     private Vector2 knockbackVelocity;
     private Vector2 cachedSeparation;
+
     private SpriteRenderer spriteRenderer;
+    private Material defaultMaterial;
+    private float flashTimer;
 
     protected virtual void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
+        if (spriteRenderer != null)
+            defaultMaterial = spriteRenderer.sharedMaterial;
+
+        // Shared once across all enemies (no per-enemy material leaks)
+        if (sharedFlashMaterial == null)
+        {
+            Shader flashShader = Shader.Find("GUI/Text Shader");
+            if (flashShader != null)
+            {
+                sharedFlashMaterial = new Material(flashShader)
+                {
+                    color = Color.white
+                };
+            }
+        }
     }
 
     protected virtual void OnEnable()
@@ -36,15 +60,16 @@ public abstract class EnemyBase : MonoBehaviour
         currentHp = maxHp;
         knockbackVelocity = Vector2.zero;
         cachedSeparation = Vector2.zero;
+        flashTimer = 0f;
 
         int id = spawnOffsetCounter++;
         int interval = Mathf.Max(1, aiUpdateInterval);
         aiFrameOffset = id % interval;
 
-        // Prevent Z-fighting / flickering when sprites overlap
         if (spriteRenderer != null)
         {
             spriteRenderer.sortingOrder = id & 1023;
+            spriteRenderer.sharedMaterial = defaultMaterial;
         }
 
         if (EnemyManager.Instance != null) EnemyManager.Instance.Register(this);
@@ -52,11 +77,21 @@ public abstract class EnemyBase : MonoBehaviour
 
     protected virtual void OnDisable()
     {
+        if (spriteRenderer != null && defaultMaterial != null)
+            spriteRenderer.sharedMaterial = defaultMaterial;
+
         if (EnemyManager.Instance != null) EnemyManager.Instance.Unregister(this);
     }
 
     public void Tick(int enemyIndex, Vector2 playerPos, PlayerController player, float playerHitRadius, float dt)
     {
+        if (flashTimer > 0f)
+        {
+            flashTimer -= dt;
+            if (flashTimer <= 0f && spriteRenderer != null)
+                spriteRenderer.sharedMaterial = defaultMaterial;
+        }
+
         if (knockbackVelocity.sqrMagnitude > 0.01f)
         {
             transform.position += (Vector3)(knockbackVelocity * dt);
@@ -99,6 +134,12 @@ public abstract class EnemyBase : MonoBehaviour
         currentHp -= damage;
         knockbackVelocity += knockback;
 
+        if (spriteRenderer != null && sharedFlashMaterial != null)
+        {
+            spriteRenderer.sharedMaterial = sharedFlashMaterial;
+            flashTimer = flashDuration;
+        }
+
         if (currentHp <= 0f)
         {
             Die();
@@ -107,6 +148,9 @@ public abstract class EnemyBase : MonoBehaviour
 
     protected virtual void Die()
     {
+        if (CameraShake.Instance != null && deathShakeIntensity > 0f)
+            CameraShake.Instance.Shake(deathShakeIntensity, deathShakeDuration);
+
         // TODO: Drop EXP gem here later
         ObjectPoolManager.Instance.Despawn(gameObject);
     }

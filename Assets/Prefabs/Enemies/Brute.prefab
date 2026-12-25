@@ -104,14 +104,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04c3821f51c33444a9cf128c13dc5970, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BruteEnemy
-  maxHp: 5
-  moveSpeed: 3
-  contactDamage: 1
-  hitRadius: 0.45
+  maxHp: 150
+  moveSpeed: 1.3
+  contactDamage: 4
+  hitRadius: 0.5
   useSeparation: 1
-  separationRadius: 0.85
-  separationStrength: 3.5
-  aiUpdateInterval: 4
+  separationRadius: 1
+  separationStrength: 4
+  flashDuration: 0.06
+  deathShakeIntensity: 0.1
+  deathShakeDuration: 0.12
+  aiUpdateInterval: 3
   projectilePrefab: {fileID: 6816763994861888932, guid: c4a0722a2d78d3b4d9744a6aea4997b1, type: 3}
   projectileSpeed: 6
   projectileDamage: 3
