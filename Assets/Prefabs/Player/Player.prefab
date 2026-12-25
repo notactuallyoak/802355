@@ -627,10 +627,15 @@ MonoBehaviour:
   baseRegenInterval: 6
   regenIntervalReductionPerLevel: 0.8
   minRegenInterval: 1.5
-  shieldVisual: {fileID: 6632692839324512949, guid: d821d7efd77d7d44582af70d63bb74ef, type: 3}
+  shieldVisual: {fileID: 0}
   baseShieldCooldown: 14
   shieldCooldownReductionPerLevel: 2
   minShieldCooldown: 4
+  shieldRingRadius: 1
+  shieldRingWidth: 0.08
+  shieldRingSegments: 16
+  shieldRingColor: {r: 0.25, g: 0.9, b: 1, a: 0.9}
+  shieldRingSortingOrder: 1500
   afterburnerBaseDamage: 8
   afterburnerDamagePerLevel: 4
   afterburnerRadius: 2.6

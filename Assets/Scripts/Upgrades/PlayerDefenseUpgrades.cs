@@ -9,10 +9,17 @@ public class PlayerDefenseUpgrades : MonoBehaviour
     [SerializeField] private float minRegenInterval = 1.5f;
 
     [Header("Energy Shield (Block 1 Hit)")]
-    [SerializeField] private GameObject shieldVisual; // Optional ring sprite around player
+    private GameObject shieldVisual; // Optional custom sprite; leave empty for auto ring
     [SerializeField] private float baseShieldCooldown = 14f;
     [SerializeField] private float shieldCooldownReductionPerLevel = 2f;
     [SerializeField] private float minShieldCooldown = 4f;
+
+    [Header("Auto Shield Ring Visual")]
+    [SerializeField] private float shieldRingRadius = 0.85f;
+    [SerializeField] private float shieldRingWidth = 0.08f;
+    [SerializeField] private int shieldRingSegments = 24;
+    [SerializeField] private Color shieldRingColor = new Color(0.25f, 0.9f, 1f, 0.9f);
+    [SerializeField] private int shieldRingSortingOrder = 1500;
 
     [Header("Afterburner (Dash Fire Wave)")]
     [SerializeField] private float afterburnerBaseDamage = 8f;
@@ -21,6 +28,7 @@ public class PlayerDefenseUpgrades : MonoBehaviour
     [SerializeField] private float afterburnerKnockback = 6f;
 
     private PlayerStats stats;
+    private LineRenderer autoShieldRing;
 
     private int autoRepairLevel;
     private float regenTimer;
@@ -36,17 +44,59 @@ public class PlayerDefenseUpgrades : MonoBehaviour
     private void Awake()
     {
         stats = GetComponent<PlayerStats>();
-        if (shieldVisual != null) shieldVisual.SetActive(false);
+
+        if (shieldVisual == null)
+            CreateAutoShieldRing();
+
+        SetShieldVisualActive(false);
     }
 
     private void OnEnable()
     {
         UpgradeManager.OnUpgradeApplied += HandleUpgradeApplied;
+        SetShieldVisualActive(IsShieldReady);
     }
 
     private void OnDisable()
     {
         UpgradeManager.OnUpgradeApplied -= HandleUpgradeApplied;
+    }
+
+    private void CreateAutoShieldRing()
+    {
+        GameObject ringObj = new GameObject("AutoShieldRingFX");
+        ringObj.transform.SetParent(transform, false);
+
+        autoShieldRing = ringObj.AddComponent<LineRenderer>();
+        autoShieldRing.useWorldSpace = false; // Follows the player automatically
+        autoShieldRing.loop = true;
+        autoShieldRing.positionCount = shieldRingSegments;
+        autoShieldRing.startWidth = shieldRingWidth;
+        autoShieldRing.endWidth = shieldRingWidth;
+        autoShieldRing.startColor = shieldRingColor;
+        autoShieldRing.endColor = shieldRingColor;
+        autoShieldRing.sortingOrder = shieldRingSortingOrder;
+        autoShieldRing.material = new Material(Shader.Find("Sprites/Default"));
+
+        for (int i = 0; i < shieldRingSegments; i++)
+        {
+            float rad = (i * (360f / shieldRingSegments)) * Mathf.Deg2Rad;
+            autoShieldRing.SetPosition(i, new Vector3(
+                Mathf.Cos(rad) * shieldRingRadius,
+                Mathf.Sin(rad) * shieldRingRadius,
+                0f
+            ));
+        }
+
+        autoShieldRing.enabled = false;
+    }
+
+    private void SetShieldVisualActive(bool active)
+    {
+        if (shieldVisual != null)
+            shieldVisual.SetActive(active);
+        if (autoShieldRing != null)
+            autoShieldRing.enabled = active;
     }
 
     private void HandleUpgradeApplied(UpgradeId id, int newLevel)
@@ -63,7 +113,7 @@ public class PlayerDefenseUpgrades : MonoBehaviour
                 {
                     shieldReady = true;
                     shieldTimer = 0f;
-                    if (shieldVisual != null) shieldVisual.SetActive(true);
+                    SetShieldVisualActive(true);
                 }
                 break;
 
@@ -96,7 +146,7 @@ public class PlayerDefenseUpgrades : MonoBehaviour
             if (shieldTimer <= 0f)
             {
                 shieldReady = true;
-                if (shieldVisual != null) shieldVisual.SetActive(true);
+                SetShieldVisualActive(true);
             }
         }
     }
@@ -108,7 +158,7 @@ public class PlayerDefenseUpgrades : MonoBehaviour
 
         shieldReady = false;
         shieldTimer = Mathf.Max(minShieldCooldown, baseShieldCooldown - (shieldLevel - 1) * shieldCooldownReductionPerLevel);
-        if (shieldVisual != null) shieldVisual.SetActive(false);
+        SetShieldVisualActive(false);
         return true;
     }
 
