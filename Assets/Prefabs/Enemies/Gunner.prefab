@@ -104,7 +104,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 260257b6c8981d84980e45c16637207d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunnerEnemy
-  maxHp: 40
+  maxHp: 30
   moveSpeed: 3
   contactDamage: 2
   hitRadius: 0.42
@@ -137,7 +137,7 @@ MonoBehaviour:
   projectileLifetime: 4
   projectileRadius: 0.15
   fireRange: 11
-  fireCooldown: 1.6
+  fireCooldown: 2
   telegraphDuration: 0.28
   telegraphIntensity: 0.14
   preferredRange: 8

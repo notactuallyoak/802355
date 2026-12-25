@@ -42,6 +42,13 @@ public class WaveSpawner : MonoBehaviour
     [SerializeField] private float maxRunTime = 1200f;
     [SerializeField] private float startOffsetSeconds = 0f;
 
+    [Header("Auto Difficulty Scaling")]
+    [SerializeField] private float hpScalePerMinute = 0.05f;    // +5% HP per minute
+    [SerializeField] private float speedScalePerMinute = 0.02f; // +2% speed per minute
+
+    public float DifficultyHpMultiplier => 1f + (ElapsedTime / 60f) * hpScalePerMinute;
+    public float DifficultySpeedMultiplier => 1f + (ElapsedTime / 60f) * speedScalePerMinute;
+
     [Header("Waves")]
     [SerializeField] private List<WaveEntry> waves = new();
 
@@ -228,8 +235,15 @@ public class WaveSpawner : MonoBehaviour
     private GameObject SpawnPrefab(GameObject prefab, Vector2 pos)
     {
         pos = ClampToArena(pos);
-        if (ObjectPoolManager.Instance != null)
-            return ObjectPoolManager.Instance.Spawn(prefab, pos, Quaternion.identity);
-        return Instantiate(prefab, pos, Quaternion.identity);
+        GameObject go = ObjectPoolManager.Instance != null
+            ? ObjectPoolManager.Instance.Spawn(prefab, pos, Quaternion.identity)
+            : Instantiate(prefab, pos, Quaternion.identity);
+
+        if (go != null && go.TryGetComponent(out EnemyBase enemy))
+        {
+            enemy.ApplyDifficultyScaling(DifficultyHpMultiplier, DifficultySpeedMultiplier);
+        }
+
+        return go;
     }
 }

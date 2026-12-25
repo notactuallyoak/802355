@@ -550,7 +550,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
   maxHp: 20
   currentHp: 0
-  onHitIFrames: 1
+  onHitIFrames: 1.5
   moveSpeed: 7
   dashSpeed: 18
   dashDuration: 0.18

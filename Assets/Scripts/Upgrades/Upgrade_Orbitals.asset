@@ -16,6 +16,6 @@ MonoBehaviour:
   category: 1
   displayName: Orbitals
   description: Adds a rotating energy orb around the ship
-  icon: {fileID: 0}
+  icon: {fileID: 866694022, guid: 104b8a4e362c92c449cf710441416764, type: 3}
   maxLevel: 5
   baseWeight: 1

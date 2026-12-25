@@ -104,7 +104,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fe031d5d8fbcee4ea80fe2d1468feae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DasherEnemy
-  maxHp: 30
+  maxHp: 25
   moveSpeed: 3.6
   contactDamage: 5
   hitRadius: 0.4

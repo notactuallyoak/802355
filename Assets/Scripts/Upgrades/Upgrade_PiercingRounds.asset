@@ -16,6 +16,6 @@ MonoBehaviour:
   category: 0
   displayName: Piercing Rounds
   description: Bullets pierce +1 enemy
-  icon: {fileID: 0}
+  icon: {fileID: 5578447882664123933, guid: 104b8a4e362c92c449cf710441416764, type: 3}
   maxLevel: 4
   baseWeight: 1

@@ -67,8 +67,11 @@ public abstract class EnemyBase : MonoBehaviour
     private Material defaultMaterial;
     private float flashTimer;
 
+    private float baseMoveSpeed;
+
     protected virtual void Awake()
     {
+        baseMoveSpeed = moveSpeed;
         baseScale = transform.localScale;
         spriteRenderer = GetComponent<SpriteRenderer>();
         if (spriteRenderer != null)
@@ -89,6 +92,7 @@ public abstract class EnemyBase : MonoBehaviour
 
     protected virtual void OnEnable()
     {
+        moveSpeed = baseMoveSpeed;
         currentHp = maxHp;
         knockbackVelocity = Vector2.zero;
         cachedSeparation = Vector2.zero;
@@ -300,5 +304,11 @@ public abstract class EnemyBase : MonoBehaviour
         activeTelegraphDuration = duration > 0f ? duration : defaultTelegraphDuration;
         activeTelegraphIntensity = intensity > 0f ? intensity : defaultTelegraphIntensity;
         activeTelegraphTimer = activeTelegraphDuration;
+    }
+
+    public virtual void ApplyDifficultyScaling(float hpMultiplier, float speedMultiplier)
+    {
+        currentHp = maxHp * Mathf.Max(0.1f, hpMultiplier);
+        moveSpeed = baseMoveSpeed * Mathf.Max(0.1f, speedMultiplier);
     }
 }

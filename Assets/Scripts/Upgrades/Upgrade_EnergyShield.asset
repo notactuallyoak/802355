@@ -16,6 +16,6 @@ MonoBehaviour:
   category: 3
   displayName: Energy Shield
   description: Blocks 1 hit; recharges over time
-  icon: {fileID: 0}
+  icon: {fileID: -1048926219, guid: 104b8a4e362c92c449cf710441416764, type: 3}
   maxLevel: 5
   baseWeight: 1

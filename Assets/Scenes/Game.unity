@@ -1028,6 +1028,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 121703897893871645, guid: c2680746b30b0374383a97db13b9e7a5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 796031494759975579, guid: c2680746b30b0374383a97db13b9e7a5, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 796031494759975579, guid: c2680746b30b0374383a97db13b9e7a5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3987465070670151576, guid: c2680746b30b0374383a97db13b9e7a5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4011175680423170460, guid: c2680746b30b0374383a97db13b9e7a5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1068,9 +1084,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4404091774600842886, guid: c2680746b30b0374383a97db13b9e7a5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7203620032253065535, guid: c2680746b30b0374383a97db13b9e7a5, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 9221357022797267251, guid: c2680746b30b0374383a97db13b9e7a5, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9221357022797267251, guid: c2680746b30b0374383a97db13b9e7a5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9221357022797267251, guid: c2680746b30b0374383a97db13b9e7a5, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3666,7 +3698,9 @@ MonoBehaviour:
   spawnRadius: 17
   spawnPadding: 1
   maxRunTime: 1200
-  startOffsetSeconds: 0
+  startOffsetSeconds: 1000
+  hpScalePerMinute: 0.05
+  speedScalePerMinute: 0.02
   waves:
   - label: Swarmer Light
     bannerText: 
