@@ -108,13 +108,17 @@ MonoBehaviour:
   moveSpeed: 1.8
   contactDamage: 10
   hitRadius: 0.95
-  useSeparation: 0
-  separationRadius: 0
-  separationStrength: 0
+  useSeparation: 1
+  separationRadius: 2.5
+  separationStrength: 7
   flashDuration: 0.08
   deathShakeIntensity: 0.25
   deathShakeDuration: 0.28
+  spawnDuration: 0.25
+  useSpawnOvershoot: 1
   aiUpdateInterval: 1
+  defaultTelegraphDuration: 0.3
+  defaultTelegraphIntensity: 0.14
   projectilePrefab: {fileID: 5074944589280355890, guid: ae2429614ffab73469371f2167aaa51d, type: 3}
   projectileSpeed: 4.8
   projectileDamage: 6
@@ -129,3 +133,5 @@ MonoBehaviour:
   minionPrefab: {fileID: 3587688512889645446, guid: 166852fbc19e2db4dbe15a5ee2e3e82d, type: 3}
   minionsPerSummon: 4
   summonCooldown: 9
+  telegraphDuration: 0.45
+  telegraphIntensity: 0.14

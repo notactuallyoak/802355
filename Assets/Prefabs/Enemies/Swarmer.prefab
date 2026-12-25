@@ -109,8 +109,8 @@ MonoBehaviour:
   contactDamage: 1
   hitRadius: 0.38
   useSeparation: 1
-  separationRadius: 0.75
-  separationStrength: 3.5
+  separationRadius: 1.15
+  separationStrength: 4.5
   flashDuration: 0.05
   deathShakeIntensity: 0.02
   deathShakeDuration: 0.05

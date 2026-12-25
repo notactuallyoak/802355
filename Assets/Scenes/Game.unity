@@ -739,7 +739,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveSpawner
   playerTransform: {fileID: 436174104}
-  spawnRadius: 18
+  spawnRadius: 16
   maxRunTime: 1200
   startOffsetSeconds: 0
   waves:

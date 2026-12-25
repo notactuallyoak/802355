@@ -109,11 +109,13 @@ MonoBehaviour:
   contactDamage: 3
   hitRadius: 0.45
   useSeparation: 1
-  separationRadius: 0.9
-  separationStrength: 3.5
+  separationRadius: 1.5
+  separationStrength: 5.5
   flashDuration: 0.06
   deathShakeIntensity: 0.8
   deathShakeDuration: 0.1
+  spawnDuration: 0.25
+  useSpawnOvershoot: 1
   aiUpdateInterval: 3
   defaultTelegraphDuration: 0.55
   defaultTelegraphIntensity: 0.32
@@ -123,6 +125,6 @@ MonoBehaviour:
   projectileLifetime: 4.5
   projectileRadius: 0.18
   fireCooldown: 2
-  rotateEachShot: 0
+  rotateEachShot: 1
   telegraphDuration: 0.28
   telegraphIntensity: 0.07

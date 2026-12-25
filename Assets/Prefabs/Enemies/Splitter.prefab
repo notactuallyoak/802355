@@ -109,12 +109,16 @@ MonoBehaviour:
   contactDamage: 2
   hitRadius: 0.45
   useSeparation: 1
-  separationRadius: 0.85
-  separationStrength: 3.5
+  separationRadius: 1.3
+  separationStrength: 5.5
   flashDuration: 0.06
   deathShakeIntensity: 0.06
   deathShakeDuration: 0.08
+  spawnDuration: 0.25
+  useSpawnOvershoot: 1
   aiUpdateInterval: 4
+  defaultTelegraphDuration: 0.3
+  defaultTelegraphIntensity: 0.14
   projectilePrefab: {fileID: 3742771669878439598, guid: b0d3e760a4f9ede42b6beb1444f6c77e, type: 3}
   projectileSpeed: 7.5
   projectileDamage: 1
