@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 611042285865214109}
   - component: {fileID: 252695902186558917}
   - component: {fileID: 5836516298839299052}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: SplitterBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}

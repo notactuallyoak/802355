@@ -52,6 +52,13 @@ public class PlayerController : MonoBehaviour
         isBlinkHidden = false;
         if (spriteRenderer != null)
             spriteRenderer.enabled = true;
+
+        PlayerBuffReceiver.OnDashResetRequested += ResetDashCooldown;
+    }
+
+    private void OnDisable()
+    {
+        PlayerBuffReceiver.OnDashResetRequested -= ResetDashCooldown;
     }
 
     private void Start()

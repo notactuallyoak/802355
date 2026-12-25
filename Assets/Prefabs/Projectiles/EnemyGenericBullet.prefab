@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6242300215977517031}
   - component: {fileID: 7535736766228756972}
   - component: {fileID: 572226227626662618}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: EnemyGenericBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}

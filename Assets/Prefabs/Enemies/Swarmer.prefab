@@ -109,7 +109,7 @@ MonoBehaviour:
   contactDamage: 1
   hitRadius: 0.38
   useSeparation: 1
-  separationRadius: 1.15
+  separationRadius: 1.05
   separationStrength: 4.5
   flashDuration: 0.05
   deathShakeIntensity: 0.02
@@ -117,5 +117,13 @@ MonoBehaviour:
   spawnDuration: 0.25
   useSpawnOvershoot: 1
   aiUpdateInterval: 5
+  expGemPrefab: {fileID: 671402236526621656, guid: 9066f236840b97d4ca4571746fe97785, type: 3}
+  expValue: 1
+  specialDrops:
+  - prefab: {fileID: 6628341088537426010, guid: cc1b3aa54ed0742419116f3f772ed70a, type: 3}
+    chancePercent: 1
+  creditPrefab: {fileID: 4944446778983960131, guid: 0f71d77b2cc96fd488b692ce1382f165, type: 3}
+  creditValue: 1
+  creditDropChance: 10
   defaultTelegraphDuration: 0.3
   defaultTelegraphIntensity: 0.14

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5183738898945314620}
   - component: {fileID: 6339137009739687727}
   - component: {fileID: 8475069619442447370}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: AegisBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}

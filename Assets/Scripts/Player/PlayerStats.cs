@@ -30,4 +30,19 @@ public class PlayerStats : MonoBehaviour
     {
         currentHp = maxHp;
     }
+
+    private void OnEnable()
+    {
+        PlayerBuffReceiver.OnHealRequested += Heal;
+    }
+
+    private void OnDisable()
+    {
+        PlayerBuffReceiver.OnHealRequested -= Heal;
+    }
+
+    public void Heal(float amount)
+    {
+        currentHp = Mathf.Min(currentHp + amount, maxHp);
+    }
 }

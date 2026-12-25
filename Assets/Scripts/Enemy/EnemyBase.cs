@@ -25,6 +25,22 @@ public abstract class EnemyBase : MonoBehaviour
     [Header("Performance")]
     [SerializeField, Min(1)] protected int aiUpdateInterval = 4;
 
+    [System.Serializable]
+    public struct PickupDrop
+    {
+        public GameObject prefab;
+        [Range(0f, 100f)] public float chancePercent;
+    }
+
+    [Header("Drops")]
+    [SerializeField] protected GameObject expGemPrefab;
+    [SerializeField] protected int expValue = 1;
+    [SerializeField] protected PickupDrop[] specialDrops;
+
+    [SerializeField] protected GameObject creditPrefab;
+    [SerializeField] protected int creditValue = 1;
+    [SerializeField, Range(0f, 100f)] protected float creditDropChance = 15f;
+
     [Header("Attack Telegraph")]
     [SerializeField] protected float defaultTelegraphDuration = 0.30f;
     [SerializeField] protected float defaultTelegraphIntensity = 0.14f;
@@ -228,6 +244,49 @@ public abstract class EnemyBase : MonoBehaviour
 
     protected virtual void Die()
     {
+        // Always drop EXP gem
+        if (expGemPrefab != null && ObjectPoolManager.Instance != null)
+        {
+            GameObject gemObj = ObjectPoolManager.Instance.Spawn(expGemPrefab, transform.position, Quaternion.identity);
+            if (gemObj != null && gemObj.TryGetComponent(out ExpGem gem))
+            {
+                Vector2 pop = Random.insideUnitCircle.normalized * Random.Range(1.2f, 2.5f);
+                gem.Setup(expValue, pop);
+            }
+        }
+
+        // Coin Drop
+        if (creditPrefab != null && ObjectPoolManager.Instance != null && Random.Range(0f, 100f) <= creditDropChance)
+        {
+            GameObject coinObj = ObjectPoolManager.Instance.Spawn(creditPrefab, transform.position, Quaternion.identity);
+            if (coinObj != null && coinObj.TryGetComponent(out CreditPickup coin))
+            {
+                Vector2 pop = Random.insideUnitCircle.normalized * Random.Range(1.3f, 2.6f);
+                coin.Setup(creditValue, pop);
+            }
+        }
+
+        // Optional roll for special pickups (Heal / Magnet / Bomb / Chest)
+        if (specialDrops != null && ObjectPoolManager.Instance != null)
+        {
+            for (int i = 0; i < specialDrops.Length; i++)
+            {
+                var drop = specialDrops[i];
+                if (drop.prefab == null) continue;
+
+                if (Random.Range(0f, 100f) <= drop.chancePercent)
+                {
+                    GameObject pObj = ObjectPoolManager.Instance.Spawn(drop.prefab, transform.position, Quaternion.identity);
+                    if (pObj != null && pObj.TryGetComponent(out PickupBase pickup))
+                    {
+                        Vector2 pop = Random.insideUnitCircle.normalized * Random.Range(1.5f, 3.0f);
+                        pickup.Launch(pop);
+                    }
+                    break; // Max 1 special pickup per enemy
+                }
+            }
+        }
+
         if (CameraShake.Instance != null && deathShakeIntensity > 0f)
             CameraShake.Instance.Shake(deathShakeIntensity, deathShakeDuration);
 

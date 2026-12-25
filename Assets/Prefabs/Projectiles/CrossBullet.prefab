@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4594905138982306158}
   - component: {fileID: 2500637735463040639}
   - component: {fileID: 7089117926057907490}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: CrossBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}

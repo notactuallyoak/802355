@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 639003010200752215}
   - component: {fileID: 2840284981848288808}
   - component: {fileID: 204931845350396169}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: BruteBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}

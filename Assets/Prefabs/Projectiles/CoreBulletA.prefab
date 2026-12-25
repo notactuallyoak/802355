@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3248418883943249835}
   - component: {fileID: 3731016324429771496}
   - component: {fileID: 4923518622895414228}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: CoreBulletA
   m_TagString: Untagged
   m_Icon: {fileID: 0}

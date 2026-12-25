@@ -117,6 +117,22 @@ MonoBehaviour:
   spawnDuration: 0.25
   useSpawnOvershoot: 1
   aiUpdateInterval: 3
+  expGemPrefab: {fileID: 671402236526621656, guid: 9066f236840b97d4ca4571746fe97785, type: 3}
+  expValue: 2
+  specialDrops:
+  - prefab: {fileID: 5306754048918765486, guid: b966396da1cc154488afc93029777779, type: 3}
+    chancePercent: 1.5
+  - prefab: {fileID: 3498703239234589822, guid: 674d52116cfa0414e8a68d0368abfa79, type: 3}
+    chancePercent: 1.5
+  - prefab: {fileID: 4031423791728068226, guid: f4d20c31a73388f49889c78dfc8e3c46, type: 3}
+    chancePercent: 2
+  - prefab: {fileID: 8392275370058814485, guid: 5a35d36e3531df042b54665ecb1ca400, type: 3}
+    chancePercent: 2
+  - prefab: {fileID: 6628341088537426010, guid: cc1b3aa54ed0742419116f3f772ed70a, type: 3}
+    chancePercent: 2
+  creditPrefab: {fileID: 4944446778983960131, guid: 0f71d77b2cc96fd488b692ce1382f165, type: 3}
+  creditValue: 5
+  creditDropChance: 40
   defaultTelegraphDuration: 0.55
   defaultTelegraphIntensity: 0.32
   projectilePrefab: {fileID: 7613427415915593740, guid: b5efb59475133a542a73c5a2a3228ad4, type: 3}
@@ -125,6 +141,6 @@ MonoBehaviour:
   projectileLifetime: 4.5
   projectileRadius: 0.18
   fireCooldown: 2
-  rotateEachShot: 1
+  rotateEachShot: 0
   telegraphDuration: 0.28
   telegraphIntensity: 0.07

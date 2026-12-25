@@ -117,5 +117,11 @@ MonoBehaviour:
   spawnDuration: 0.25
   useSpawnOvershoot: 1
   aiUpdateInterval: 4
+  expGemPrefab: {fileID: 671402236526621656, guid: 9066f236840b97d4ca4571746fe97785, type: 3}
+  expValue: 1
+  specialDrops: []
+  creditPrefab: {fileID: 4944446778983960131, guid: 0f71d77b2cc96fd488b692ce1382f165, type: 3}
+  creditValue: 1
+  creditDropChance: 15
   defaultTelegraphDuration: 0.3
   defaultTelegraphIntensity: 0.14

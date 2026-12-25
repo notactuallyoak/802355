@@ -117,12 +117,24 @@ MonoBehaviour:
   spawnDuration: 0.25
   useSpawnOvershoot: 1
   aiUpdateInterval: 2
+  expGemPrefab: {fileID: 671402236526621656, guid: 9066f236840b97d4ca4571746fe97785, type: 3}
+  expValue: 2
+  specialDrops:
+  - prefab: {fileID: 8392275370058814485, guid: 5a35d36e3531df042b54665ecb1ca400, type: 3}
+    chancePercent: 0.6
+  - prefab: {fileID: 4031423791728068226, guid: f4d20c31a73388f49889c78dfc8e3c46, type: 3}
+    chancePercent: 0.6
+  - prefab: {fileID: 6628341088537426010, guid: cc1b3aa54ed0742419116f3f772ed70a, type: 3}
+    chancePercent: 0.6
+  creditPrefab: {fileID: 4944446778983960131, guid: 0f71d77b2cc96fd488b692ce1382f165, type: 3}
+  creditValue: 1
+  creditDropChance: 18
   defaultTelegraphDuration: 0.55
   defaultTelegraphIntensity: 0.24
-  chaseSpeedMultiplier: 1.5
+  chaseSpeedMultiplier: 2
   dashTriggerRange: 7.5
   chargeTime: 0.55
   dashSpeed: 20
   dashDuration: 0.4
-  recoverTime: 0.6
+  recoverTime: 0.75
   dashTelegraphIntensity: 0.1

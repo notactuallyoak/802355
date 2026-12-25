@@ -13,12 +13,14 @@ public class PlayerWeapon : MonoBehaviour
 
     private PlayerStats stats;
     private PlayerController controller;
+    private PlayerBuffReceiver buffReceiver;
     private float fireTimer;
 
     private void Awake()
     {
         stats = GetComponent<PlayerStats>();
         controller = GetComponent<PlayerController>();
+        buffReceiver = GetComponent<PlayerBuffReceiver>();
     }
 
     private void Update()
@@ -30,17 +32,20 @@ public class PlayerWeapon : MonoBehaviour
                 ? EnemyManager.Instance.FindNearestEnemy(transform.position, detectRange)
                 : null;
 
+            float mult = buffReceiver != null ? buffReceiver.FireRateMultiplier : 1f;
+            float cooldown = 1f / Mathf.Max(0.1f, stats.fireRate * mult);
+
             if (target != null)
             {
                 Vector2 dir = (target.transform.position - transform.position).normalized;
                 controller.LookAtDirection(dir, 0.5f);
                 Fire(dir);
-                fireTimer = 1f / Mathf.Max(0.1f, stats.fireRate);
+                fireTimer = cooldown;
             }
             else if (!requireTargetToFire)
             {
                 Fire(transform.right);
-                fireTimer = 1f / Mathf.Max(0.1f, stats.fireRate);
+                fireTimer = cooldown;
             }
         }
     }

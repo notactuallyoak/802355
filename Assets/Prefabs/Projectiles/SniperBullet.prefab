@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1120901541858186674}
   - component: {fileID: 6070550626149805890}
   - component: {fileID: 6966897867436455312}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: SniperBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
