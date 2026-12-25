@@ -6,9 +6,15 @@ public class PlayerController : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Transform firePoint;
+    [SerializeField] private SpriteRenderer spriteRenderer;
 
     [Header("Rotation")]
     [SerializeField] private float turnSpeed = 720f;
+
+    [Header("Hit Feedback")]
+    [SerializeField] private float flickerInterval = 0.08f; // Lower = faster blink
+    [SerializeField] private float hitShakeIntensity = 0.18f;
+    [SerializeField] private float hitShakeDuration = 0.15f;
 
     public PlayerStats Stats { get; private set; }
     public bool IsInvulnerable => isDashingIFrame || onHitIFrameTimer > 0f;
@@ -26,12 +32,26 @@ public class PlayerController : MonoBehaviour
     private float dashCooldownTimer;
     private float onHitIFrameTimer;
 
+    private float flickerTimer;
+    private bool isBlinkHidden;
+
     private float targetLookTimer;
     private Vector2 targetLookDir;
 
     private void Awake()
     {
         Stats = GetComponent<PlayerStats>();
+        if (spriteRenderer == null)
+            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+    }
+
+    private void OnEnable()
+    {
+        onHitIFrameTimer = 0f;
+        flickerTimer = 0f;
+        isBlinkHidden = false;
+        if (spriteRenderer != null)
+            spriteRenderer.enabled = true;
     }
 
     private void Start()
@@ -42,6 +62,7 @@ public class PlayerController : MonoBehaviour
     private void Update()
     {
         UpdateTimers();
+        UpdateFlicker();
         HandleInput();
         HandleRotation();
         HandleMovement();
@@ -65,6 +86,27 @@ public class PlayerController : MonoBehaviour
         {
             dashTimer -= dt;
             if (dashTimer <= 0f) isDashing = false;
+        }
+    }
+
+    private void UpdateFlicker()
+    {
+        if (spriteRenderer == null) return;
+
+        if (onHitIFrameTimer > 0f)
+        {
+            flickerTimer -= Time.deltaTime;
+            if (flickerTimer <= 0f)
+            {
+                isBlinkHidden = !isBlinkHidden;
+                spriteRenderer.enabled = !isBlinkHidden;
+                flickerTimer = Mathf.Max(0.01f, flickerInterval);
+            }
+        }
+        else if (isBlinkHidden || !spriteRenderer.enabled)
+        {
+            isBlinkHidden = false;
+            spriteRenderer.enabled = true;
         }
     }
 
@@ -144,6 +186,15 @@ public class PlayerController : MonoBehaviour
         Stats.currentHp = Mathf.Max(0f, Stats.currentHp - amount);
         onHitIFrameTimer = Stats.onHitIFrames;
 
+        // Instant first blink frame on hit
+        flickerTimer = flickerInterval;
+        isBlinkHidden = true;
+        if (spriteRenderer != null)
+            spriteRenderer.enabled = false;
+
+        if (CameraShake.Instance != null)
+            CameraShake.Instance.Shake(hitShakeIntensity, hitShakeDuration);
+
         OnHpChanged?.Invoke(Stats.currentHp, Stats.maxHp);
 
         if (Stats.currentHp <= 0f)
@@ -165,6 +216,10 @@ public class PlayerController : MonoBehaviour
 
     private void Die()
     {
+        isBlinkHidden = false;
+        if (spriteRenderer != null)
+            spriteRenderer.enabled = true;
+
         OnPlayerDied?.Invoke();
         gameObject.SetActive(false);
     }

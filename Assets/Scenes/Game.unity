@@ -372,7 +372,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   firePoint: {fileID: 15829874}
+  spriteRenderer: {fileID: 0}
   turnSpeed: 720
+  flickerInterval: 0.08
+  hitShakeIntensity: 0.18
+  hitShakeDuration: 0.15
 --- !u!114 &436174108
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -663,7 +667,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveSpawner
   playerTransform: {fileID: 436174104}
-  spawnRadius: 16
+  spawnRadius: 20
   maxRunTime: 1200
   startOffsetSeconds: 0
   waves:
