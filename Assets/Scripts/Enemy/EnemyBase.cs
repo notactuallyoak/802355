@@ -132,6 +132,8 @@ public abstract class EnemyBase : MonoBehaviour
 
     public void Tick(int enemyIndex, Vector2 playerPos, PlayerController player, float playerHitRadius, float dt)
     {
+        if (dt <= 0f) return;
+
         if (lastTelegraphOffset.sqrMagnitude > 0f)
         {
             transform.position -= lastTelegraphOffset;

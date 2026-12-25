@@ -21,6 +21,8 @@ public class CameraShake : MonoBehaviour
 
     public void Shake(float intensity = 0.08f, float duration = 0.08f)
     {
+        if (Time.timeScale <= 0f) return;
+
         // Keep the stronger shake if one is already playing
         if (intensity > shakeMagnitude || shakeTimer <= 0f)
         {

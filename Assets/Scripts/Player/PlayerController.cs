@@ -38,11 +38,15 @@ public class PlayerController : MonoBehaviour
     private float targetLookTimer;
     private Vector2 targetLookDir;
 
+    private PlayerDefenseUpgrades defenseUpgrades;
+
     private void Awake()
     {
         Stats = GetComponent<PlayerStats>();
         if (spriteRenderer == null)
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
+        defenseUpgrades = GetComponent<PlayerDefenseUpgrades>();
     }
 
     private void OnEnable()
@@ -187,10 +191,16 @@ public class PlayerController : MonoBehaviour
         dashCooldownTimer = Stats.dashCooldown;
 
         dashDir = moveInput.sqrMagnitude > 0.01f ? moveInput : (Vector2)transform.right;
+
+        if (defenseUpgrades != null)
+            defenseUpgrades.TriggerAfterburner(transform.position, dashDir);
     }
 
     public void TakeDamage(float amount)
     {
+        if (defenseUpgrades != null && defenseUpgrades.TryAbsorbHit())
+            return;
+
         if (IsInvulnerable || Stats.currentHp <= 0f) return;
 
         Stats.currentHp = Mathf.Max(0f, Stats.currentHp - amount);

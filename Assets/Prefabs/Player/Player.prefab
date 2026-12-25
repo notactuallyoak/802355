@@ -45,6 +45,8 @@ GameObject:
   - component: {fileID: 6166663335465621607}
   - component: {fileID: 4441668473502511129}
   - component: {fileID: 4159515058064961937}
+  - component: {fileID: -1236773072038926616}
+  - component: {fileID: -2208265038275477987}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -148,8 +150,8 @@ MonoBehaviour:
   dashIFrames: 0.25
   dashCooldown: 2.5
   baseDamage: 5
-  fireRate: 2
-  projectileSpeed: 16
+  fireRate: 4
+  projectileSpeed: 20
   projectileCount: 1
   pierceCount: 0
   bounceCount: 0
@@ -202,3 +204,61 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8b8f177187c1a742958190b2ab52b72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBuffReceiver
+--- !u!114 &-1236773072038926616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7203620032253065535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9a5f350e84f358409e978007d3b614d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDefenseUpgrades
+  baseRegenInterval: 6
+  regenIntervalReductionPerLevel: 0.8
+  minRegenInterval: 1.5
+  shieldVisual: {fileID: 0}
+  baseShieldCooldown: 14
+  shieldCooldownReductionPerLevel: 2
+  minShieldCooldown: 4
+  afterburnerBaseDamage: 8
+  afterburnerDamagePerLevel: 4
+  afterburnerRadius: 2.6
+  afterburnerKnockback: 6
+--- !u!114 &-2208265038275477987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7203620032253065535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cd17025a94895f4e93212f610dcb5c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerOrdnanceUpgrades
+  wingmanPrefab: {fileID: 0}
+  wingmanBulletPrefab: {fileID: 0}
+  wingmanOrbitRadius: 1.25
+  wingmanFireInterval: 0.75
+  wingmanDamage: 4
+  wingmanBulletSpeed: 14
+  wingmanRange: 10
+  orbitalPrefab: {fileID: 8681554159797146698, guid: 8e364dee5aa9feb4a8cd794181ed8bc7, type: 3}
+  orbitalRadius: 1.8
+  orbitalSpeedDeg: 180
+  orbitalDamage: 6
+  orbitalHitRadius: 0.55
+  orbitalHitCooldown: 0.35
+  missilePrefab: {fileID: 6011380596631473419, guid: b581827a40e6bde4eab95a2606bdf8f5, type: 3}
+  missileInterval: 3.2
+  missileDamage: 12
+  missileSpeed: 9
+  missileTurnRate: 360
+  missileLifetime: 3.5
+  pulseInterval: 4
+  pulseBaseRadius: 3.2
+  pulseDamage: 10
+  pulseKnockback: 9
