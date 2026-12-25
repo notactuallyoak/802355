@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   id: 1
   category: 0
-  displayName: Rapid Fire
+  displayName: Heavy Caliber
   description: +2 damage & +0.6 knockback
   icon: {fileID: 0}
   maxLevel: 5

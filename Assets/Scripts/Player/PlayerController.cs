@@ -196,6 +196,16 @@ public class PlayerController : MonoBehaviour
             defenseUpgrades.TriggerAfterburner(transform.position, dashDir);
     }
 
+    public float DashCooldownProgress
+    {
+        get
+        {
+            if (Stats == null || Stats.dashCooldown <= 0f) return 1f;
+            // 1f = ready to dash, 0f = just dashed
+            return 1f - Mathf.Clamp01(dashCooldownTimer / Stats.dashCooldown);
+        }
+    }
+
     public void TakeDamage(float amount)
     {
         if (defenseUpgrades != null && defenseUpgrades.TryAbsorbHit())

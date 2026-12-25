@@ -38,6 +38,13 @@ public class CameraShake : MonoBehaviour
         transform.localPosition -= lastOffset;
         lastOffset = Vector3.zero;
 
+        if (Time.timeScale <= 0f)
+        {
+            shakeTimer = 0f;
+            shakeMagnitude = 0f;
+            return;
+        }
+
         if (shakeTimer > 0f)
         {
             shakeTimer -= Time.deltaTime;
