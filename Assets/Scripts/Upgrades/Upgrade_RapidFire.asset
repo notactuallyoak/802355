@@ -17,5 +17,5 @@ MonoBehaviour:
   displayName: Rapid Fire
   description: +18% fire rate
   icon: {fileID: -291714339074087564, guid: 104b8a4e362c92c449cf710441416764, type: 3}
-  maxLevel: 5
-  baseWeight: 2
+  maxLevel: 6
+  baseWeight: 2.2

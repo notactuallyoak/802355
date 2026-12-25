@@ -17,5 +17,5 @@ MonoBehaviour:
   displayName: Ricochet
   description: Bullets bounce to +1 nearby enemy
   icon: {fileID: -972476348, guid: 104b8a4e362c92c449cf710441416764, type: 3}
-  maxLevel: 4
+  maxLevel: 5
   baseWeight: 1

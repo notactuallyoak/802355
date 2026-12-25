@@ -18,6 +18,11 @@ public abstract class EnemyBase : MonoBehaviour
     [SerializeField] protected float deathShakeIntensity = 0.06f;
     [SerializeField] protected float deathShakeDuration = 0.07f;
 
+    [Header("Damage Popup")]
+    [SerializeField] protected GameObject damagePopupPrefab;
+    [SerializeField] protected Vector3 damagePopupOffset = new Vector3(0f, 0.35f, 0f);
+    [SerializeField] protected Color damagePopupColor = Color.white;
+
     [Header("Spawn Effect")]
     [SerializeField] private float spawnDuration = 0.25f;
     [SerializeField] private bool useSpawnOvershoot = true;
@@ -235,6 +240,17 @@ public abstract class EnemyBase : MonoBehaviour
 
         currentHp -= damage;
         knockbackVelocity += knockback;
+
+        // damage popup
+        if (damagePopupPrefab != null && ObjectPoolManager.Instance != null)
+        {
+            Vector3 spawnPos = transform.position + damagePopupOffset;
+            GameObject popObj = ObjectPoolManager.Instance.Spawn(damagePopupPrefab, spawnPos, Quaternion.identity);
+            if (popObj != null && popObj.TryGetComponent(out DamagePopup popup))
+            {
+                popup.Setup(damage, damagePopupColor);
+            }
+        }
 
         if (spriteRenderer != null && sharedFlashMaterial != null)
         {

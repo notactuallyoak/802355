@@ -186,7 +186,7 @@ public class UpgradeManager : MonoBehaviour
                 break;
             case UpgradeId.HeavyCaliber:
                 playerStats.baseDamage += 2f;
-                playerStats.knockbackForce += 0.6f;
+                playerStats.knockbackForce += 0.8f;
                 break;
             case UpgradeId.MultiShot:
                 playerStats.projectileCount += 1;

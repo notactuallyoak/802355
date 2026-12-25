@@ -114,6 +114,9 @@ MonoBehaviour:
   flashDuration: 0.06
   deathShakeIntensity: 0.06
   deathShakeDuration: 0.08
+  damagePopupPrefab: {fileID: 407512362668336590, guid: b54246803d0534041ab8afd9845cacb0, type: 3}
+  damagePopupOffset: {x: 0, y: 0.35, z: 0}
+  damagePopupColor: {r: 1, g: 1, b: 1, a: 1}
   spawnDuration: 0.25
   useSpawnOvershoot: 1
   aiUpdateInterval: 4
