@@ -3,6 +3,9 @@ using UnityEngine;
 public class CoreBoss : EnemyShooterBase
 {
     [Header("Core Boss")]
+    [SerializeField] private GameObject projectilePrefabB;
+    [SerializeField] private float ringASpeed = 4.8f;
+    [SerializeField] private float ringBSpeed = 3.6f;
     [SerializeField] private int bulletsPerRing = 14;
     [SerializeField] private float ringCooldown = 2.0f;
     [SerializeField] private float ringSpinStep = 12f;
@@ -15,6 +18,8 @@ public class CoreBoss : EnemyShooterBase
     private float angleA;
     private float angleB;
 
+    private static PlayerController cachedPlayerB;
+
     protected override void OnEnable()
     {
         base.OnEnable();
@@ -22,6 +27,8 @@ public class CoreBoss : EnemyShooterBase
         projectileDamage = 6f;
         ringTimer = 1.5f;
         summonTimer = 5f;
+        if (cachedPlayerB == null)
+            cachedPlayerB = FindAnyObjectByType<PlayerController>();
     }
 
     protected override void OnTick(Vector2 playerPos, float dt, bool updateAI)
@@ -36,8 +43,8 @@ public class CoreBoss : EnemyShooterBase
             float step = 360f / bulletsPerRing;
             for (int i = 0; i < bulletsPerRing; i++)
             {
-                FireBullet(Rotate(Vector2.right, angleA + i * step), 4.8f, 6f);
-                FireBullet(Rotate(Vector2.right, angleB + i * step), 3.6f, 6f);
+                FireBullet(Rotate(Vector2.right, angleA + i * step), ringASpeed, projectileDamage);
+                FireBulletB(Rotate(Vector2.right, angleB + i * step), ringBSpeed, projectileDamage);
             }
             angleA += ringSpinStep;
             angleB -= ringSpinStep;
@@ -57,6 +64,32 @@ public class CoreBoss : EnemyShooterBase
                     Instantiate(minionPrefab, spawnPos, Quaternion.identity);
             }
             summonTimer = summonCooldown;
+        }
+    }
+
+    private void FireBulletB(Vector2 dir, float speed, float dmg)
+    {
+        GameObject prefab = projectilePrefabB != null ? projectilePrefabB : projectilePrefab;
+        if (prefab == null) return;
+
+        if (cachedPlayerB == null)
+            cachedPlayerB = FindAnyObjectByType<PlayerController>();
+
+        GameObject go = ObjectPoolManager.Instance != null
+            ? ObjectPoolManager.Instance.Spawn(prefab, transform.position, Quaternion.identity)
+            : Instantiate(prefab, transform.position, Quaternion.identity);
+
+        if (go != null && go.TryGetComponent(out EnemyProjectile proj))
+        {
+            proj.Init(
+                transform.position,
+                dir,
+                speed,
+                dmg,
+                projectileLifetime,
+                projectileRadius,
+                cachedPlayerB
+            );
         }
     }
 }

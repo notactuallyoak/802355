@@ -116,9 +116,9 @@ MonoBehaviour:
   deathShakeDuration: 0.08
   aiUpdateInterval: 4
   projectilePrefab: {fileID: 3742771669878439598, guid: b0d3e760a4f9ede42b6beb1444f6c77e, type: 3}
-  projectileSpeed: 6
-  projectileDamage: 3
-  projectileLifetime: 5
-  projectileRadius: 0.18
+  projectileSpeed: 5
+  projectileDamage: 1
+  projectileLifetime: 3.5
+  projectileRadius: 0.15
   miniSplitterPrefab: {fileID: 8382737262944388514, guid: 8f376086ad3ef66489e94700423d17f6, type: 3}
   splitOffset: 0.45

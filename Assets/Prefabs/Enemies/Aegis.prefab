@@ -118,8 +118,8 @@ MonoBehaviour:
   projectilePrefab: {fileID: 7001651382651383830, guid: b6be7bf3762721d40b847f5a07172993, type: 3}
   projectileSpeed: 6
   projectileDamage: 3
-  projectileLifetime: 5
-  projectileRadius: 0.18
+  projectileLifetime: 4
+  projectileRadius: 0.16
   turnSpeed: 90
   shieldHalfAngle: 55
   fireCooldown: 2

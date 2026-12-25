@@ -116,10 +116,13 @@ MonoBehaviour:
   deathShakeDuration: 0.28
   aiUpdateInterval: 1
   projectilePrefab: {fileID: 5074944589280355890, guid: ae2429614ffab73469371f2167aaa51d, type: 3}
-  projectileSpeed: 6
-  projectileDamage: 3
-  projectileLifetime: 5
-  projectileRadius: 0.18
+  projectileSpeed: 4.8
+  projectileDamage: 6
+  projectileLifetime: 6
+  projectileRadius: 0.2
+  projectilePrefabB: {fileID: 1160193708315914395, guid: 5007c47355fb9cc448bb198394acf312, type: 3}
+  ringASpeed: 4.8
+  ringBSpeed: 3.6
   bulletsPerRing: 14
   ringCooldown: 2
   ringSpinStep: 12

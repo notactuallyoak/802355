@@ -116,9 +116,9 @@ MonoBehaviour:
   deathShakeDuration: 0.16
   aiUpdateInterval: 2
   projectilePrefab: {fileID: 1296613067425921639, guid: cefa6929da8c1cf4c842bac7ad880bb3, type: 3}
-  projectileSpeed: 6
-  projectileDamage: 3
-  projectileLifetime: 5
+  projectileSpeed: 9
+  projectileDamage: 9
+  projectileLifetime: 3.5
   projectileRadius: 0.18
   fireRange: 7.5
   cooldown: 3.5
