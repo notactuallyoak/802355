@@ -16,6 +16,7 @@ public class ExperienceManager : MonoBehaviour
 
     [Header("Stats")]
     [SerializeField] private float expGainMultiplier = 1f;
+    private float expRemainder;
 
     public int CurrentLevel { get; private set; }
     public int CurrentExp { get; private set; }
@@ -59,7 +60,10 @@ public class ExperienceManager : MonoBehaviour
 
     public void AddExp(int rawAmount)
     {
-        int gained = Mathf.Max(1, Mathf.RoundToInt(rawAmount * expGainMultiplier));
+        float totalGained = rawAmount * expGainMultiplier + expRemainder;
+        int gained = Mathf.FloorToInt(totalGained);
+        expRemainder = totalGained - gained;
+
         CurrentExp += gained;
 
         while (CurrentExp >= ExpToNext)

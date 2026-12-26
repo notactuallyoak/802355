@@ -217,11 +217,12 @@ public class UpgradeManager : MonoBehaviour
 
             // Utility
             case UpgradeId.MagnetCore:
-                playerStats.pickupRadius += 0.8f;
+                playerStats.pickupRadius += 0.9f;
                 break;
             case UpgradeId.DataSiphon:
-                if (experienceManager != null)
-                    experienceManager.AddExpMultiplier(0.20f);
+                ExperienceManager expMgr = experienceManager != null ? experienceManager : ExperienceManager.Instance;
+                if (expMgr != null)
+                    expMgr.AddExpMultiplier(0.20f);
                 break;
 
             // Ordnance / Afterburner / AutoRepair / EnergyShield:
