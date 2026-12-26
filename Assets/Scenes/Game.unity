@@ -1519,7 +1519,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 3
-  m_Spacing: 24
+  m_Spacing: 32
   m_ChildForceExpandWidth: 1
   m_ChildForceExpandHeight: 1
   m_ChildControlWidth: 0
@@ -2194,7 +2194,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExperienceManager
   startingLevel: 0
   baseExpToNext: 10
-  expIncreasePerLevel: 5
+  expIncreasePerLevel: 3
   expGrowthMultiplier: 1.12
   expGainMultiplier: 1
 --- !u!1 &1243612567
@@ -3472,7 +3472,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 0
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
@@ -3498,7 +3498,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 0}
   m_FillRect: {fileID: 2064092681}
   m_HandleRect: {fileID: 0}
@@ -4180,7 +4180,7 @@ MonoBehaviour:
   - label: Gunner Early
     bannerText: 
     prefab: {fileID: 3587688512889645446, guid: 166852fbc19e2db4dbe15a5ee2e3e82d, type: 3}
-    startTime: 8
+    startTime: 10
     endTime: 360
     spawnInterval: 4
     countPerSpawn: 2
