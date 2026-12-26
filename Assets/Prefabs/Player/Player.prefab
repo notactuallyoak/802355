@@ -563,7 +563,7 @@ MonoBehaviour:
   pierceCount: 0
   bounceCount: 0
   knockbackForce: 2
-  pickupRadius: 1
+  pickupRadius: 1.1
 --- !u!114 &6166663335465621607
 MonoBehaviour:
   m_ObjectHideFlags: 0
