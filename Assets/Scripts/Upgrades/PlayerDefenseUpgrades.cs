@@ -27,6 +27,9 @@ public class PlayerDefenseUpgrades : MonoBehaviour
     [SerializeField] private float afterburnerRadius = 2.6f;
     [SerializeField] private float afterburnerKnockback = 6f;
 
+    [SerializeField] private GameObject afterburnerFirePrefab;
+    [SerializeField] private float afterburnerFxLifetime = 1.2f;
+
     private PlayerStats stats;
     private LineRenderer autoShieldRing;
 
@@ -184,6 +187,19 @@ public class PlayerDefenseUpgrades : MonoBehaviour
                 Vector2 dir = offset.sqrMagnitude > 0.001f ? offset.normalized : -dashDir.normalized;
                 e.TakeDamage(damage, dir * afterburnerKnockback);
             }
+        }
+
+        if (afterburnerFirePrefab != null)
+        {
+            Vector2 backDir = dashDir.sqrMagnitude > 0.001f ? -dashDir.normalized : Vector2.left;
+            float rotZ = Mathf.Atan2(backDir.y, backDir.x) * Mathf.Rad2Deg;
+            GameObject fx = Instantiate(afterburnerFirePrefab, blastCenter, Quaternion.Euler(0f, 0f, rotZ));
+
+            // Optional: scale slightly with upgraded radius
+            float scaleFactor = radius / Mathf.Max(0.1f, afterburnerRadius);
+            fx.transform.localScale *= scaleFactor;
+
+            Destroy(fx, afterburnerFxLifetime);
         }
     }
 }

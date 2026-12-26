@@ -552,7 +552,7 @@ MonoBehaviour:
   currentHp: 0
   onHitIFrames: 1.5
   moveSpeed: 7
-  dashSpeed: 18
+  dashSpeed: 20
   dashDuration: 0.18
   dashIFrames: 0.25
   dashCooldown: 2.5
@@ -627,7 +627,6 @@ MonoBehaviour:
   baseRegenInterval: 6
   regenIntervalReductionPerLevel: 0.8
   minRegenInterval: 1.5
-  shieldVisual: {fileID: 0}
   baseShieldCooldown: 14
   shieldCooldownReductionPerLevel: 2
   minShieldCooldown: 4
@@ -640,6 +639,8 @@ MonoBehaviour:
   afterburnerDamagePerLevel: 4
   afterburnerRadius: 2.6
   afterburnerKnockback: 6
+  afterburnerFirePrefab: {fileID: 8866169365575969359, guid: a28a2a0d7b401d94d8371f7682240328, type: 3}
+  afterburnerFxLifetime: 0.5
 --- !u!114 &-2208265038275477987
 MonoBehaviour:
   m_ObjectHideFlags: 0

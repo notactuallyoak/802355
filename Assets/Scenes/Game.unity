@@ -1028,6 +1028,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -1236773072038926616, guid: c2680746b30b0374383a97db13b9e7a5, type: 3}
+      propertyPath: shieldRingSegments
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 121703897893871645, guid: c2680746b30b0374383a97db13b9e7a5, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
