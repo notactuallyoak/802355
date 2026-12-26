@@ -127,7 +127,7 @@ MonoBehaviour:
     chancePercent: 1
   creditPrefab: {fileID: 4944446778983960131, guid: 0f71d77b2cc96fd488b692ce1382f165, type: 3}
   creditValue: 1
-  creditDropChance: 10
+  creditDropChance: 5
   defaultTelegraphDuration: 0.3
   defaultTelegraphIntensity: 0.14
   projectilePrefab: {fileID: 3742771669878439598, guid: b0d3e760a4f9ede42b6beb1444f6c77e, type: 3}

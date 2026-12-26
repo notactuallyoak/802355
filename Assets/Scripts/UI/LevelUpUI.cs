@@ -71,7 +71,7 @@ public class LevelUpUI : MonoBehaviour
                     cards[i].icon.enabled = data.icon != null;
                 }
                 if (cards[i].titleText != null) cards[i].titleText.text = data.displayName;
-                if (cards[i].levelText != null) cards[i].levelText.text = nextLvl == 1 ? "NEW" : $"LV {nextLvl}";
+                if (cards[i].levelText != null) cards[i].levelText.text = nextLvl == 1 ? "NEW" : $"LVL {nextLvl}";
                 if (cards[i].descText != null) cards[i].descText.text = data.description;
             }
             else
@@ -98,6 +98,6 @@ public class LevelUpUI : MonoBehaviour
             expSlider.value = needed > 0 ? (float)current / needed : 0f;
 
         if (levelText != null)
-            levelText.text = $"LV {level}";
+            levelText.text = $"LVL {level}";
     }
 }
