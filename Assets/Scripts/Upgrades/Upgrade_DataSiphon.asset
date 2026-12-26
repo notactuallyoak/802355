@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71cb5ff4d23b30843905bbdf1d48c25d, type: 3}
   m_Name: Upgrade_DataSiphon
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
-  id: 16
+  id: 17
   category: 4
   displayName: Data Siphon
   description: +20% EXP gain
