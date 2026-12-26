@@ -16,6 +16,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float hitShakeIntensity = 0.18f;
     [SerializeField] private float hitShakeDuration = 0.15f;
     [SerializeField] private float shieldBreakIFrames = 0.35f;
+    [SerializeField] private float hitstopDuration = 0.08f; // 0.05 - 0.12 feels snappy
+    [SerializeField] private float shieldBreakHitstopDuration = 0.06f;
+
+    private Coroutine hitstopRoutine;
+    private bool isHitstopping;
 
     public PlayerStats Stats { get; private set; }
     public bool IsInvulnerable =>
@@ -69,6 +74,8 @@ public class PlayerController : MonoBehaviour
 
     private void OnDisable()
     {
+        CancelHitstop();
+
         PlayerBuffReceiver.OnDashResetRequested -= ResetDashCooldown;
         PlayerBuffReceiver.OnHealRequested -= Heal;
     }
@@ -227,6 +234,8 @@ public class PlayerController : MonoBehaviour
         Stats.currentHp = Mathf.Max(0f, Stats.currentHp - amount);
         onHitIFrameTimer = Stats.onHitIFrames;
 
+        TriggerHitstop(hitstopDuration);
+
         // Instant first blink frame on hit
         flickerTimer = flickerInterval;
         isBlinkHidden = true;
@@ -255,8 +264,50 @@ public class PlayerController : MonoBehaviour
         dashCooldownTimer = 0f;
     }
 
+    private void TriggerHitstop(float duration)
+    {
+        if (duration <= 0f) return;
+
+        // Don't interfere if a menu (level-up / chest) already paused the game
+        if (!isHitstopping && Time.timeScale <= 0f) return;
+
+        if (hitstopRoutine != null)
+            StopCoroutine(hitstopRoutine);
+
+        hitstopRoutine = StartCoroutine(HitstopCoroutine(duration));
+    }
+
+    private System.Collections.IEnumerator HitstopCoroutine(float duration)
+    {
+        isHitstopping = true;
+        Time.timeScale = 0f;
+
+        yield return new WaitForSecondsRealtime(duration);
+
+        isHitstopping = false;
+        hitstopRoutine = null;
+        Time.timeScale = 1f;
+    }
+
+    private void CancelHitstop()
+    {
+        if (hitstopRoutine != null)
+        {
+            StopCoroutine(hitstopRoutine);
+            hitstopRoutine = null;
+        }
+
+        if (isHitstopping)
+        {
+            isHitstopping = false;
+            Time.timeScale = 1f;
+        }
+    }
+
     private void Die()
     {
+        CancelHitstop();
+
         isBlinkHidden = false;
         if (spriteRenderer != null)
             spriteRenderer.enabled = true;

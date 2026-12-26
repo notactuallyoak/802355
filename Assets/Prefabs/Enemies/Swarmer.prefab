@@ -104,7 +104,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 429535a985ec6e748bb56bef215933b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwarmerEnemy
-  maxHp: 10
+  maxHp: 6
   moveSpeed: 4.2
   contactDamage: 1
   hitRadius: 0.38

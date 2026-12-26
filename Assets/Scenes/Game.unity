@@ -876,6 +876,7 @@ GameObject:
   - component: {fileID: 206985416}
   - component: {fileID: 206985415}
   - component: {fileID: 206985414}
+  - component: {fileID: 206985418}
   m_Layer: 5
   m_Name: Card_1
   m_TagString: Untagged
@@ -1014,6 +1015,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 206985412}
   m_CullTransparentMesh: 1
+--- !u!114 &206985418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 206985412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ec391645677a3d4e9b57e5c2bae1554, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIHoverScale
+  hoverScale: 1.08
+  pressScale: 0.95
+  speed: 16
+  hoverRotationZ: 0
 --- !u!1 &227579387
 GameObject:
   m_ObjectHideFlags: 0
@@ -1346,6 +1363,7 @@ GameObject:
   - component: {fileID: 579551159}
   - component: {fileID: 579551158}
   - component: {fileID: 579551157}
+  - component: {fileID: 579551161}
   m_Layer: 5
   m_Name: Card_2
   m_TagString: Untagged
@@ -1484,6 +1502,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 579551155}
   m_CullTransparentMesh: 1
+--- !u!114 &579551161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579551155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ec391645677a3d4e9b57e5c2bae1554, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIHoverScale
+  hoverScale: 1.08
+  pressScale: 0.95
+  speed: 16
+  hoverRotationZ: 0
 --- !u!1 &593342755
 GameObject:
   m_ObjectHideFlags: 0
@@ -3004,6 +3038,7 @@ GameObject:
   - component: {fileID: 1721752302}
   - component: {fileID: 1721752301}
   - component: {fileID: 1721752304}
+  - component: {fileID: 1721752305}
   m_Layer: 5
   m_Name: Card_0
   m_TagString: Untagged
@@ -3142,6 +3177,22 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &1721752305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1721752299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ec391645677a3d4e9b57e5c2bae1554, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIHoverScale
+  hoverScale: 1.08
+  pressScale: 0.95
+  speed: 16
+  hoverRotationZ: 0
 --- !u!1 &1785661062
 GameObject:
   m_ObjectHideFlags: 0
@@ -4183,7 +4234,7 @@ MonoBehaviour:
     startTime: 10
     endTime: 360
     spawnInterval: 4
-    countPerSpawn: 2
+    countPerSpawn: 1
     pattern: 0
     patternSpacing: 0
     spawnOnce: 0

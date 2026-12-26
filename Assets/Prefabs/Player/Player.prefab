@@ -577,12 +577,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   firePoint: {fileID: 843722554144591281}
-  spriteRenderer: {fileID: 0}
   turnSpeed: 720
   flickerInterval: 0.08
   hitShakeIntensity: 0.18
   hitShakeDuration: 0.15
   shieldBreakIFrames: 0.35
+  hitstopDuration: 0.09
+  shieldBreakHitstopDuration: 0.08
 --- !u!114 &4441668473502511129
 MonoBehaviour:
   m_ObjectHideFlags: 0
