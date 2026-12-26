@@ -2195,7 +2195,7 @@ MonoBehaviour:
   startingLevel: 0
   baseExpToNext: 10
   expIncreasePerLevel: 5
-  expGrowthMultiplier: 1.11
+  expGrowthMultiplier: 1.12
   expGainMultiplier: 1
 --- !u!1 &1243612567
 GameObject:
@@ -2721,7 +2721,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28f01e548c79e8a4e9e91eb4c8ec0021, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArenaBounds
-  halfSize: {x: 54, y: 38}
+  halfSize: {x: 64, y: 48}
   defaultPadding: 0.5
   drawBorder: 1
   borderColor: {r: 1, g: 1, b: 1, a: 0.85}
@@ -4182,7 +4182,7 @@ MonoBehaviour:
     prefab: {fileID: 3587688512889645446, guid: 166852fbc19e2db4dbe15a5ee2e3e82d, type: 3}
     startTime: 8
     endTime: 360
-    spawnInterval: 3.5
+    spawnInterval: 4
     countPerSpawn: 2
     pattern: 0
     patternSpacing: 0
