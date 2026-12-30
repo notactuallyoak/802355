@@ -219,7 +219,7 @@ public class UpgradeManager : MonoBehaviour
                 playerStats.fireRate *= 1.18f;
                 break;
             case UpgradeId.HeavyCaliber:
-                playerStats.baseDamage += 2f;
+                playerStats.baseDamage *= 1.2f;
                 playerStats.knockbackForce += 0.8f;
                 break;
             case UpgradeId.MultiShot:

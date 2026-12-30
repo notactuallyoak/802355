@@ -3548,8 +3548,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 02495409361f13d46b0706e96517e5f9, type: 2}
   - {fileID: 11400000, guid: 08a62bf719f82074c8585776c7552494, type: 2}
   choicesPerLevelUp: 3
-  ownedWeightMultiplier: 2.5
-  bonusWeightPerOwnedLevel: 0.5
+  ownedWeightMultiplier: 5
+  bonusWeightPerOwnedLevel: 1
   chestRewardCount: 3
 --- !u!114 &1147009371
 MonoBehaviour:

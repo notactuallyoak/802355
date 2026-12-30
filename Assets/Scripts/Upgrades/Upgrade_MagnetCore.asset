@@ -18,4 +18,4 @@ MonoBehaviour:
   description: +0.9 pickup radius
   icon: {fileID: -1284497548, guid: 104b8a4e362c92c449cf710441416764, type: 3}
   maxLevel: 5
-  baseWeight: 1
+  baseWeight: 0.9
