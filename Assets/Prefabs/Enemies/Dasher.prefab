@@ -107,7 +107,7 @@ MonoBehaviour:
   maxHp: 25
   moveSpeed: 3.6
   contactDamage: 5
-  hitRadius: 0.4
+  hitRadius: 0.35
   useSeparation: 1
   separationRadius: 1.4
   separationStrength: 6

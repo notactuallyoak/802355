@@ -11,7 +11,8 @@ public class GunnerEnemy : EnemyShooterBase
     [Header("Flanking & Bounds")]
     [SerializeField] private float preferredRange = 7.5f;
     [SerializeField] private float rangeTolerance = 1.25f;
-    [SerializeField] private float flankStrafeWeight = 0.9f;
+    [SerializeField] private float flankStrafeWeight = 0.4f;
+    [SerializeField] private float strafeSpeedMultiplier = 0.45f; // Actual speed while circling
     [SerializeField] private float screenPadding = 1.0f;
 
     private float fireTimer;
@@ -57,6 +58,8 @@ public class GunnerEnemy : EnemyShooterBase
         }
 
         Vector2 moveDir;
+        float speedMult = 1f;
+
         if (onScreen)
         {
             // Radial push/pull to hold preferred flanking distance
@@ -69,6 +72,9 @@ public class GunnerEnemy : EnemyShooterBase
             // Tangent direction to circle around the player
             Vector2 tangent = new Vector2(-dirToPlayer.y, dirToPlayer.x) * flankSide;
             moveDir = (dirToPlayer * radialWeight + tangent * flankStrafeWeight).normalized;
+
+            // Slow down sideways speed when holding range so shots hit more consistently
+            speedMult = Mathf.Approximately(radialWeight, 0f) ? strafeSpeedMultiplier : 0.75f;
         }
         else
         {
@@ -76,7 +82,7 @@ public class GunnerEnemy : EnemyShooterBase
             moveDir = dirToPlayer;
         }
 
-        transform.position = pos + moveDir * (moveSpeed * dt);
+        transform.position = pos + moveDir * (moveSpeed * speedMult * dt);
 
         // Continuous fire gated by fireRange
         if (dist <= fireRange)

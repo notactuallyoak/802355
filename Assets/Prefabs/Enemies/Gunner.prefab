@@ -107,7 +107,7 @@ MonoBehaviour:
   maxHp: 30
   moveSpeed: 3
   contactDamage: 2
-  hitRadius: 0.42
+  hitRadius: 0.4
   useSeparation: 1
   separationRadius: 1.5
   separationStrength: 6
@@ -146,4 +146,5 @@ MonoBehaviour:
   preferredRange: 8
   rangeTolerance: 1.25
   flankStrafeWeight: 0.9
+  strafeSpeedMultiplier: 0.45
   screenPadding: 1.2

@@ -9,17 +9,21 @@ public class SniperEnemy : EnemyShooterBase
     [SerializeField] private float aimTime = 1.0f;
     [SerializeField] private float lockTime = 0.35f;
     [SerializeField] private float telegraphIntensity = 0.05f;
+    [SerializeField] private float maxLaserLength = 20f;
+    [SerializeField] private bool endAtPlayer = true;
 
     private LineRenderer laser;
     private float timer;
     private float phaseTimer;
     private int phase; // 0 = move/cd, 1 = tracking, 2 = locked
     private Vector2 lockedDir;
+    private float lockedDist;
 
     protected override void Awake()
     {
         base.Awake();
         laser = GetComponent<LineRenderer>();
+        laser.useWorldSpace = true;
         laser.positionCount = 2;
         laser.enabled = false;
     }
@@ -31,6 +35,8 @@ public class SniperEnemy : EnemyShooterBase
         projectileSpeed = 16f;
         phase = 0;
         timer = Random.Range(1f, cooldown);
+        lockedDir = Vector2.right;
+        lockedDist = maxLaserLength;
         if (laser != null) laser.enabled = false;
     }
 
@@ -45,7 +51,8 @@ public class SniperEnemy : EnemyShooterBase
         Vector2 pos = transform.position;
         Vector2 toPlayer = playerPos - pos;
         float sqrDist = toPlayer.sqrMagnitude;
-        Vector2 dir = sqrDist > 0.001f ? toPlayer / Mathf.Sqrt(sqrDist) : Vector2.right;
+        float dist = Mathf.Sqrt(sqrDist);
+        Vector2 dir = sqrDist > 0.001f ? toPlayer / dist : Vector2.right;
 
         if (phase == 0)
         {
@@ -66,8 +73,12 @@ public class SniperEnemy : EnemyShooterBase
         if (phase == 1)
         {
             lockedDir = dir;
+            lockedDist = dist;
             FaceDirection(lockedDir);
-            DrawLaser(pos, lockedDir, new Color(1f, 0.25f, 0.25f, 0.6f));
+
+            Vector2 targetPoint = endAtPlayer ? playerPos : pos + lockedDir * maxLaserLength;
+            DrawLaser(pos, targetPoint, new Color(1f, 0.25f, 0.25f, 0.6f));
+
             phaseTimer -= dt;
             if (phaseTimer <= 0f)
             {
@@ -78,7 +89,9 @@ public class SniperEnemy : EnemyShooterBase
             return;
         }
 
-        DrawLaser(pos, lockedDir, Color.white);
+        Vector2 lockedEnd = endAtPlayer ? pos + lockedDir * lockedDist : pos + lockedDir * maxLaserLength;
+        DrawLaser(pos, lockedEnd, Color.white);
+
         phaseTimer -= dt;
         if (phaseTimer <= 0f)
         {
@@ -89,11 +102,11 @@ public class SniperEnemy : EnemyShooterBase
         }
     }
 
-    private void DrawLaser(Vector2 origin, Vector2 dir, Color col)
+    private void DrawLaser(Vector2 origin, Vector2 endPoint, Color col)
     {
         laser.startColor = col;
         laser.endColor = col;
         laser.SetPosition(0, origin);
-        laser.SetPosition(1, origin + dir * 20f);
+        laser.SetPosition(1, endPoint);
     }
 }
