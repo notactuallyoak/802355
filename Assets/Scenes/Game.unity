@@ -132,9 +132,9 @@ GameObject:
   - component: {fileID: 7606609}
   - component: {fileID: 7606608}
   - component: {fileID: 7606612}
+  - component: {fileID: 7606615}
   - component: {fileID: 7606613}
   - component: {fileID: 7606614}
-  - component: {fileID: 7606615}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -259,6 +259,12 @@ MonoBehaviour:
     descText: {fileID: 2103160002}
   expSlider: {fileID: 1909045708}
   levelText: {fileID: 1785661064}
+  cardStagger: 0.08
+  cardEnterDuration: 0.2
+  slideOffsetY: -60
+  inputUnlockDelay: 0.1
+  selectDuration: 0.2
+  selectedIconPop: 1.35
 --- !u!114 &7606613
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1220,7 +1226,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 960.00006, y: -540}
+  m_AnchoredPosition: {x: 960, y: -540}
   m_SizeDelta: {x: 360, y: 500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &206985414
@@ -1943,7 +1949,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.026509805, g: 0.018352943, b: 0.050980393, a: 0}
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -2067,7 +2073,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1429.3334, y: -540}
+  m_AnchoredPosition: {x: 1408, y: -540}
   m_SizeDelta: {x: 360, y: 500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &579551157
@@ -3959,7 +3965,7 @@ MonoBehaviour:
   minSize: 0.04
   maxSize: 0.1
   minAlpha: 0.1
-  maxAlpha: 0.6
+  maxAlpha: 0.5
   enableTwinkle: 1
   twinkleSpeed: 3
   minParallax: 0.15
@@ -4835,7 +4841,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 4
-  m_Spacing: 0
+  m_Spacing: -64
   m_ChildForceExpandWidth: 1
   m_ChildForceExpandHeight: 1
   m_ChildControlWidth: 0
@@ -5201,7 +5207,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 490.6667, y: -540}
+  m_AnchoredPosition: {x: 512, y: -540}
   m_SizeDelta: {x: 360, y: 500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1721752301
