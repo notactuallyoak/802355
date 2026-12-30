@@ -248,7 +248,7 @@ MonoBehaviour:
   defaultTelegraphDuration: 0.35
   defaultTelegraphIntensity: 0.22
   projectilePrefab: {fileID: 776043591524166647, guid: 7fec17393ee6875438a3db538a770303, type: 3}
-  projectileSpeed: 20
+  projectileSpeed: 50
   projectileDamage: 3
   projectileLifetime: 5
   projectileRadius: 0.16
@@ -257,3 +257,5 @@ MonoBehaviour:
   aimTime: 1
   lockTime: 0.35
   telegraphIntensity: 0.22
+  maxLaserLength: 20
+  endAtPlayer: 1

@@ -31,8 +31,6 @@ public class SniperEnemy : EnemyShooterBase
     protected override void OnEnable()
     {
         base.OnEnable();
-        projectileDamage = 8f;
-        projectileSpeed = 16f;
         phase = 0;
         timer = Random.Range(1f, cooldown);
         lockedDir = Vector2.right;
