@@ -10,6 +10,9 @@ public class UpgradeManager : MonoBehaviour
     public static event Action<List<UpgradeData>> OnUpgradeChoicesReady;
     public static event Action OnUpgradeMenuClosed;
 
+    // Add this event at the top of UpgradeManager
+    public static event Action<List<UpgradeData>> OnChestRewardsGranted;
+
     // Hook your future Ordnance / Mobility / Defense scripts to these
     public static event Action<UpgradeId, int> OnUpgradeApplied; // (id, newLevel)
 
@@ -24,6 +27,9 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] private float ownedWeightMultiplier = 2.5f;
     [Tooltip("Extra flat weight per current level already owned")]
     [SerializeField] private float bonusWeightPerOwnedLevel = 0.5f;
+
+    [Header("Chest Settings")]
+    [SerializeField] private int chestRewardCount = 3;
 
     private readonly Dictionary<UpgradeId, int> ownedLevels = new Dictionary<UpgradeId, int>();
     private int pendingPopups;
@@ -68,7 +74,35 @@ public class UpgradeManager : MonoBehaviour
 
     private void HandleChestOpened()
     {
-        QueueUpgradePopup();
+        List<UpgradeData> rewards = RollChoices(chestRewardCount);
+        if (rewards.Count == 0) return; // All upgrades already maxed
+
+        // Immediately grant all rolled upgrades
+        for (int i = 0; i < rewards.Count; i++)
+        {
+            UpgradeData data = rewards[i];
+            int newLevel = GetLevel(data.id) + 1;
+            ownedLevels[data.id] = newLevel;
+
+            ApplyUpgradeEffect(data.id, newLevel);
+            OnUpgradeApplied?.Invoke(data.id, newLevel);
+        }
+
+        isShowingChoices = true;
+        Time.timeScale = 0f;
+        OnChestRewardsGranted?.Invoke(rewards);
+    }
+
+    public void CloseChestMenu()
+    {
+        if (pendingPopups > 0)
+        {
+            ShowNextPopup();
+        }
+        else
+        {
+            CloseMenu();
+        }
     }
 
     public void QueueUpgradePopup()

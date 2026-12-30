@@ -140,7 +140,7 @@ MonoBehaviour:
   projectileLifetime: 4
   projectileRadius: 0.15
   fireRange: 11
-  fireCooldown: 2
+  fireCooldown: 2.5
   telegraphDuration: 0.28
   telegraphIntensity: 0.14
   preferredRange: 8
