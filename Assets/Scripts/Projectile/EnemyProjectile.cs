@@ -5,12 +5,25 @@ public class EnemyProjectile : MonoBehaviour
 {
     public static readonly List<EnemyProjectile> Active = new();
 
+    [Header("Despawn Juice")]
+    [SerializeField] private float despawnShrinkDuration = 0.09f; // Very fast shrink
+    [SerializeField] private bool slowDownWhileShrinking = true;
+
     private Vector2 dir;
     private float speed;
     private float damage;
     private float life;
     private float hitRadius;
     private PlayerController player;
+
+    private Vector3 baseScale;
+    private bool isDespawning;
+    private float shrinkTimer;
+
+    private void Awake()
+    {
+        baseScale = transform.localScale;
+    }
 
     public void Init(
         Vector2 origin,
@@ -22,6 +35,10 @@ public class EnemyProjectile : MonoBehaviour
         PlayerController player)
     {
         transform.position = origin;
+        transform.localScale = baseScale;
+        isDespawning = false;
+        shrinkTimer = 0f;
+
         dir = direction.normalized;
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0f, 0f, angle);
@@ -39,6 +56,23 @@ public class EnemyProjectile : MonoBehaviour
     private void Update()
     {
         float dt = Time.deltaTime;
+
+        if (isDespawning)
+        {
+            shrinkTimer += dt;
+            float t = Mathf.Clamp01(shrinkTimer / Mathf.Max(0.01f, despawnShrinkDuration));
+
+            if (slowDownWhileShrinking)
+                transform.position += (Vector3)(dir * (speed * (1f - t) * 0.35f * dt));
+
+            transform.localScale = Vector3.Lerp(baseScale, Vector3.zero, t * t);
+
+            if (t >= 1f)
+                ReturnToPool();
+
+            return;
+        }
+
         transform.position += (Vector3)(dir * (speed * dt));
 
         life -= dt;
@@ -62,6 +96,23 @@ public class EnemyProjectile : MonoBehaviour
 
     public void Despawn()
     {
+        if (isDespawning) return;
+
+        if (despawnShrinkDuration <= 0f)
+        {
+            ReturnToPool();
+            return;
+        }
+
+        isDespawning = true;
+        shrinkTimer = 0f;
+    }
+
+    private void ReturnToPool()
+    {
+        isDespawning = false;
+        transform.localScale = baseScale;
+
         if (ObjectPoolManager.Instance != null)
             ObjectPoolManager.Instance.Despawn(gameObject);
         else

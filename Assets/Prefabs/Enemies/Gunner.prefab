@@ -137,7 +137,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 8663077164917856671, guid: 1268237d9bc7b114788afd1c678d82db, type: 3}
   projectileSpeed: 11.5
   projectileDamage: 3
-  projectileLifetime: 4
+  projectileLifetime: 3
   projectileRadius: 0.15
   fireRange: 11
   fireCooldown: 2.5

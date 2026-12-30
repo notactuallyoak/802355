@@ -134,8 +134,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 6
-  m_fontSizeBase: 6
+  m_fontSize: 7
+  m_fontSizeBase: 7
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -194,9 +194,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7607f13df18c34e45823e3bf4624b3a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamagePopup
-  lifetime: 0.45
+  lifetime: 0.5
   popSpeedY: 2.6
-  randomSpreadX: 1.1
+  randomSpreadX: 1.5
   gravity: 7
-  startScale: 1.35
+  startScale: 1.5
   endScale: 0.85
