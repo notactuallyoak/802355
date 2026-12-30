@@ -551,14 +551,14 @@ MonoBehaviour:
   maxHp: 20
   currentHp: 0
   onHitIFrames: 1.5
-  moveSpeed: 7
+  moveSpeed: 8
   dashSpeed: 20
   dashDuration: 0.18
   dashIFrames: 0.25
   dashCooldown: 2.5
   baseDamage: 5
   fireRate: 4
-  projectileSpeed: 20
+  projectileSpeed: 25
   projectileCount: 1
   pierceCount: 0
   bounceCount: 0

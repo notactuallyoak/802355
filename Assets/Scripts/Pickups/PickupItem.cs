@@ -8,7 +8,7 @@ public class PickupItem : PickupBase
         Heal,           // +5 HP immediately
         Invincible,     // 100% invulnerable for 5s
         Overdrive,      // 2x fire rate + instant dash cooldown reset for 8s
-        EMP,            // Clear all enemy bullets + deal 10 damage to all enemies
+        EMP,            // Clear all enemy bullets + deal player's current damage to all enemies
         Magnet,         // Pull all EXP gems and credits immediately
         Chest           // Trigger free upgrade / chest roll
     }
@@ -28,11 +28,11 @@ public class PickupItem : PickupBase
     [SerializeField] private float invincibleDuration = 5f;
     [SerializeField] private float overdriveFireRateMultiplier = 2f;
     [SerializeField] private float overdriveDuration = 8f;
-    [SerializeField] private float empDamage = 10f;
 
     [Header("EMP Juice")]
-    [SerializeField] private float empShakeIntensity = 0.22f;
-    [SerializeField] private float empShakeDuration = 0.22f;
+    [SerializeField] private float empDamageMultiplier = 1f;
+    [SerializeField] private float empShakeIntensity = 0.55f;
+    [SerializeField] private float empShakeDuration = 0.38f;
     [SerializeField] private string enemyBulletTag = "EnemyBullet";
 
     [Header("Pulse Visual")]
@@ -77,7 +77,7 @@ public class PickupItem : PickupBase
                 break;
 
             case PickupType.EMP:
-                TriggerEMP(player != null ? (Vector2)player.transform.position : Vector2.zero);
+                TriggerEMP(player);
                 break;
 
             case PickupType.Magnet:
@@ -92,8 +92,14 @@ public class PickupItem : PickupBase
         }
     }
 
-    private void TriggerEMP(Vector2 center)
+    private void TriggerEMP(PlayerController player)
     {
+        Vector2 center = player != null ? (Vector2)player.transform.position : Vector2.zero;
+
+        float damage = 0f;
+        if (player != null && player.TryGetComponent(out PlayerStats stats))
+            damage = stats.baseDamage * empDamageMultiplier;
+
         if (CameraShake.Instance != null)
             CameraShake.Instance.Shake(empShakeIntensity, empShakeDuration);
 
@@ -128,7 +134,7 @@ public class PickupItem : PickupBase
 
             Vector2 offset = (Vector2)e.transform.position - center;
             Vector2 knockDir = offset.sqrMagnitude > 0.001f ? offset.normalized : Vector2.up;
-            e.TakeDamage(empDamage, knockDir * 6f);
+            e.TakeDamage(damage, knockDir * 6f);
         }
     }
 }

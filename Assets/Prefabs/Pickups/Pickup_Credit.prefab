@@ -108,5 +108,5 @@ MonoBehaviour:
   collectRadius: 0.55
   pullSpeed: 13
   popDrag: 6
-  lifetime: 0
+  lifetime: 300
   creditValue: 1

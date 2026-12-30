@@ -123,8 +123,8 @@ MonoBehaviour:
   expGemPrefab: {fileID: 671402236526621656, guid: 9066f236840b97d4ca4571746fe97785, type: 3}
   expValue: 25
   specialDrops:
-  - prefab: {fileID: 4863071601591777516, guid: 00c32b320f15e114fa24e3873b662cb6, type: 3}
-    chancePercent: 100
+  - prefab: {fileID: 6628341088537426010, guid: cc1b3aa54ed0742419116f3f772ed70a, type: 3}
+    chancePercent: 1
   creditPrefab: {fileID: 4944446778983960131, guid: 0f71d77b2cc96fd488b692ce1382f165, type: 3}
   creditValue: 10
   creditDropChance: 100
@@ -141,7 +141,7 @@ MonoBehaviour:
   bulletsPerRing: 14
   ringCooldown: 2
   ringSpinStep: 12
-  minionPrefab: {fileID: 3587688512889645446, guid: 166852fbc19e2db4dbe15a5ee2e3e82d, type: 3}
+  minionPrefab: {fileID: 8261280305499411027, guid: ad4b095d2b4560f4a91aa75ced980759, type: 3}
   minionsPerSummon: 4
   summonCooldown: 9
   telegraphDuration: 0.45

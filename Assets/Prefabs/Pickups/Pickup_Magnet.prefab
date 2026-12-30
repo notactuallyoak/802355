@@ -108,13 +108,13 @@ MonoBehaviour:
   collectRadius: 0.55
   pullSpeed: 13
   popDrag: 6
-  lifetime: 60
+  lifetime: 120
   pickupType: 4
   healAmount: 5
   invincibleDuration: 5
   overdriveFireRateMultiplier: 2
   overdriveDuration: 8
-  empDamage: 10
+  empDamageMultiplier: 1
   empShakeIntensity: 0.22
   empShakeDuration: 0.22
   enemyBulletTag: EnemyBullet
