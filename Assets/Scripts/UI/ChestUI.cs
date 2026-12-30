@@ -204,7 +204,7 @@ public class ChestUI : MonoBehaviour
             slots[index].icon.enabled = data.icon != null;
         }
         if (slots[index].titleText != null) slots[index].titleText.text = data.displayName;
-        if (slots[index].levelText != null) slots[index].levelText.text = newLvl == 1 ? "NEW" : $"LV {newLvl}";
+        if (slots[index].levelText != null) slots[index].levelText.text = newLvl == 1 ? "NEW" : $"LVL {newLvl}";
         if (slots[index].descText != null) slots[index].descText.text = data.description;
 
         // Big pop when locked in
