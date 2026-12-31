@@ -669,8 +669,10 @@ MonoBehaviour:
   wingmanOrbitRadius: 1.25
   wingmanFireInterval: 0.75
   wingmanDamage: 4
-  wingmanBulletSpeed: 14
+  wingmanBulletSpeed: 12
   wingmanRange: 10
+  wingmanRecoilDistance: 0.24
+  wingmanRecoilRecoverSpeed: 15
   orbitalPrefab: {fileID: 8681554159797146698, guid: 8e364dee5aa9feb4a8cd794181ed8bc7, type: 3}
   orbitalRadius: 2.25
   orbitalSpeedDeg: 180
@@ -680,14 +682,21 @@ MonoBehaviour:
   missilePrefab: {fileID: 6011380596631473419, guid: b581827a40e6bde4eab95a2606bdf8f5, type: 3}
   missileInterval: 3.2
   missileDamage: 12
-  missileSpeed: 9
+  missileSpeed: 13
   missileTurnRate: 360
   missileLifetime: 3.5
+  missileTrailTime: 0.42
+  missileTrailStartWidth: 0.1
+  missileExhaustInterval: 0.025
+  missileImpactSparks: 10
+  missileImpactRingSize: 2.4
   pulseInterval: 4
   pulseBaseRadius: 4
   pulseDamage: 10
   pulseKnockback: 9
   pulseColor: {r: 0.25, g: 0.9, b: 1, a: 1}
+  pulseChargeDuration: 0.45
+  pulseChargeStartRadius: 2
   pulseVisualDuration: 0.28
   pulseLineWidth: 0.14
   pulseSegments: 32

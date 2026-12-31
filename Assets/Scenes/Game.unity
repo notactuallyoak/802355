@@ -6731,7 +6731,7 @@ MonoBehaviour:
   spawnRadius: 18
   spawnPadding: 1
   maxRunTime: 1200
-  startOffsetSeconds: 599
+  startOffsetSeconds: 0
   hpScalePerMinute: 0.05
   speedScalePerMinute: 0.02
   waves:
