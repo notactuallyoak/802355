@@ -582,7 +582,7 @@ MonoBehaviour:
   ghostLifetime: 0.18
   ghostColor: {r: 0.4, g: 0.85, b: 1, a: 0.65}
   flickerInterval: 0.08
-  hitShakeIntensity: 0.18
+  hitShakeIntensity: 0.25
   hitShakeDuration: 0.15
   shieldBreakIFrames: 0.35
   hitstopDuration: 0.09
