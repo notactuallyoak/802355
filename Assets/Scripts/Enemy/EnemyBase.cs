@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public abstract class EnemyBase : MonoBehaviour
@@ -63,6 +65,14 @@ public abstract class EnemyBase : MonoBehaviour
     private static int spawnOffsetCounter;
     private static Material sharedFlashMaterial;
 
+    // Self-contained pooled death burst FX
+    private static Sprite cachedBurstRingSprite;
+    private static Sprite cachedBurstDotSprite;
+    private static readonly Queue<SpriteRenderer> ringPool = new Queue<SpriteRenderer>();
+    private static readonly Queue<SpriteRenderer> dotPool = new Queue<SpriteRenderer>();
+    private static Transform burstPoolContainer;
+    private static MonoBehaviour burstRunner;
+
     private int aiFrameOffset;
     protected float currentHp;
     private Vector2 knockbackVelocity;
@@ -73,6 +83,19 @@ public abstract class EnemyBase : MonoBehaviour
     private float flashTimer;
 
     private float baseMoveSpeed;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        spawnOffsetCounter = 0;
+        sharedFlashMaterial = null;
+        cachedBurstRingSprite = null;
+        cachedBurstDotSprite = null;
+        ringPool.Clear();
+        dotPool.Clear();
+        burstPoolContainer = null;
+        burstRunner = null;
+    }
 
     protected virtual void Awake()
     {
@@ -309,6 +332,11 @@ public abstract class EnemyBase : MonoBehaviour
             }
         }
 
+        // Self-contained pooled death burst matched to enemy color
+        Color burstColor = spriteRenderer != null ? spriteRenderer.color : Color.white;
+        float burstSize = Mathf.Max(baseScale.x, baseScale.y);
+        SpawnDeathBurst(transform.position, burstColor, burstSize);
+
         if (CameraShake.Instance != null && deathShakeIntensity > 0f)
             CameraShake.Instance.Shake(deathShakeIntensity, deathShakeDuration);
 
@@ -326,5 +354,134 @@ public abstract class EnemyBase : MonoBehaviour
     {
         currentHp = maxHp * Mathf.Max(0.1f, hpMultiplier);
         moveSpeed = baseMoveSpeed * Mathf.Max(0.1f, speedMultiplier);
+    }
+
+    private static void SpawnDeathBurst(Vector2 pos, Color color, float baseSize)
+    {
+        EnsureBurstAssets();
+        if (burstRunner == null) return;
+
+        // Subtle, semi-transparent ring behind bullets
+        Color ringColor = new Color(color.r, color.g, color.b, 0.35f);
+        SpriteRenderer ring = ringPool.Count > 0 ? ringPool.Dequeue() : CreatePooledSprite("DeathRing", cachedBurstRingSprite);
+        ring.transform.position = pos;
+        ring.color = ringColor;
+        ring.sortingOrder = -1;
+        ring.gameObject.SetActive(true);
+        burstRunner.StartCoroutine(AnimateRing(ring, baseSize * 0.5f, baseSize * 1.6f, 0.14f, ringColor));
+
+        // 3 small, fast-fading sparks
+        Color sparkColor = new Color(color.r, color.g, color.b, 0.55f);
+        for (int i = 0; i < 3; i++)
+        {
+            float angle = (i * 120f + Random.Range(-25f, 25f)) * Mathf.Deg2Rad;
+            Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+
+            SpriteRenderer dot = dotPool.Count > 0 ? dotPool.Dequeue() : CreatePooledSprite("DeathSpark", cachedBurstDotSprite);
+            dot.transform.position = pos;
+            dot.transform.localScale = Vector3.one * 0.10f;
+            dot.color = sparkColor;
+            dot.sortingOrder = -1;
+            dot.gameObject.SetActive(true);
+            burstRunner.StartCoroutine(AnimateSpark(dot, dir * Random.Range(1.8f, 3.2f) * baseSize, sparkColor, 0.16f));
+        }
+    }
+
+    private static SpriteRenderer CreatePooledSprite(string name, Sprite sprite)
+    {
+        GameObject go = new GameObject(name);
+        go.transform.SetParent(burstPoolContainer, false);
+        go.SetActive(false);
+        SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = sprite;
+        return sr;
+    }
+
+    private static IEnumerator AnimateRing(SpriteRenderer sr, float startScale, float endScale, float duration, Color color)
+    {
+        float t = 0f;
+        while (t < duration && sr != null)
+        {
+            t += Time.deltaTime;
+            float p = Mathf.Clamp01(t / duration);
+            float ease = 1f - Mathf.Pow(1f - p, 3f);
+            float s = Mathf.Lerp(startScale, endScale, ease);
+            sr.transform.localScale = new Vector3(s, s, 1f);
+            sr.color = new Color(color.r, color.g, color.b, Mathf.Lerp(color.a, 0f, p));
+            yield return null;
+        }
+        if (sr != null)
+        {
+            sr.gameObject.SetActive(false);
+            ringPool.Enqueue(sr);
+        }
+    }
+
+    private static IEnumerator AnimateSpark(SpriteRenderer sr, Vector2 velocity, Color color, float duration)
+    {
+        float t = 0f;
+        while (t < duration && sr != null)
+        {
+            t += Time.deltaTime;
+            float p = Mathf.Clamp01(t / duration);
+            sr.transform.position += (Vector3)(velocity * Time.deltaTime);
+            velocity *= Mathf.Clamp01(1f - 5f * Time.deltaTime);
+            sr.transform.localScale = Vector3.one * Mathf.Lerp(0.18f, 0.02f, p);
+            sr.color = new Color(color.r, color.g, color.b, 1f - p);
+            yield return null;
+        }
+        if (sr != null)
+        {
+            sr.gameObject.SetActive(false);
+            dotPool.Enqueue(sr);
+        }
+    }
+
+    private static void EnsureBurstAssets()
+    {
+        if (burstPoolContainer == null)
+        {
+            GameObject container = new GameObject("EnemyDeathBurstPool");
+            burstPoolContainer = container.transform;
+            burstRunner = EnemyManager.Instance != null ? (MonoBehaviour)EnemyManager.Instance : CameraShake.Instance;
+        }
+
+        if (cachedBurstRingSprite == null)
+        {
+            const int size = 64;
+            Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            tex.filterMode = FilterMode.Point;
+            tex.wrapMode = TextureWrapMode.Clamp;
+            float center = (size - 1) * 0.5f;
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float d = Vector2.Distance(new Vector2(x, y), new Vector2(center, center));
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, (d >= center - 5f && d <= center - 1f) ? 1f : 0f));
+                }
+            }
+            tex.Apply();
+            cachedBurstRingSprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 64f);
+        }
+
+        if (cachedBurstDotSprite == null)
+        {
+            const int size = 16;
+            Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            tex.filterMode = FilterMode.Point;
+            tex.wrapMode = TextureWrapMode.Clamp;
+            float center = (size - 1) * 0.5f;
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float d = Vector2.Distance(new Vector2(x, y), new Vector2(center, center));
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, d <= center ? 1f : 0f));
+                }
+            }
+            tex.Apply();
+            cachedBurstDotSprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 16f);
+        }
     }
 }
