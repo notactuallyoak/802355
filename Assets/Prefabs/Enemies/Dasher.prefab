@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5158481724904472765}
   - component: {fileID: 1444318032729414849}
   - component: {fileID: 4628760913191803476}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Dasher
   m_TagString: Untagged
   m_Icon: {fileID: 0}

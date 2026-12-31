@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7484948457729018495}
   - component: {fileID: 4620049316793037500}
   - component: {fileID: 4394588084316658502}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Gunner
   m_TagString: Untagged
   m_Icon: {fileID: 0}

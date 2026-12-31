@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 6713995665990704294}
   - component: {fileID: 6133675764961098817}
   - component: {fileID: 7764388306979832245}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: GunnerBullet
-  m_TagString: Untagged
+  m_TagString: EnemyBullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

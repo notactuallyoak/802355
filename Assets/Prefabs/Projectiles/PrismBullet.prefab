@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 8427202092555382404}
   - component: {fileID: 5394878242715974589}
   - component: {fileID: 4643342878592279611}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: PrismBullet
-  m_TagString: Untagged
+  m_TagString: EnemyBullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

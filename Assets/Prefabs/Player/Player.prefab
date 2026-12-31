@@ -616,7 +616,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8b8f177187c1a742958190b2ab52b72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBuffReceiver
-  playerSprite: {fileID: 0}
+  playerSprite: {fileID: 6603881049042724249}
   invincibleColor: {r: 0.25, g: 0.75, b: 1, a: 1}
   overdriveColor: {r: 1, g: 0.9, b: 0.2, a: 1}
   warnTime: 1.2
@@ -674,11 +674,19 @@ MonoBehaviour:
   wingmanRecoilDistance: 0.24
   wingmanRecoilRecoverSpeed: 15
   orbitalPrefab: {fileID: 8681554159797146698, guid: 8e364dee5aa9feb4a8cd794181ed8bc7, type: 3}
-  orbitalRadius: 2.25
-  orbitalSpeedDeg: 180
+  orbitalRadius: 2
+  orbitalRadiusPerLevel: 0.2
+  orbitalSpeedDeg: 90
+  orbitalSpeedPerLevel: 18
   orbitalDamage: 6
   orbitalHitRadius: 0.6
   orbitalHitCooldown: 0.35
+  orbitalHitCooldownReductionPerLevel: 0.04
+  minOrbitalHitCooldown: 0.15
+  orbitalsClearBullets: 1
+  enemyBulletTag: EnemyBullet
+  orbitalBulletClearRadius: 0.6
+  orbitalBulletRespawnTime: 2.5
   missilePrefab: {fileID: 6011380596631473419, guid: b581827a40e6bde4eab95a2606bdf8f5, type: 3}
   missileInterval: 3.2
   missileDamage: 12
@@ -692,11 +700,13 @@ MonoBehaviour:
   missileImpactRingSize: 2.4
   pulseInterval: 4
   pulseBaseRadius: 4
+  pulseRadiusPerLevel: 1.1
   pulseDamage: 10
   pulseKnockback: 9
   pulseColor: {r: 0.25, g: 0.9, b: 1, a: 1}
-  pulseChargeDuration: 0.45
+  pulseChargeDuration: 0.5
   pulseChargeStartRadius: 2
   pulseVisualDuration: 0.28
-  pulseLineWidth: 0.14
+  pulseVisualDurationPerLevel: 0.04
+  pulseLineWidth: 0.12
   pulseSegments: 32

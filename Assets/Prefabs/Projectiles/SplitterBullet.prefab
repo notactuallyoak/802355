@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 611042285865214109}
   - component: {fileID: 252695902186558917}
   - component: {fileID: 5836516298839299052}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: SplitterBullet
-  m_TagString: Untagged
+  m_TagString: EnemyBullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -104,3 +104,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d6bc124c312d114e9ff536b18785432, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
+  despawnShrinkDuration: 0.09
+  slowDownWhileShrinking: 1

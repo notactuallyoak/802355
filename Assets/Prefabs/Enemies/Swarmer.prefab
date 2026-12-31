@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2081774734436931279}
   - component: {fileID: 571244944475507271}
   - component: {fileID: 1786655255977971141}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Swarmer
   m_TagString: Untagged
   m_Icon: {fileID: 0}

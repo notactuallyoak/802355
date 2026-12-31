@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 104170771193747784}
   - component: {fileID: 8600481931409867140}
   - component: {fileID: 4831255272176689442}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Orbiter
   m_TagString: Untagged
   m_Icon: {fileID: 0}

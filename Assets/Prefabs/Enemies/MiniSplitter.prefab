@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 503180934644441594}
   - component: {fileID: 4325890830335582972}
   - component: {fileID: 4370355276510420071}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MiniSplitter
   m_TagString: Untagged
   m_Icon: {fileID: 0}

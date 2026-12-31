@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4836416003985549478}
   - component: {fileID: 5292384395573871045}
   - component: {fileID: 8762841455262076397}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Aegis
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3173369833138058253}
   - component: {fileID: 7868164546521127468}
   - component: {fileID: 4744591572170226383}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PrismBoss
   m_TagString: Untagged
   m_Icon: {fileID: 0}

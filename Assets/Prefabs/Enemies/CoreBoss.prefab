@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8856621403400130382}
   - component: {fileID: 4195318320125088862}
   - component: {fileID: 8950015125020886177}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: CoreBoss
   m_TagString: Untagged
   m_Icon: {fileID: 0}

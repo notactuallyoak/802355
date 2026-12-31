@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4266195088927753670}
   - component: {fileID: 5866247991379509279}
   - component: {fileID: 3829148931127893501}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Sniper
   m_TagString: Untagged
   m_Icon: {fileID: 0}

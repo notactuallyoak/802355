@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 54053480392654050}
   - component: {fileID: 377108172618225808}
   - component: {fileID: 1027976070986739084}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Shotgunner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
