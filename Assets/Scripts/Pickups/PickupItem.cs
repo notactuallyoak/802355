@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class PickupItem : PickupBase
@@ -40,6 +41,16 @@ public class PickupItem : PickupBase
     [SerializeField] private float pulseAmount = 0.1f;
 
     private Vector3 baseScale;
+
+    private static Sprite cachedEmpRingSprite;
+    private static SpriteRenderer pooledEmpRing;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetEmpPool()
+    {
+        cachedEmpRingSprite = null;
+        pooledEmpRing = null;
+    }
 
     private void Awake()
     {
@@ -103,6 +114,7 @@ public class PickupItem : PickupBase
         if (CameraShake.Instance != null)
             CameraShake.Instance.Shake(empShakeIntensity, empShakeDuration);
 
+        SpawnEmpRing(center);
         OnEmpClearBullets?.Invoke();
 
         if (!string.IsNullOrEmpty(enemyBulletTag))
@@ -136,5 +148,59 @@ public class PickupItem : PickupBase
             Vector2 knockDir = offset.sqrMagnitude > 0.001f ? offset.normalized : Vector2.up;
             e.TakeDamage(damage, knockDir * 6f);
         }
+    }
+
+    private static void SpawnEmpRing(Vector2 center)
+    {
+        MonoBehaviour runner = CameraShake.Instance != null ? (MonoBehaviour)CameraShake.Instance : EnemyManager.Instance;
+        if (runner == null) return;
+
+        if (cachedEmpRingSprite == null)
+        {
+            const int size = 64;
+            Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            tex.filterMode = FilterMode.Point;
+            tex.wrapMode = TextureWrapMode.Clamp;
+            float c = (size - 1) * 0.5f;
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float d = Vector2.Distance(new Vector2(x, y), new Vector2(c, c));
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, (d >= c - 5f && d <= c - 1f) ? 1f : 0f));
+                }
+            }
+            tex.Apply();
+            cachedEmpRingSprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 64f);
+        }
+
+        if (pooledEmpRing == null)
+        {
+            GameObject go = new GameObject("EmpShockwaveRing");
+            pooledEmpRing = go.AddComponent<SpriteRenderer>();
+            pooledEmpRing.sprite = cachedEmpRingSprite;
+            pooledEmpRing.sortingOrder = 100;
+        }
+
+        pooledEmpRing.transform.position = center;
+        pooledEmpRing.gameObject.SetActive(true);
+        runner.StartCoroutine(AnimateEmpRing(pooledEmpRing, 0.5f, 28f, 0.45f, new Color(0.75f, 0.96f, 1f, 0.85f)));
+    }
+
+    private static IEnumerator AnimateEmpRing(SpriteRenderer sr, float startScale, float endScale, float duration, Color color)
+    {
+        float t = 0f;
+        while (t < duration && sr != null)
+        {
+            t += Time.unscaledDeltaTime;
+            float p = Mathf.Clamp01(t / duration);
+            float ease = 1f - Mathf.Pow(1f - p, 3f);
+            float s = Mathf.Lerp(startScale, endScale, ease);
+            sr.transform.localScale = new Vector3(s, s, 1f);
+            sr.color = new Color(color.r, color.g, color.b, Mathf.Lerp(color.a, 0f, p));
+            yield return null;
+        }
+        if (sr != null)
+            sr.gameObject.SetActive(false);
     }
 }

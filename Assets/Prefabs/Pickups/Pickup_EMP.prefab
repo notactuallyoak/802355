@@ -114,7 +114,7 @@ MonoBehaviour:
   invincibleDuration: 5
   overdriveFireRateMultiplier: 2
   overdriveDuration: 8
-  empDamageMultiplier: 1.25
+  empDamageMultiplier: 1.1
   empShakeIntensity: 0.55
   empShakeDuration: 0.38
   enemyBulletTag: EnemyBullet

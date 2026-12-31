@@ -578,8 +578,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   firePoint: {fileID: 843722554144591281}
   turnSpeed: 720
-  ghostCount: 5
-  ghostLifetime: 0.2
+  ghostCount: 4
+  ghostLifetime: 0.18
   ghostColor: {r: 0.4, g: 0.85, b: 1, a: 0.65}
   flickerInterval: 0.08
   hitShakeIntensity: 0.18
@@ -649,8 +649,9 @@ MonoBehaviour:
   afterburnerDamagePerLevel: 4
   afterburnerRadius: 2.6
   afterburnerKnockback: 6
-  afterburnerFirePrefab: {fileID: 8866169365575969359, guid: a28a2a0d7b401d94d8371f7682240328, type: 3}
-  afterburnerFxLifetime: 0.5
+  afterburnerStreakCount: 6
+  afterburnerSparkCount: 14
+  afterburnerSortingOrder: 25
 --- !u!114 &-2208265038275477987
 MonoBehaviour:
   m_ObjectHideFlags: 0
