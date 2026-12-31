@@ -108,6 +108,12 @@ MonoBehaviour:
   moveSpeed: 4.2
   contactDamage: 1
   hitRadius: 0.38
+  showHealthBar: 0
+  healthBarOffset: {x: 0, y: 1.15, z: 0}
+  healthBarSize: {x: 1.8, y: 0.22}
+  healthBarColor: {r: 1, g: 0.22, b: 0.28, a: 1}
+  healthBarBgColor: {r: 0.06, g: 0.06, b: 0.08, a: 0.9}
+  healthBarSortingOrder: 200
   useSeparation: 1
   separationRadius: 1.05
   separationStrength: 4.5
@@ -127,6 +133,6 @@ MonoBehaviour:
     chancePercent: 0.5
   creditPrefab: {fileID: 4944446778983960131, guid: 0f71d77b2cc96fd488b692ce1382f165, type: 3}
   creditValue: 1
-  creditDropChance: 5
+  creditDropChance: 2.5
   defaultTelegraphDuration: 0.3
   defaultTelegraphIntensity: 0.14
