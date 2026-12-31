@@ -13,7 +13,9 @@ public class ExpGem : MonoBehaviour
     [SerializeField] private int expValue = 1;
     [SerializeField] private float magnetRadius = 2.8f;
     [SerializeField] private float collectRadius = 0.5f;
-    [SerializeField] private float pullSpeed = 12f;
+    [SerializeField] private float pullAcceleration = 42f;
+    [SerializeField] private float maxPullSpeed = 22f;
+    [SerializeField] private float magnetStretch = 1.45f;
     [SerializeField] private float popDrag = 6f;
 
     [Header("Merging")]
@@ -28,7 +30,9 @@ public class ExpGem : MonoBehaviour
 
     private SpriteRenderer spriteRenderer;
     private Vector3 baseScale;
+    private Vector3 tierScale;
     private Vector2 velocity;
+    private float currentPullSpeed;
     private bool magnetized;
     private float mergeTimer;
 
@@ -49,13 +53,16 @@ public class ExpGem : MonoBehaviour
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         baseScale = transform.localScale;
+        tierScale = baseScale;
     }
 
     public void Setup(int value, Vector2 popVelocity)
     {
         expValue = value;
         velocity = popVelocity;
+        currentPullSpeed = 0f;
         magnetized = false;
+        transform.rotation = Quaternion.identity;
         mergeTimer = UnityEngine.Random.Range(0f, mergeCheckInterval);
         UpdateVisuals();
     }
@@ -72,6 +79,8 @@ public class ExpGem : MonoBehaviour
     {
         magnetized = false;
         velocity = Vector2.zero;
+        currentPullSpeed = 0f;
+        transform.rotation = Quaternion.identity;
         activeGems.Add(this);
 
         if (playerTransform == null || playerStats == null)
@@ -89,6 +98,7 @@ public class ExpGem : MonoBehaviour
     {
         activeGems.Remove(this);
         transform.localScale = baseScale;
+        transform.rotation = Quaternion.identity;
     }
 
     private void Update()
@@ -116,7 +126,22 @@ public class ExpGem : MonoBehaviour
         {
             float dist = Mathf.Sqrt(sqrDist);
             Vector2 dir = dist > 0.001f ? toPlayer / dist : Vector2.zero;
-            pos += dir * (pullSpeed * dt);
+
+            currentPullSpeed = Mathf.Min(currentPullSpeed + pullAcceleration * dt, maxPullSpeed);
+            pos += dir * (currentPullSpeed * dt);
+
+            if (dir.sqrMagnitude > 0.001f)
+            {
+                float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+                transform.rotation = Quaternion.Euler(0f, 0f, angle);
+
+                float stretch = Mathf.Lerp(1f, magnetStretch, currentPullSpeed / Mathf.Max(0.01f, maxPullSpeed));
+                transform.localScale = new Vector3(
+                    tierScale.x * stretch,
+                    tierScale.y / stretch,
+                    tierScale.z
+                );
+            }
         }
         else
         {
@@ -176,17 +201,20 @@ public class ExpGem : MonoBehaviour
         if (expValue >= 20)
         {
             spriteRenderer.color = tier3Color;
-            transform.localScale = baseScale * 1.35f;
+            tierScale = baseScale * 1.35f;
         }
         else if (expValue >= 5)
         {
             spriteRenderer.color = tier2Color;
-            transform.localScale = baseScale * 1.15f;
+            tierScale = baseScale * 1.15f;
         }
         else
         {
             spriteRenderer.color = tier1Color;
-            transform.localScale = baseScale;
+            tierScale = baseScale;
         }
+
+        if (!magnetized)
+            transform.localScale = tierScale;
     }
 }
