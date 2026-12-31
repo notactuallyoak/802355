@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,8 +13,6 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
     [SerializeField] private float wingmanRange = 10f;
     [SerializeField] private float wingmanRecoilDistance = 0.24f;
     [SerializeField] private float wingmanRecoilRecoverSpeed = 14f;
-
-    private readonly List<Vector2> wingmanRecoilOffsets = new List<Vector2>();
 
     [Header("Orbitals (Rotating Energy Orbs)")]
     [SerializeField] private GameObject orbitalPrefab;
@@ -63,6 +60,7 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
     private Vector2 pulseVisualOrigin;
 
     private readonly List<Transform> wingmen = new List<Transform>();
+    private readonly List<Vector2> wingmanRecoilOffsets = new List<Vector2>();
     private readonly List<Transform> orbitals = new List<Transform>();
     private readonly Dictionary<int, float> orbitalHitTimers = new Dictionary<int, float>();
     private readonly List<ActiveMissile> missiles = new List<ActiveMissile>();
@@ -89,25 +87,6 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
     private int pulseLevel;
     private float pulseTimer;
 
-    // Runtime pooled pixel-crisp FX
-    private static Sprite cachedDotSprite;
-    private static Sprite cachedRingSprite;
-    private static Material cachedTrailMaterial;
-    private static readonly Queue<SpriteRenderer> dotPool = new Queue<SpriteRenderer>();
-    private static readonly Queue<SpriteRenderer> ringPool = new Queue<SpriteRenderer>();
-    private static Transform fxContainer;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetFxPool()
-    {
-        cachedDotSprite = null;
-        cachedRingSprite = null;
-        cachedTrailMaterial = null;
-        dotPool.Clear();
-        ringPool.Clear();
-        fxContainer = null;
-    }
-
     private void Awake()
     {
         GameObject ringObj = new GameObject("ShockwaveRingFX");
@@ -118,7 +97,7 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
         pulseRing.loop = true;
         pulseRing.positionCount = pulseSegments;
         pulseRing.sortingOrder = 1500;
-        pulseRing.material = new Material(Shader.Find("Sprites/Default"));
+        pulseRing.material = ProceduralFX.TrailMaterial;
         pulseRing.enabled = false;
     }
 
@@ -221,15 +200,13 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
             float rotZ = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
             wingmen[i].rotation = Quaternion.Euler(0f, 0f, rotZ);
 
-            // Kick the drone backward slightly on fire
             wingmanRecoilOffsets[i] -= dir * wingmanRecoilDistance;
 
-            // Slightly bigger muzzle flash + side sparks
             Vector2 muzzlePos = (Vector2)wingmen[i].position + dir * 0.30f;
-            SpawnFxDot(muzzlePos, Vector2.zero, 0.56f, 0.06f, 0.11f, new Color(1f, 0.96f, 0.6f, 1f), 14);
+            ProceduralFX.SpawnDot(muzzlePos, Vector2.zero, 0.56f, 0.06f, 0.11f, new Color(1f, 0.96f, 0.6f, 1f), 14);
             Vector2 perp = new Vector2(-dir.y, dir.x);
-            SpawnFxDot(muzzlePos, (dir + perp * 0.75f) * 3.0f, 0.4f, 0.04f, 0.12f, new Color(1f, 0.75f, 0.2f, 0.95f), 13);
-            SpawnFxDot(muzzlePos, (dir - perp * 0.75f) * 3.0f, 0.4f, 0.04f, 0.12f, new Color(1f, 0.75f, 0.2f, 0.95f), 13);
+            ProceduralFX.SpawnDot(muzzlePos, (dir + perp * 0.75f) * 3.0f, 0.24f, 0.04f, 0.12f, new Color(1f, 0.75f, 0.2f, 0.95f), 13);
+            ProceduralFX.SpawnDot(muzzlePos, (dir - perp * 0.75f) * 3.0f, 0.24f, 0.04f, 0.12f, new Color(1f, 0.75f, 0.2f, 0.95f), 13);
 
             GameObject bullet = ObjectPoolManager.Instance.Spawn(wingmanBulletPrefab, wingmen[i].position, Quaternion.Euler(0f, 0f, rotZ));
             if (bullet != null && bullet.TryGetComponent(out PlayerProjectile proj))
@@ -274,12 +251,11 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
                         Vector2 pushDir = diff.sqrMagnitude > 0.001f ? diff.normalized : (orbPos - origin).normalized;
                         enemy.TakeDamage(dmg, pushDir * 4f);
 
-                        // Crisp energy hit burst on contact
                         Vector2 hitPos = Vector2.Lerp(orbPos, enemy.transform.position, 0.5f);
-                        SpawnFxRing(hitPos, 0.18f, 0.72f, 0.14f, new Color(0.35f, 0.95f, 1f, 0.9f), 16);
-                        SpawnFxDot(hitPos, pushDir * 3.8f, 0.30f, 0.04f, 0.15f, new Color(0.45f, 0.95f, 1f, 0.95f), 17);
-                        SpawnFxDot(hitPos, -pushDir * 2.6f, 0.24f, 0.04f, 0.13f, Color.white, 18);
-                        SpawnFxDot(hitPos, new Vector2(-pushDir.y, pushDir.x) * 3.0f, 0.20f, 0.04f, 0.12f, Color.white, 18);
+                        ProceduralFX.SpawnRing(hitPos, 0.18f, 0.72f, 0.14f, new Color(0.35f, 0.95f, 1f, 0.9f), 16);
+                        ProceduralFX.SpawnDot(hitPos, pushDir * 3.8f, 0.30f, 0.04f, 0.15f, new Color(0.45f, 0.95f, 1f, 0.95f), 17);
+                        ProceduralFX.SpawnDot(hitPos, -pushDir * 2.6f, 0.24f, 0.04f, 0.13f, Color.white, 18);
+                        ProceduralFX.SpawnDot(hitPos, new Vector2(-pushDir.y, pushDir.x) * 3.0f, 0.20f, 0.04f, 0.12f, Color.white, 18);
                     }
                 }
             }
@@ -308,8 +284,7 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
                         tr.Clear();
                         tr.emitting = true;
 
-                        // Quick launch puff
-                        SpawnFxDot(origin + dir * 0.2f, -dir * 2.5f, 0.36f, 0.06f, 0.16f, new Color(1f, 0.85f, 0.45f, 0.9f), 14);
+                        ProceduralFX.SpawnDot(origin + dir * 0.2f, -dir * 2.5f, 0.36f, 0.06f, 0.16f, new Color(1f, 0.85f, 0.45f, 0.9f), 14);
 
                         missiles.Add(new ActiveMissile
                         {
@@ -325,7 +300,6 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
             }
         }
 
-        // Move active missiles & check hits
         for (int i = missiles.Count - 1; i >= 0; i--)
         {
             var m = missiles[i];
@@ -378,7 +352,6 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
             m.transform.position = pos;
             m.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(m.velocity.y, m.velocity.x) * Mathf.Rad2Deg);
 
-            // Extra ember sparks crackling behind the continuous contrail line
             m.exhaustTimer -= dt;
             if (m.exhaustTimer <= 0f)
             {
@@ -389,7 +362,7 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
                     ? new Color(1f, 0.55f, 0.12f, 0.95f)
                     : new Color(1f, 0.94f, 0.6f, 0.9f);
 
-                SpawnFxDot(tailPos, backDir * Random.Range(0.8f, 2.0f) + Random.insideUnitCircle * 0.5f, 0.24f, 0.04f, 0.18f, tailCol, 11);
+                ProceduralFX.SpawnDot(tailPos, backDir * Random.Range(0.8f, 2.0f) + Random.insideUnitCircle * 0.5f, 0.24f, 0.04f, 0.18f, tailCol, 11);
             }
 
             missiles[i] = m;
@@ -398,13 +371,11 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
 
     private TrailRenderer EnsureMissileTrail(GameObject missileObj)
     {
-        EnsureFxAssets();
-
         TrailRenderer tr = missileObj.GetComponent<TrailRenderer>();
         if (tr == null)
             tr = missileObj.AddComponent<TrailRenderer>();
 
-        tr.material = cachedTrailMaterial;
+        tr.material = ProceduralFX.TrailMaterial;
         tr.time = missileTrailTime;
         tr.minVertexDistance = 0.08f;
         tr.startWidth = missileTrailStartWidth;
@@ -415,7 +386,6 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
         tr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         tr.receiveShadows = false;
 
-        // Hot white-orange nozzle fading into a crisp plane-like smoke ribbon
         Gradient grad = new Gradient();
         grad.SetKeys(
             new[]
@@ -439,34 +409,25 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
 
     private void SpawnMissileExplosion(Vector2 pos, bool hitEnemy)
     {
-        Color outerRingCol = hitEnemy
-            ? new Color(1f, 0.48f, 0.08f, 0.95f)
-            : new Color(0.9f, 0.85f, 0.75f, 0.5f);
-
-        float ringEnd = hitEnemy ? missileImpactRingSize : missileImpactRingSize * 0.65f;
-        SpawnFxRing(pos, 0.3f, ringEnd, hitEnemy ? 0.24f : 0.16f, outerRingCol, 19);
-
-        if (!hitEnemy) return;
-
-        // Second inner white-hot shockwave ring
-        SpawnFxRing(pos, 0.2f, ringEnd * 0.65f, 0.16f, new Color(1f, 0.98f, 0.78f, 1f), 21);
-
-        // Big flash core
-        SpawnFxDot(pos, Vector2.zero, 0.85f, 0.08f, 0.12f, new Color(1f, 0.98f, 0.82f, 1f), 22);
-
-        // Punchy directional blast sparks
-        for (int i = 0; i < missileImpactSparks; i++)
+        if (!hitEnemy)
         {
-            float angle = (i * (360f / missileImpactSparks) + Random.Range(-18f, 18f)) * Mathf.Deg2Rad;
-            Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
-            Color col = (i % 3 == 0)
-                ? Color.white
-                : (i % 2 == 0)
-                    ? new Color(1f, 0.85f, 0.22f, 1f)
-                    : new Color(1f, 0.32f, 0.06f, 0.95f);
-
-            SpawnFxDot(pos, dir * Random.Range(3.8f, 7.2f), Random.Range(0.28f, 0.42f), 0.04f, Random.Range(0.20f, 0.32f), col, 20);
+            ProceduralFX.SpawnRing(pos, 0.3f, missileImpactRingSize * 0.65f, 0.16f, new Color(0.9f, 0.85f, 0.75f, 0.5f), 19);
+            return;
         }
+
+        ProceduralFX.SpawnBurst(
+            pos,
+            new Color(1f, 0.48f, 0.08f, 0.95f),
+            new Color(1f, 0.85f, 0.22f, 1f),
+            missileImpactSparks,
+            missileImpactRingSize,
+            3.8f,
+            7.2f,
+            0.24f,
+            19
+        );
+        ProceduralFX.SpawnRing(pos, 0.2f, missileImpactRingSize * 0.65f, 0.16f, new Color(1f, 0.98f, 0.78f, 1f), 21);
+        ProceduralFX.SpawnDot(pos, Vector2.zero, 0.85f, 0.08f, 0.12f, new Color(1f, 0.98f, 0.82f, 1f), 22);
 
         if (CameraShake.Instance != null)
             CameraShake.Instance.Shake(0.14f, 0.11f);
@@ -492,7 +453,7 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
                     Color sparkCol = Random.value > 0.35f
                         ? new Color(pulseColor.r, pulseColor.g, pulseColor.b, 0.95f)
                         : Color.white;
-                    SpawnFxDot(spawnPos, -dir * Random.Range(4.8f, 6.8f), 0.22f, 0.04f, 0.20f, sparkCol, 15);
+                    ProceduralFX.SpawnDot(spawnPos, -dir * Random.Range(4.8f, 6.8f), 0.22f, 0.04f, 0.20f, sparkCol, 15);
                 }
             }
 
@@ -525,9 +486,8 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
         pulseVisualTimer = pulseVisualDuration;
         if (pulseRing != null) pulseRing.enabled = true;
 
-        // Extra punchy secondary white flash ring + core pop
-        SpawnFxRing(origin, 0.3f, radius * 1.6f, 0.22f, new Color(1f, 1f, 1f, 0.85f), 20);
-        SpawnFxDot(origin, Vector2.zero, 1.1f, 0.1f, 0.12f, new Color(0.7f, 0.98f, 1f, 0.95f), 21);
+        ProceduralFX.SpawnRing(origin, 0.3f, radius * 1.6f, 0.22f, new Color(1f, 1f, 1f, 0.85f), 20);
+        ProceduralFX.SpawnDot(origin, Vector2.zero, 1.1f, 0.1f, 0.12f, new Color(0.7f, 0.98f, 1f, 0.95f), 21);
 
         if (CameraShake.Instance != null)
             CameraShake.Instance.Shake(0.20f, 0.16f);
@@ -551,7 +511,6 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
     {
         if (pulseRing == null || !pulseRing.enabled) return;
 
-        // Phase 1: Contracting charge ring following the player
         if (isPulseCharging)
         {
             float p = 1f - Mathf.Clamp01(pulseChargeTimer / Mathf.Max(0.01f, pulseChargeDuration));
@@ -580,7 +539,6 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
             return;
         }
 
-        // Phase 2: Expanding blast ring
         pulseVisualTimer -= dt;
         if (pulseVisualTimer <= 0f)
         {
@@ -608,129 +566,6 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
                 pulseVisualOrigin.y + Mathf.Sin(rad) * expandRadius,
                 0f
             ));
-        }
-    }
-
-    private void SpawnFxDot(Vector2 pos, Vector2 velocity, float startScale, float endScale, float duration, Color color, int sortingOrder)
-    {
-        EnsureFxAssets();
-        SpriteRenderer sr = dotPool.Count > 0 ? dotPool.Dequeue() : CreateFxSprite("OrdnanceDot", cachedDotSprite);
-        sr.transform.position = pos;
-        sr.transform.localScale = Vector3.one * startScale;
-        sr.color = color;
-        sr.sortingOrder = sortingOrder;
-        sr.gameObject.SetActive(true);
-        StartCoroutine(AnimateDot(sr, velocity, startScale, endScale, duration, color));
-    }
-
-    private void SpawnFxRing(Vector2 pos, float startScale, float endScale, float duration, Color color, int sortingOrder)
-    {
-        EnsureFxAssets();
-        SpriteRenderer sr = ringPool.Count > 0 ? ringPool.Dequeue() : CreateFxSprite("OrdnanceRing", cachedRingSprite);
-        sr.transform.position = pos;
-        sr.transform.localScale = Vector3.one * startScale;
-        sr.color = color;
-        sr.sortingOrder = sortingOrder;
-        sr.gameObject.SetActive(true);
-        StartCoroutine(AnimateRing(sr, startScale, endScale, duration, color));
-    }
-
-    private static SpriteRenderer CreateFxSprite(string name, Sprite sprite)
-    {
-        GameObject go = new GameObject(name);
-        go.transform.SetParent(fxContainer, false);
-        go.SetActive(false);
-        SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
-        sr.sprite = sprite;
-        return sr;
-    }
-
-    private static IEnumerator AnimateDot(SpriteRenderer sr, Vector2 velocity, float startScale, float endScale, float duration, Color startColor)
-    {
-        float t = 0f;
-        while (t < duration && sr != null && sr.gameObject.activeSelf)
-        {
-            float dt = Time.deltaTime;
-            t += dt;
-            float p = Mathf.Clamp01(t / Mathf.Max(0.01f, duration));
-            sr.transform.position += (Vector3)(velocity * dt);
-            velocity *= Mathf.Clamp01(1f - 6f * dt);
-            float s = Mathf.Lerp(startScale, endScale, p);
-            sr.transform.localScale = new Vector3(s, s, 1f);
-            sr.color = new Color(startColor.r, startColor.g, startColor.b, Mathf.Lerp(startColor.a, 0f, p));
-            yield return null;
-        }
-        if (sr != null)
-        {
-            sr.gameObject.SetActive(false);
-            dotPool.Enqueue(sr);
-        }
-    }
-
-    private static IEnumerator AnimateRing(SpriteRenderer sr, float startScale, float endScale, float duration, Color startColor)
-    {
-        float t = 0f;
-        while (t < duration && sr != null && sr.gameObject.activeSelf)
-        {
-            t += Time.deltaTime;
-            float p = Mathf.Clamp01(t / Mathf.Max(0.01f, duration));
-            float ease = 1f - Mathf.Pow(1f - p, 3f);
-            float s = Mathf.Lerp(startScale, endScale, ease);
-            sr.transform.localScale = new Vector3(s, s, 1f);
-            sr.color = new Color(startColor.r, startColor.g, startColor.b, Mathf.Lerp(startColor.a, 0f, p));
-            yield return null;
-        }
-        if (sr != null)
-        {
-            sr.gameObject.SetActive(false);
-            ringPool.Enqueue(sr);
-        }
-    }
-
-    private static void EnsureFxAssets()
-    {
-        if (fxContainer == null)
-        {
-            GameObject container = new GameObject("OrdnanceFxPool");
-            fxContainer = container.transform;
-        }
-
-        if (cachedTrailMaterial == null)
-        {
-            Shader s = Shader.Find("Sprites/Default");
-            cachedTrailMaterial = new Material(s);
-        }
-
-        if (cachedDotSprite == null)
-        {
-            const int size = 4;
-            Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            Color[] pixels = new Color[size * size];
-            for (int i = 0; i < pixels.Length; i++) pixels[i] = Color.white;
-            tex.SetPixels(pixels);
-            tex.filterMode = FilterMode.Point;
-            tex.wrapMode = TextureWrapMode.Clamp;
-            tex.Apply();
-            cachedDotSprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 8f);
-        }
-
-        if (cachedRingSprite == null)
-        {
-            const int size = 64;
-            Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            float c = (size - 1) * 0.5f;
-            for (int y = 0; y < size; y++)
-            {
-                for (int x = 0; x < size; x++)
-                {
-                    float d = Vector2.Distance(new Vector2(x, y), new Vector2(c, c));
-                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, (d >= c - 5f && d <= c - 1f) ? 1f : 0f));
-                }
-            }
-            tex.filterMode = FilterMode.Point;
-            tex.wrapMode = TextureWrapMode.Clamp;
-            tex.Apply();
-            cachedRingSprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 64f);
         }
     }
 

@@ -1,17 +1,16 @@
 using System;
-using System.Collections;
 using UnityEngine;
 
 public class PickupItem : PickupBase
 {
     public enum PickupType
     {
-        Heal,           // +5 HP immediately
-        Invincible,     // 100% invulnerable for 5s
-        Overdrive,      // 2x fire rate + instant dash cooldown reset for 8s
-        EMP,            // Clear all enemy bullets + deal player's current damage to all enemies
-        Magnet,         // Pull all EXP gems and credits immediately
-        Chest           // Trigger free upgrade / chest roll
+        Heal,
+        Invincible,
+        Overdrive,
+        EMP,
+        Magnet,
+        Chest
     }
 
     public static event Action<float> OnHealCollected;
@@ -50,16 +49,6 @@ public class PickupItem : PickupBase
     private Color clarityColor;
     private float beaconPhase;
 
-    private static Sprite cachedEmpRingSprite;
-    private static SpriteRenderer pooledEmpRing;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetEmpPool()
-    {
-        cachedEmpRingSprite = null;
-        pooledEmpRing = null;
-    }
-
     private void Awake()
     {
         baseScale = transform.localScale;
@@ -81,11 +70,11 @@ public class PickupItem : PickupBase
             clarityColor = GetClarityColor(pickupType);
             SetupClarityRings();
             if (haloRing != null) haloRing.gameObject.SetActive(true);
-            if (beaconRing != null) beaconRing.gameObject.SetActive(true);
+            if (beaconRing != null) beaconRing.gameObject.SetActive(pickupType == PickupType.Chest);
         }
     }
 
-    protected void OnDisable()
+    private void OnDisable()
     {
         if (haloRing != null) haloRing.gameObject.SetActive(false);
         if (beaconRing != null) beaconRing.gameObject.SetActive(false);
@@ -116,8 +105,7 @@ public class PickupItem : PickupBase
             }
             else
             {
-                // Barely-there static tint ring, no expanding beacon
-                haloRing.transform.localScale = new Vector3(haloScale * 0.8f, haloScale * 0.8f, 1f);
+                haloRing.transform.localScale = new Vector3(haloScale * 0.95f, haloScale * 0.95f, 1f);
                 haloRing.color = new Color(clarityColor.r, clarityColor.g, clarityColor.b, 0.08f);
                 beaconRing.gameObject.SetActive(false);
             }
@@ -126,7 +114,6 @@ public class PickupItem : PickupBase
 
     private void SetupClarityRings()
     {
-        EnsureRingSprite();
         int order = spriteRenderer != null ? spriteRenderer.sortingOrder - 1 : 9;
 
         if (haloRing == null)
@@ -134,7 +121,7 @@ public class PickupItem : PickupBase
             GameObject go = new GameObject("PickupHaloRing");
             go.transform.SetParent(transform, false);
             haloRing = go.AddComponent<SpriteRenderer>();
-            haloRing.sprite = cachedEmpRingSprite;
+            haloRing.sprite = ProceduralFX.RingSprite;
         }
         haloRing.sortingOrder = order;
 
@@ -143,7 +130,7 @@ public class PickupItem : PickupBase
             GameObject go = new GameObject("PickupBeaconRing");
             go.transform.SetParent(transform, false);
             beaconRing = go.AddComponent<SpriteRenderer>();
-            beaconRing.sprite = cachedEmpRingSprite;
+            beaconRing.sprite = ProceduralFX.RingSprite;
         }
         beaconRing.sortingOrder = order - 1;
     }
@@ -152,12 +139,12 @@ public class PickupItem : PickupBase
     {
         switch (type)
         {
-            case PickupType.Heal:       return new Color(0.25f, 1.00f, 0.40f, 1f); // Green
-            case PickupType.Invincible: return new Color(0.25f, 0.95f, 1.00f, 1f); // Cyan
-            case PickupType.Overdrive:  return new Color(1.00f, 0.58f, 0.15f, 1f); // Orange
-            case PickupType.EMP:        return new Color(0.55f, 0.85f, 1.00f, 1f); // Electric Blue
-            case PickupType.Magnet:     return new Color(0.95f, 0.35f, 1.00f, 1f); // Magenta
-            case PickupType.Chest:      return new Color(1.00f, 0.86f, 0.20f, 1f); // Gold
+            case PickupType.Heal:       return new Color(0.25f, 1.00f, 0.40f, 1f);
+            case PickupType.Invincible: return new Color(0.25f, 0.95f, 1.00f, 1f);
+            case PickupType.Overdrive:  return new Color(1.00f, 0.58f, 0.15f, 1f);
+            case PickupType.EMP:        return new Color(0.55f, 0.85f, 1.00f, 1f);
+            case PickupType.Magnet:     return new Color(0.95f, 0.35f, 1.00f, 1f);
+            case PickupType.Chest:      return new Color(1.00f, 0.86f, 0.20f, 1f);
             default:                    return Color.white;
         }
     }
@@ -205,7 +192,7 @@ public class PickupItem : PickupBase
         if (CameraShake.Instance != null)
             CameraShake.Instance.Shake(empShakeIntensity, empShakeDuration);
 
-        SpawnEmpRing(center);
+        ProceduralFX.SpawnRing(center, 0.5f, 28f, 0.45f, new Color(0.75f, 0.96f, 1f, 0.85f), 100, unscaled: true);
         OnEmpClearBullets?.Invoke();
 
         if (!string.IsNullOrEmpty(enemyBulletTag))
@@ -238,63 +225,5 @@ public class PickupItem : PickupBase
             Vector2 knockDir = offset.sqrMagnitude > 0.001f ? offset.normalized : Vector2.up;
             e.TakeDamage(damage, knockDir * 6f);
         }
-    }
-
-    private static void EnsureRingSprite()
-    {
-        if (cachedEmpRingSprite != null) return;
-
-        const int size = 64;
-        Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
-        float c = (size - 1) * 0.5f;
-        for (int y = 0; y < size; y++)
-        {
-            for (int x = 0; x < size; x++)
-            {
-                float d = Vector2.Distance(new Vector2(x, y), new Vector2(c, c));
-                tex.SetPixel(x, y, new Color(1f, 1f, 1f, (d >= c - 2.5f && d <= c - 1f) ? 1f : 0f));
-            }
-        }
-        tex.filterMode = FilterMode.Point;
-        tex.wrapMode = TextureWrapMode.Clamp;
-        tex.Apply();
-        cachedEmpRingSprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 64f);
-    }
-
-    private static void SpawnEmpRing(Vector2 center)
-    {
-        MonoBehaviour runner = CameraShake.Instance != null ? (MonoBehaviour)CameraShake.Instance : EnemyManager.Instance;
-        if (runner == null) return;
-
-        EnsureRingSprite();
-
-        if (pooledEmpRing == null)
-        {
-            GameObject go = new GameObject("EmpShockwaveRing");
-            pooledEmpRing = go.AddComponent<SpriteRenderer>();
-            pooledEmpRing.sprite = cachedEmpRingSprite;
-            pooledEmpRing.sortingOrder = 100;
-        }
-
-        pooledEmpRing.transform.position = center;
-        pooledEmpRing.gameObject.SetActive(true);
-        runner.StartCoroutine(AnimateEmpRing(pooledEmpRing, 0.5f, 28f, 0.45f, new Color(0.75f, 0.96f, 1f, 0.85f)));
-    }
-
-    private static IEnumerator AnimateEmpRing(SpriteRenderer sr, float startScale, float endScale, float duration, Color color)
-    {
-        float t = 0f;
-        while (t < duration && sr != null)
-        {
-            t += Time.unscaledDeltaTime;
-            float p = Mathf.Clamp01(t / duration);
-            float ease = 1f - Mathf.Pow(1f - p, 3f);
-            float s = Mathf.Lerp(startScale, endScale, ease);
-            sr.transform.localScale = new Vector3(s, s, 1f);
-            sr.color = new Color(color.r, color.g, color.b, Mathf.Lerp(color.a, 0f, p));
-            yield return null;
-        }
-        if (sr != null)
-            sr.gameObject.SetActive(false);
     }
 }
