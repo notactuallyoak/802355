@@ -108,6 +108,12 @@ MonoBehaviour:
   moveSpeed: 2
   contactDamage: 10
   hitRadius: 0.95
+  showHealthBar: 1
+  healthBarOffset: {x: 0, y: 1.15, z: 0}
+  healthBarSize: {x: 1.8, y: 0.22}
+  healthBarColor: {r: 1, g: 0.22, b: 0.28, a: 1}
+  healthBarBgColor: {r: 0.06, g: 0.06, b: 0.08, a: 0.9}
+  healthBarSortingOrder: 200
   useSeparation: 1
   separationRadius: 2.5
   separationStrength: 7

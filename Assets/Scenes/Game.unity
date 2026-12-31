@@ -263,8 +263,12 @@ MonoBehaviour:
   cardEnterDuration: 0.2
   slideOffsetY: -60
   inputUnlockDelay: 0.05
+  openFlashColor: {r: 0.75, g: 0.96, b: 1, a: 0.48}
+  openFlashDuration: 0.3
   selectDuration: 0.2
+  selectedCardPop: 1.12
   selectedIconPop: 1.35
+  selectSparkCount: 12
 --- !u!114 &7606613
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -373,6 +377,10 @@ MonoBehaviour:
   postRevealDelay: 0.5
   lockPopScale: 1.5
   popRecoverSpeed: 12
+  spinJitterAmount: 6
+  sparksPerLock: 20
+  sparkGravity: 520
+  lockFlashColor: {r: 1, g: 0.9, b: 0.25, a: 0.3}
 --- !u!1 &33461684
 GameObject:
   m_ObjectHideFlags: 0
@@ -6723,7 +6731,7 @@ MonoBehaviour:
   spawnRadius: 18
   spawnPadding: 1
   maxRunTime: 1200
-  startOffsetSeconds: 0
+  startOffsetSeconds: 599
   hpScalePerMinute: 0.05
   speedScalePerMinute: 0.02
   waves:

@@ -10,6 +10,14 @@ public abstract class EnemyBase : MonoBehaviour
     [SerializeField] protected float contactDamage = 1f;
     [SerializeField] protected float hitRadius = 0.45f;
 
+    [Header("Boss Health Bar (Enable on Core & Prism)")]
+    [SerializeField] protected bool showHealthBar = false;
+    [SerializeField] protected Vector3 healthBarOffset = new Vector3(0f, 1.15f, 0f);
+    [SerializeField] protected Vector2 healthBarSize = new Vector2(1.8f, 0.22f);
+    [SerializeField] protected Color healthBarColor = new Color(1f, 0.22f, 0.28f, 1f);
+    [SerializeField] protected Color healthBarBgColor = new Color(0.06f, 0.06f, 0.08f, 0.9f);
+    [SerializeField] protected int healthBarSortingOrder = 200;
+
     [Header("Separation")]
     [SerializeField] protected bool useSeparation = true;
     [SerializeField] protected float separationRadius = 0.85f;
@@ -64,6 +72,7 @@ public abstract class EnemyBase : MonoBehaviour
 
     private static int spawnOffsetCounter;
     private static Material sharedFlashMaterial;
+    private static Sprite cachedBarPixelSprite;
 
     // Self-contained pooled death burst FX
     private static Sprite cachedBurstRingSprite;
@@ -73,8 +82,17 @@ public abstract class EnemyBase : MonoBehaviour
     private static Transform burstPoolContainer;
     private static MonoBehaviour burstRunner;
 
+    // Per-boss runtime health bar
+    private GameObject hbRoot;
+    private SpriteRenderer hbBg;
+    private SpriteRenderer hbTrail;
+    private SpriteRenderer hbFill;
+    private float displayedHpRatio = 1f;
+    private float trailHpRatio = 1f;
+
     private int aiFrameOffset;
     protected float currentHp;
+    protected float effectiveMaxHp;
     private Vector2 knockbackVelocity;
     private Vector2 cachedSeparation;
 
@@ -89,6 +107,7 @@ public abstract class EnemyBase : MonoBehaviour
     {
         spawnOffsetCounter = 0;
         sharedFlashMaterial = null;
+        cachedBarPixelSprite = null;
         cachedBurstRingSprite = null;
         cachedBurstDotSprite = null;
         ringPool.Clear();
@@ -101,6 +120,7 @@ public abstract class EnemyBase : MonoBehaviour
     {
         baseMoveSpeed = moveSpeed;
         baseScale = transform.localScale;
+        effectiveMaxHp = maxHp;
         spriteRenderer = GetComponent<SpriteRenderer>();
         if (spriteRenderer != null)
             defaultMaterial = spriteRenderer.sharedMaterial;
@@ -122,6 +142,9 @@ public abstract class EnemyBase : MonoBehaviour
     {
         moveSpeed = baseMoveSpeed;
         currentHp = maxHp;
+        effectiveMaxHp = maxHp;
+        displayedHpRatio = 1f;
+        trailHpRatio = 1f;
         knockbackVelocity = Vector2.zero;
         cachedSeparation = Vector2.zero;
         flashTimer = 0f;
@@ -143,6 +166,17 @@ public abstract class EnemyBase : MonoBehaviour
 
         spawnTimer = spawnDuration;
         transform.localScale = spawnDuration > 0f ? Vector3.zero : baseScale;
+
+        if (showHealthBar)
+        {
+            EnsureHealthBar();
+            UpdateHealthBarVisuals(0f, true);
+            if (hbRoot != null) hbRoot.SetActive(true);
+        }
+        else if (hbRoot != null)
+        {
+            hbRoot.SetActive(false);
+        }
     }
 
     protected virtual void OnDisable()
@@ -158,8 +192,15 @@ public abstract class EnemyBase : MonoBehaviour
             lastTelegraphOffset = Vector3.zero;
         }
 
+        if (hbRoot != null) hbRoot.SetActive(false);
+
         spawnTimer = 0f;
         transform.localScale = baseScale;
+    }
+
+    private void OnDestroy()
+    {
+        if (hbRoot != null) Destroy(hbRoot);
     }
 
     public void Tick(int enemyIndex, Vector2 playerPos, PlayerController player, float playerHitRadius, float dt)
@@ -226,7 +267,6 @@ public abstract class EnemyBase : MonoBehaviour
 
             if (useSpawnOvershoot)
             {
-                // Stronger Ease-Out Back: shoots up to ~1.35x then snaps back to 1.0x
                 const float c1 = 3.2f;
                 const float c3 = c1 + 1f;
                 float p = t - 1f;
@@ -234,7 +274,6 @@ public abstract class EnemyBase : MonoBehaviour
             }
             else
             {
-                // Fast Ease-Out Expo curve (clearly curved, not linear)
                 scaleMultiplier = t >= 1f ? 1f : 1f - Mathf.Pow(2f, -10f * t);
             }
         }
@@ -253,6 +292,11 @@ public abstract class EnemyBase : MonoBehaviour
         }
 
         transform.localScale = baseScale * scaleMultiplier;
+
+        if (showHealthBar && hbRoot != null && hbRoot.activeSelf)
+        {
+            UpdateHealthBarVisuals(dt, false);
+        }
     }
 
     protected abstract void OnTick(Vector2 playerPos, float dt, bool updateAI);
@@ -264,7 +308,6 @@ public abstract class EnemyBase : MonoBehaviour
         currentHp -= damage;
         knockbackVelocity += knockback;
 
-        // damage popup
         if (damagePopupPrefab != null && ObjectPoolManager.Instance != null)
         {
             Vector3 spawnPos = transform.position + damagePopupOffset;
@@ -289,7 +332,6 @@ public abstract class EnemyBase : MonoBehaviour
 
     protected virtual void Die()
     {
-        // Always drop EXP gem
         if (expGemPrefab != null && ObjectPoolManager.Instance != null)
         {
             GameObject gemObj = ObjectPoolManager.Instance.Spawn(expGemPrefab, transform.position, Quaternion.identity);
@@ -300,7 +342,6 @@ public abstract class EnemyBase : MonoBehaviour
             }
         }
 
-        // Coin Drop
         if (creditPrefab != null && ObjectPoolManager.Instance != null && Random.Range(0f, 100f) <= creditDropChance)
         {
             GameObject coinObj = ObjectPoolManager.Instance.Spawn(creditPrefab, transform.position, Quaternion.identity);
@@ -311,7 +352,6 @@ public abstract class EnemyBase : MonoBehaviour
             }
         }
 
-        // Optional roll for special pickups (Heal / Magnet / Bomb / Chest)
         if (specialDrops != null && ObjectPoolManager.Instance != null)
         {
             for (int i = 0; i < specialDrops.Length; i++)
@@ -327,12 +367,11 @@ public abstract class EnemyBase : MonoBehaviour
                         Vector2 pop = Random.insideUnitCircle.normalized * Random.Range(1.5f, 3.0f);
                         pickup.Launch(pop);
                     }
-                    break; // Max 1 special pickup per enemy
+                    break;
                 }
             }
         }
 
-        // Self-contained pooled death burst matched to enemy color
         Color burstColor = spriteRenderer != null ? spriteRenderer.color : Color.white;
         float burstSize = Mathf.Max(baseScale.x, baseScale.y);
         SpawnDeathBurst(transform.position, burstColor, burstSize);
@@ -352,8 +391,78 @@ public abstract class EnemyBase : MonoBehaviour
 
     public virtual void ApplyDifficultyScaling(float hpMultiplier, float speedMultiplier)
     {
-        currentHp = maxHp * Mathf.Max(0.1f, hpMultiplier);
+        effectiveMaxHp = maxHp * Mathf.Max(0.1f, hpMultiplier);
+        currentHp = effectiveMaxHp;
+        displayedHpRatio = 1f;
+        trailHpRatio = 1f;
         moveSpeed = baseMoveSpeed * Mathf.Max(0.1f, speedMultiplier);
+    }
+
+    private void EnsureHealthBar()
+    {
+        if (cachedBarPixelSprite == null)
+        {
+            Texture2D tex = new Texture2D(1, 1, TextureFormat.RGBA32, false);
+            tex.SetPixel(0, 0, Color.white);
+            tex.filterMode = FilterMode.Point;
+            tex.wrapMode = TextureWrapMode.Clamp;
+            tex.Apply();
+            cachedBarPixelSprite = Sprite.Create(tex, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 1f);
+        }
+
+        if (hbRoot != null) return;
+
+        // Unparented so rotating/scaling bosses never tilt or squish their bar
+        hbRoot = new GameObject($"{gameObject.name}_BossHPBar");
+
+        hbBg = CreateBarRenderer("BG", healthBarBgColor, healthBarSortingOrder);
+        hbTrail = CreateBarRenderer("Trail", new Color(1f, 0.92f, 0.65f, 0.95f), healthBarSortingOrder + 1);
+        hbFill = CreateBarRenderer("Fill", healthBarColor, healthBarSortingOrder + 2);
+    }
+
+    private SpriteRenderer CreateBarRenderer(string childName, Color color, int order)
+    {
+        GameObject go = new GameObject(childName);
+        go.transform.SetParent(hbRoot.transform, false);
+        SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = cachedBarPixelSprite;
+        sr.color = color;
+        sr.sortingOrder = order;
+        return sr;
+    }
+
+    private void UpdateHealthBarVisuals(float dt, bool snap)
+    {
+        float targetRatio = effectiveMaxHp > 0f ? Mathf.Clamp01(currentHp / effectiveMaxHp) : 0f;
+
+        if (snap)
+        {
+            displayedHpRatio = targetRatio;
+            trailHpRatio = targetRatio;
+        }
+        else
+        {
+            displayedHpRatio = Mathf.Lerp(displayedHpRatio, targetRatio, 1f - Mathf.Exp(-18f * dt));
+            if (trailHpRatio > targetRatio)
+                trailHpRatio = Mathf.MoveTowards(trailHpRatio, targetRatio, 0.55f * dt);
+            else
+                trailHpRatio = targetRatio;
+        }
+
+        hbRoot.transform.position = transform.position + healthBarOffset;
+        hbRoot.transform.rotation = Quaternion.identity;
+
+        float pad = 0.06f;
+        hbBg.transform.localPosition = Vector3.zero;
+        hbBg.transform.localScale = new Vector3(healthBarSize.x + pad, healthBarSize.y + pad, 1f);
+
+        float trailWidth = healthBarSize.x * trailHpRatio;
+        hbTrail.transform.localPosition = new Vector3((trailWidth - healthBarSize.x) * 0.5f, 0f, 0f);
+        hbTrail.transform.localScale = new Vector3(trailWidth, healthBarSize.y, 1f);
+
+        float fillWidth = healthBarSize.x * displayedHpRatio;
+        hbFill.transform.localPosition = new Vector3((fillWidth - healthBarSize.x) * 0.5f, 0f, 0f);
+        hbFill.transform.localScale = new Vector3(fillWidth, healthBarSize.y, 1f);
     }
 
     private static void SpawnDeathBurst(Vector2 pos, Color color, float baseSize)
@@ -361,7 +470,6 @@ public abstract class EnemyBase : MonoBehaviour
         EnsureBurstAssets();
         if (burstRunner == null) return;
 
-        // Subtle, semi-transparent ring behind bullets
         Color ringColor = new Color(color.r, color.g, color.b, 0.35f);
         SpriteRenderer ring = ringPool.Count > 0 ? ringPool.Dequeue() : CreatePooledSprite("DeathRing", cachedBurstRingSprite);
         ring.transform.position = pos;
@@ -370,7 +478,6 @@ public abstract class EnemyBase : MonoBehaviour
         ring.gameObject.SetActive(true);
         burstRunner.StartCoroutine(AnimateRing(ring, baseSize * 0.5f, baseSize * 1.6f, 0.14f, ringColor));
 
-        // 3 small, fast-fading sparks
         Color sparkColor = new Color(color.r, color.g, color.b, 0.55f);
         for (int i = 0; i < 3; i++)
         {
@@ -450,8 +557,6 @@ public abstract class EnemyBase : MonoBehaviour
         {
             const int size = 64;
             Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            tex.filterMode = FilterMode.Point;
-            tex.wrapMode = TextureWrapMode.Clamp;
             float center = (size - 1) * 0.5f;
             for (int y = 0; y < size; y++)
             {
@@ -461,6 +566,8 @@ public abstract class EnemyBase : MonoBehaviour
                     tex.SetPixel(x, y, new Color(1f, 1f, 1f, (d >= center - 5f && d <= center - 1f) ? 1f : 0f));
                 }
             }
+            tex.filterMode = FilterMode.Point;
+            tex.wrapMode = TextureWrapMode.Clamp;
             tex.Apply();
             cachedBurstRingSprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 64f);
         }
@@ -469,8 +576,6 @@ public abstract class EnemyBase : MonoBehaviour
         {
             const int size = 16;
             Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            tex.filterMode = FilterMode.Point;
-            tex.wrapMode = TextureWrapMode.Clamp;
             float center = (size - 1) * 0.5f;
             for (int y = 0; y < size; y++)
             {
@@ -480,6 +585,8 @@ public abstract class EnemyBase : MonoBehaviour
                     tex.SetPixel(x, y, new Color(1f, 1f, 1f, d <= center ? 1f : 0f));
                 }
             }
+            tex.filterMode = FilterMode.Point;
+            tex.wrapMode = TextureWrapMode.Clamp;
             tex.Apply();
             cachedBurstDotSprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 16f);
         }
