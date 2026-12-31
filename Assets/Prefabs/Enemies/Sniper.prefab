@@ -248,6 +248,8 @@ MonoBehaviour:
     chancePercent: 0.8
   - prefab: {fileID: 6628341088537426010, guid: cc1b3aa54ed0742419116f3f772ed70a, type: 3}
     chancePercent: 1
+  - prefab: {fileID: 4863071601591777516, guid: 00c32b320f15e114fa24e3873b662cb6, type: 3}
+    chancePercent: 0.5
   creditPrefab: {fileID: 4944446778983960131, guid: 0f71d77b2cc96fd488b692ce1382f165, type: 3}
   creditValue: 2
   creditDropChance: 10
