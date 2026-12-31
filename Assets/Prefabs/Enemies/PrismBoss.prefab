@@ -104,7 +104,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b82f3955936e4f2449999990c98167f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PrismBoss
-  maxHp: 4500
+  maxHp: 3600
   moveSpeed: 2
   contactDamage: 10
   hitRadius: 0.95

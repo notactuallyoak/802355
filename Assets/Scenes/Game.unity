@@ -6731,7 +6731,7 @@ MonoBehaviour:
   spawnRadius: 18
   spawnPadding: 1
   maxRunTime: 1200
-  startOffsetSeconds: 0
+  startOffsetSeconds: 1139
   hpScalePerMinute: 0.05
   speedScalePerMinute: 0.02
   waves:
@@ -7025,6 +7025,20 @@ MonoBehaviour:
     pattern: 2
     patternSpacing: 0
     spawnOnce: 1
+    pauseOthersWhileActive: 0
+    timer: 0
+    spawnedOnce: 0
+    bannerShown: 0
+  - label: End Game Splitter
+    bannerText: 
+    prefab: {fileID: 5575972495651780892, guid: 8a865e93731d0db43a01cc37aebb8ccc, type: 3}
+    startTime: 1140
+    endTime: 1200
+    spawnInterval: 3
+    countPerSpawn: 1
+    pattern: 4
+    patternSpacing: 0
+    spawnOnce: 0
     pauseOthersWhileActive: 0
     timer: 0
     spawnedOnce: 0
