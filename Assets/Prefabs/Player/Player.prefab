@@ -602,7 +602,7 @@ MonoBehaviour:
   firePoint: {fileID: 843722554144591281}
   projectilePrefab: {fileID: 4746920624928574922, guid: 61e0d061b67b31e41a398191fec35396, type: 3}
   spreadAngle: 10
-  detectRange: 12
+  detectRange: 13
   requireTargetToFire: 1
 --- !u!114 &4159515058064961937
 MonoBehaviour:

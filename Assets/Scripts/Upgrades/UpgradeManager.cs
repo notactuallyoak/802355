@@ -224,6 +224,7 @@ public class UpgradeManager : MonoBehaviour
                 break;
             case UpgradeId.MultiShot:
                 playerStats.projectileCount += 1;
+                playerStats.baseDamage *= 0.95f;
                 break;
             case UpgradeId.PiercingRounds:
                 playerStats.pierceCount += 1;
