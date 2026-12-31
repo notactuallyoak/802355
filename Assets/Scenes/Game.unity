@@ -3910,13 +3910,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarfieldBackground
   targetCamera: {fileID: 519420032}
-  starCount: 120
+  starCount: 100
   fieldSize: {x: 44, y: 26}
   sortingOrder: -100
   minSize: 0.04
   maxSize: 0.1
   minAlpha: 0.1
-  maxAlpha: 0.5
+  maxAlpha: 0.4
   enableTwinkle: 1
   twinkleSpeed: 3
   minParallax: 0.15
