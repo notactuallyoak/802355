@@ -17,10 +17,20 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
     [Header("Orbitals (Rotating Energy Orbs)")]
     [SerializeField] private GameObject orbitalPrefab;
     [SerializeField] private float orbitalRadius = 1.8f;
+    [SerializeField] private float orbitalRadiusPerLevel = 0.18f;
     [SerializeField] private float orbitalSpeedDeg = 180f;
+    [SerializeField] private float orbitalSpeedPerLevel = 28f;
     [SerializeField] private float orbitalDamage = 6f;
     [SerializeField] private float orbitalHitRadius = 0.55f;
     [SerializeField] private float orbitalHitCooldown = 0.35f;
+    [SerializeField] private float orbitalHitCooldownReductionPerLevel = 0.04f;
+    [SerializeField] private float minOrbitalHitCooldown = 0.15f;
+
+    [Header("Orbital Bullet-Clearing Shield")]
+    [SerializeField] private bool orbitalsClearBullets = true;
+    [SerializeField] private string enemyBulletTag = "EnemyBullet";
+    [SerializeField] private float orbitalBulletClearRadius = 0.6f;
+    [SerializeField] private float orbitalBulletRespawnTime = 2.5f;
 
     [Header("Homing Missiles")]
     [SerializeField] private GameObject missilePrefab;
@@ -40,6 +50,7 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
     [Header("Shockwave Pulse")]
     [SerializeField] private float pulseInterval = 4f;
     [SerializeField] private float pulseBaseRadius = 3.2f;
+    [SerializeField] private float pulseRadiusPerLevel = 1.1f;
     [SerializeField] private float pulseDamage = 10f;
     [SerializeField] private float pulseKnockback = 9f;
 
@@ -48,6 +59,7 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
     [SerializeField] private float pulseChargeDuration = 0.45f;
     [SerializeField] private float pulseChargeStartRadius = 2.0f;
     [SerializeField] private float pulseVisualDuration = 0.32f;
+    [SerializeField] private float pulseVisualDurationPerLevel = 0.04f;
     [SerializeField] private float pulseLineWidth = 0.24f;
     [SerializeField] private int pulseSegments = 36;
 
@@ -56,12 +68,14 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
     private float pulseChargeTimer;
     private float pulseChargeSparkTimer;
     private float pulseVisualTimer;
+    private float pulseActiveVisualDuration;
     private float pulseVisualMaxRadius;
     private Vector2 pulseVisualOrigin;
 
     private readonly List<Transform> wingmen = new List<Transform>();
     private readonly List<Vector2> wingmanRecoilOffsets = new List<Vector2>();
     private readonly List<Transform> orbitals = new List<Transform>();
+    private readonly List<float> orbitalRespawnTimers = new List<float>();
     private readonly Dictionary<int, float> orbitalHitTimers = new Dictionary<int, float>();
     private readonly List<ActiveMissile> missiles = new List<ActiveMissile>();
 
@@ -123,6 +137,8 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
             case UpgradeId.Orbitals:
                 orbitalLevel = newLevel;
                 SyncVisualCount(orbitals, orbitalPrefab, newLevel);
+                while (orbitalRespawnTimers.Count < orbitals.Count)
+                    orbitalRespawnTimers.Add(0f);
                 break;
 
             case UpgradeId.HomingMissiles:
@@ -218,21 +234,107 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
 
     private void UpdateOrbitals(Vector2 origin, float dt)
     {
-        orbitals.RemoveAll(t => t == null);
+        for (int i = orbitals.Count - 1; i >= 0; i--)
+        {
+            if (orbitals[i] == null)
+            {
+                orbitals.RemoveAt(i);
+                if (i < orbitalRespawnTimers.Count)
+                    orbitalRespawnTimers.RemoveAt(i);
+            }
+        }
+
         if (orbitalLevel <= 0 || orbitals.Count == 0) return;
 
-        orbitalAngle += orbitalSpeedDeg * dt;
+        while (orbitalRespawnTimers.Count < orbitals.Count)
+            orbitalRespawnTimers.Add(0f);
+
+        // Faster spin & wider orbit per level
+        float currentSpeed = orbitalSpeedDeg + (orbitalLevel - 1) * orbitalSpeedPerLevel;
+        float currentRadius = orbitalRadius + (orbitalLevel - 1) * orbitalRadiusPerLevel;
+        float currentHitCooldown = Mathf.Max(
+            minOrbitalHitCooldown,
+            orbitalHitCooldown - (orbitalLevel - 1) * orbitalHitCooldownReductionPerLevel
+        );
+
+        orbitalAngle += currentSpeed * dt;
         float dmg = orbitalDamage + (orbitalLevel - 1) * 2f;
         float sqrHit = orbitalHitRadius * orbitalHitRadius;
+        float sqrBulletHit = orbitalBulletClearRadius * orbitalBulletClearRadius;
 
         var enemies = EnemyManager.Instance != null ? EnemyManager.Instance.ActiveEnemies : null;
         float now = Time.time;
 
+        // Grab enemy bullets once per frame if bullet-clearing is enabled
+        GameObject[] enemyBullets = null;
+        if (orbitalsClearBullets && !string.IsNullOrEmpty(enemyBulletTag))
+        {
+            try
+            {
+                enemyBullets = GameObject.FindGameObjectsWithTag(enemyBulletTag);
+            }
+            catch (UnityException)
+            {
+                enemyBullets = null;
+            }
+        }
+
         for (int i = 0; i < orbitals.Count; i++)
         {
             float rad = (orbitalAngle + i * (360f / orbitals.Count)) * Mathf.Deg2Rad;
-            Vector2 orbPos = origin + new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * orbitalRadius;
+            Vector2 orbPos = origin + new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * currentRadius;
             orbitals[i].position = orbPos;
+
+            // Handle respawn cooldown after clearing a bullet
+            if (orbitalRespawnTimers[i] > 0f)
+            {
+                orbitalRespawnTimers[i] -= dt;
+                if (orbitalRespawnTimers[i] <= 0f)
+                {
+                    orbitalRespawnTimers[i] = 0f;
+                    orbitals[i].gameObject.SetActive(true);
+                    ProceduralFX.SpawnRing(orbPos, 0.15f, 0.85f, 0.16f, new Color(0.35f, 0.95f, 1f, 0.85f), 16);
+                }
+                continue;
+            }
+
+            // Bullet-clearing shield check (consumes this orbital temporarily)
+            if (enemyBullets != null)
+            {
+                bool clearedBullet = false;
+                for (int b = 0; b < enemyBullets.Length; b++)
+                {
+                    GameObject bullet = enemyBullets[b];
+                    if (bullet == null || !bullet.activeInHierarchy) continue;
+
+                    if (((Vector2)bullet.transform.position - orbPos).sqrMagnitude <= sqrBulletHit)
+                    {
+                        if (ObjectPoolManager.Instance != null)
+                            ObjectPoolManager.Instance.Despawn(bullet);
+                        else
+                            Destroy(bullet);
+
+                        ProceduralFX.SpawnBurst(
+                            orbPos,
+                            new Color(0.35f, 0.95f, 1f, 0.95f),
+                            Color.white,
+                            5,
+                            1.1f,
+                            2.2f,
+                            4.2f,
+                            0.18f,
+                            18
+                        );
+
+                        orbitals[i].gameObject.SetActive(false);
+                        orbitalRespawnTimers[i] = orbitalBulletRespawnTime;
+                        clearedBullet = true;
+                        break;
+                    }
+                }
+
+                if (clearedBullet) continue;
+            }
 
             if (enemies == null) continue;
 
@@ -247,7 +349,7 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
                     int id = enemy.GetInstanceID();
                     if (!orbitalHitTimers.TryGetValue(id, out float nextHit) || now >= nextHit)
                     {
-                        orbitalHitTimers[id] = now + orbitalHitCooldown;
+                        orbitalHitTimers[id] = now + currentHitCooldown;
                         Vector2 pushDir = diff.sqrMagnitude > 0.001f ? diff.normalized : (orbPos - origin).normalized;
                         enemy.TakeDamage(dmg, pushDir * 4f);
 
@@ -477,13 +579,14 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
     private void FireShockwave(Vector2 origin)
     {
         pulseTimer = Mathf.Max(1.6f, pulseInterval - (pulseLevel - 1) * 0.35f);
-        float radius = pulseBaseRadius + (pulseLevel - 1) * 0.5f;
+        float radius = pulseBaseRadius + (pulseLevel - 1) * pulseRadiusPerLevel;
         float sqrRadius = radius * radius;
         float dmg = pulseDamage + (pulseLevel - 1) * 4f;
 
         pulseVisualOrigin = origin;
         pulseVisualMaxRadius = radius;
-        pulseVisualTimer = pulseVisualDuration;
+        pulseActiveVisualDuration = pulseVisualDuration + (pulseLevel - 1) * pulseVisualDurationPerLevel;
+        pulseVisualTimer = pulseActiveVisualDuration;
         if (pulseRing != null) pulseRing.enabled = true;
 
         ProceduralFX.SpawnRing(origin, 0.3f, radius * 1.6f, 0.22f, new Color(1f, 1f, 1f, 0.85f), 20);
@@ -546,7 +649,7 @@ public class PlayerOrdnanceUpgrades : MonoBehaviour
             return;
         }
 
-        float t = 1f - Mathf.Clamp01(pulseVisualTimer / Mathf.Max(0.01f, pulseVisualDuration));
+        float t = 1f - Mathf.Clamp01(pulseVisualTimer / Mathf.Max(0.01f, pulseActiveVisualDuration));
         float easeOut = 1f - Mathf.Pow(1f - t, 3f);
         float expandRadius = Mathf.Lerp(0.25f, pulseVisualMaxRadius, easeOut);
         float expandAlpha = 1f - t;

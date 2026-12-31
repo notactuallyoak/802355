@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 2
   category: 0
   displayName: Multi-Shot
-  description: +1 projectile per shot
+  description: +1 projectile per shot & -5% damage
   icon: {fileID: 5820849556467468053, guid: 104b8a4e362c92c449cf710441416764, type: 3}
   maxLevel: 3
   baseWeight: 1.5
