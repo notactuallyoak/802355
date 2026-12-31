@@ -578,6 +578,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   firePoint: {fileID: 843722554144591281}
   turnSpeed: 720
+  ghostCount: 5
+  ghostLifetime: 0.2
+  ghostColor: {r: 0.4, g: 0.85, b: 1, a: 0.65}
   flickerInterval: 0.08
   hitShakeIntensity: 0.18
   hitShakeDuration: 0.15
@@ -613,6 +616,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8b8f177187c1a742958190b2ab52b72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBuffReceiver
+  playerSprite: {fileID: 0}
+  invincibleColor: {r: 0.25, g: 0.75, b: 1, a: 1}
+  overdriveColor: {r: 1, g: 0.9, b: 0.2, a: 1}
+  warnTime: 1.2
+  blinkSpeed: 14
+  dualSwapSpeed: 8
 --- !u!114 &-1236773072038926616
 MonoBehaviour:
   m_ObjectHideFlags: 0

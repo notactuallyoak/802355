@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(PlayerStats))]
@@ -11,6 +13,11 @@ public class PlayerController : MonoBehaviour
     [Header("Rotation")]
     [SerializeField] private float turnSpeed = 720f;
 
+    [Header("Dash Afterimage")]
+    [SerializeField] private int ghostCount = 5;
+    [SerializeField] private float ghostLifetime = 0.2f;
+    [SerializeField] private Color ghostColor = new Color(0.4f, 0.85f, 1f, 0.65f);
+
     [Header("Hit Feedback")]
     [SerializeField] private float flickerInterval = 0.08f; // Lower = faster blink
     [SerializeField] private float hitShakeIntensity = 0.18f;
@@ -20,7 +27,12 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float shieldBreakHitstopDuration = 0.06f;
 
     private Coroutine hitstopRoutine;
+    private Coroutine dashGhostRoutine;
     private bool isHitstopping;
+
+    private readonly Queue<SpriteRenderer> ghostPool = new Queue<SpriteRenderer>();
+    private readonly List<SpriteRenderer> activeGhosts = new List<SpriteRenderer>();
+    private Transform ghostContainer;
 
     public PlayerStats Stats { get; private set; }
     public bool IsInvulnerable =>
@@ -58,6 +70,42 @@ public class PlayerController : MonoBehaviour
 
         defenseUpgrades = GetComponent<PlayerDefenseUpgrades>();
         buffReceiver = GetComponent<PlayerBuffReceiver>();
+
+        InitGhostPool();
+    }
+
+    private void InitGhostPool()
+    {
+        GameObject container = new GameObject("DashGhostPool");
+        ghostContainer = container.transform;
+
+        int prewarm = Mathf.Max(1, ghostCount);
+        for (int i = 0; i < prewarm; i++)
+        {
+            ghostPool.Enqueue(CreateGhost());
+        }
+    }
+
+    private SpriteRenderer CreateGhost()
+    {
+        GameObject ghost = new GameObject("DashGhost");
+        ghost.transform.SetParent(ghostContainer, false);
+        ghost.SetActive(false);
+        return ghost.AddComponent<SpriteRenderer>();
+    }
+
+    private void ReturnAllGhosts()
+    {
+        for (int i = activeGhosts.Count - 1; i >= 0; i--)
+        {
+            SpriteRenderer sr = activeGhosts[i];
+            if (sr != null)
+            {
+                sr.gameObject.SetActive(false);
+                ghostPool.Enqueue(sr);
+            }
+        }
+        activeGhosts.Clear();
     }
 
     private void OnEnable()
@@ -65,6 +113,7 @@ public class PlayerController : MonoBehaviour
         onHitIFrameTimer = 0f;
         flickerTimer = 0f;
         isBlinkHidden = false;
+
         if (spriteRenderer != null)
             spriteRenderer.enabled = true;
 
@@ -76,8 +125,22 @@ public class PlayerController : MonoBehaviour
     {
         CancelHitstop();
 
+        if (dashGhostRoutine != null)
+        {
+            StopCoroutine(dashGhostRoutine);
+            dashGhostRoutine = null;
+        }
+
+        ReturnAllGhosts();
+
         PlayerBuffReceiver.OnDashResetRequested -= ResetDashCooldown;
         PlayerBuffReceiver.OnHealRequested -= Heal;
+    }
+
+    private void OnDestroy()
+    {
+        if (ghostContainer != null)
+            Destroy(ghostContainer.gameObject);
     }
 
     private void Start()
@@ -207,8 +270,74 @@ public class PlayerController : MonoBehaviour
 
         dashDir = moveInput.sqrMagnitude > 0.01f ? moveInput : (Vector2)transform.right;
 
+        TriggerDashTrail(Stats.dashDuration);
+
         if (defenseUpgrades != null)
             defenseUpgrades.TriggerAfterburner(transform.position, dashDir);
+    }
+
+    private void TriggerDashTrail(float duration)
+    {
+        if (spriteRenderer == null) return;
+
+        if (dashGhostRoutine != null)
+            StopCoroutine(dashGhostRoutine);
+
+        dashGhostRoutine = StartCoroutine(SpawnDashGhostsRoutine(duration));
+    }
+
+    private IEnumerator SpawnDashGhostsRoutine(float duration)
+    {
+        float interval = ghostCount > 1 ? duration / ghostCount : 0.04f;
+        for (int i = 0; i < ghostCount; i++)
+        {
+            SpawnGhost();
+            yield return new WaitForSeconds(interval);
+        }
+        dashGhostRoutine = null;
+    }
+
+    private void SpawnGhost()
+    {
+        if (spriteRenderer == null) return;
+
+        SpriteRenderer sr = ghostPool.Count > 0 ? ghostPool.Dequeue() : CreateGhost();
+        Transform t = sr.transform;
+        t.SetPositionAndRotation(spriteRenderer.transform.position, spriteRenderer.transform.rotation);
+        t.localScale = spriteRenderer.transform.lossyScale;
+
+        sr.sprite = spriteRenderer.sprite;
+        sr.flipX = spriteRenderer.flipX;
+        sr.flipY = spriteRenderer.flipY;
+        sr.sortingLayerID = spriteRenderer.sortingLayerID;
+        sr.sortingOrder = spriteRenderer.sortingOrder - 1;
+        sr.color = ghostColor;
+        sr.gameObject.SetActive(true);
+
+        activeGhosts.Add(sr);
+        StartCoroutine(FadeGhostRoutine(sr));
+    }
+
+    private IEnumerator FadeGhostRoutine(SpriteRenderer sr)
+    {
+        float t = 0f;
+        Color startColor = sr.color;
+        Vector3 startScale = sr.transform.localScale;
+
+        while (t < ghostLifetime && sr != null && sr.gameObject.activeSelf)
+        {
+            t += Time.deltaTime;
+            float p = Mathf.Clamp01(t / ghostLifetime);
+            sr.color = new Color(startColor.r, startColor.g, startColor.b, Mathf.Lerp(startColor.a, 0f, p));
+            sr.transform.localScale = Vector3.Lerp(startScale, startScale * 0.85f, p);
+            yield return null;
+        }
+
+        if (sr != null && activeGhosts.Remove(sr))
+        {
+            sr.gameObject.SetActive(false);
+            ghostPool.Enqueue(sr);
+        }
     }
 
     public float DashCooldownProgress
@@ -277,7 +406,7 @@ public class PlayerController : MonoBehaviour
         hitstopRoutine = StartCoroutine(HitstopCoroutine(duration));
     }
 
-    private System.Collections.IEnumerator HitstopCoroutine(float duration)
+    private IEnumerator HitstopCoroutine(float duration)
     {
         isHitstopping = true;
         Time.timeScale = 0f;
@@ -307,6 +436,14 @@ public class PlayerController : MonoBehaviour
     private void Die()
     {
         CancelHitstop();
+
+        if (dashGhostRoutine != null)
+        {
+            StopCoroutine(dashGhostRoutine);
+            dashGhostRoutine = null;
+        }
+
+        ReturnAllGhosts();
 
         isBlinkHidden = false;
         if (spriteRenderer != null)
