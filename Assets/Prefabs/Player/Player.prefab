@@ -675,9 +675,9 @@ MonoBehaviour:
   wingmanRecoilRecoverSpeed: 15
   orbitalPrefab: {fileID: 8681554159797146698, guid: 8e364dee5aa9feb4a8cd794181ed8bc7, type: 3}
   orbitalRadius: 2
-  orbitalRadiusPerLevel: 0.2
-  orbitalSpeedDeg: 90
-  orbitalSpeedPerLevel: 18
+  orbitalRadiusPerLevel: 0.25
+  orbitalSpeedDeg: 150
+  orbitalSpeedPerLevel: 24
   orbitalDamage: 6
   orbitalHitRadius: 0.6
   orbitalHitCooldown: 0.35
